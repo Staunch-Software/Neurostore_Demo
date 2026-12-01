@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import SEO from '../components/SEO';
 import '../pages/Brandcomponents.css';
 
@@ -105,6 +106,21 @@ export default function BrandSuppliers() {
             </div>
           </div>
         ))}
+      </div>
+
+      <div style={{ padding: '32px 0 16px', textAlign: 'center', borderTop: '1px solid #eee', marginTop: '32px' }}>
+        <h3 style={{ fontSize: '1rem', marginBottom: '12px', color: '#1e1e2f' }}>Explore NeuroStore</h3>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 18px', justifyContent: 'center' }}>
+          <Link to="/" style={{ color: '#6a4c93', textDecoration: 'underline', fontSize: '0.9rem' }}>Home</Link>
+          <Link to="/products" style={{ color: '#6a4c93', textDecoration: 'underline', fontSize: '0.9rem' }}>All Products</Link>
+          <Link to="/categories" style={{ color: '#6a4c93', textDecoration: 'underline', fontSize: '0.9rem' }}>Categories</Link>
+          <Link to="/products?brand=Microsoft" style={{ color: '#6a4c93', textDecoration: 'underline', fontSize: '0.9rem' }}>Microsoft</Link>
+          <Link to="/products?brand=Acronis" style={{ color: '#6a4c93', textDecoration: 'underline', fontSize: '0.9rem' }}>Acronis</Link>
+          <Link to="/products?brand=Adobe" style={{ color: '#6a4c93', textDecoration: 'underline', fontSize: '0.9rem' }}>Adobe</Link>
+          <Link to="/products?brand=AI%20PC" style={{ color: '#6a4c93', textDecoration: 'underline', fontSize: '0.9rem' }}>AI PC</Link>
+          <Link to="/about" style={{ color: '#6a4c93', textDecoration: 'underline', fontSize: '0.9rem' }}>About Us</Link>
+          <Link to="/contact" style={{ color: '#6a4c93', textDecoration: 'underline', fontSize: '0.9rem' }}>Contact Us</Link>
+        </div>
       </div>
     </div>
     </>

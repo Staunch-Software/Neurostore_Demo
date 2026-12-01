@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, BadgeCheck, Headphones, Search, ShieldCheck, Truck } from 'lucide-react';
 import '../pages/home.css';
 import BookService from '../components/bookservice';
+import InternalProductLinks from '../components/InternalProductLinks';
 import { ShopContext } from '../components/context/ShopContext';
 import { FEATURED_CATEGORY_SLUGS, getCategoryBySlug } from '../catalog';
 import heroBanner from '../assets/hero-banner-1.jpg';
@@ -524,6 +525,15 @@ const Home = () => {
                     </form>
                 </div>
             </section>
+
+            <div className="container">
+                <InternalProductLinks
+                    products={products}
+                    seed="home"
+                    title="Popular products"
+                    subtitle="Explore eight selected software and hardware solutions available on NeuroStore."
+                />
+            </div>
 
             {/* THANK YOU MODAL */}
             {thankYouOpen && (

@@ -1,5 +1,6 @@
 import React from 'react';
 import SEO from '../components/SEO';
+import QuickLinksSection from '../components/QuickLinksSection';
 import { Link, useLocation } from 'react-router-dom';
 import '../components/policy-pages.css';
 
@@ -169,6 +170,13 @@ const ShippingPolicy = () => {
               <li>Service charges or processing fees may be deducted from the refund amount as applicable</li>
             </ul>
           </div>
+
+          <QuickLinksSection
+            variant="embedded"
+            kicker="Explore NeuroStore"
+            title="Quick Links"
+            subtitle="Jump to our product catalog, support, or other store policies."
+          />
 
         </div>
       </main>

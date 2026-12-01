@@ -1,5 +1,6 @@
 import React from 'react';
 import SEO from '../components/SEO';
+import QuickLinksSection from '../components/QuickLinksSection';
 import { Link, useLocation } from 'react-router-dom';
 import '../components/policy-pages.css';
 
@@ -111,6 +112,13 @@ const TermsAndConditions = () => {
 
           <h2>11. Grievance Redressal</h2>
           <p>As per Rule 5(9) of the IT Rules, 2011, we have appointed a Grievance Officer to handle complaints regarding data protection or policy violations.</p>
+
+          <QuickLinksSection
+            variant="embedded"
+            kicker="Explore NeuroStore"
+            title="Quick Links"
+            subtitle="Jump to our product catalog, support, or other store policies."
+          />
         </div>
       </main>
     </div>

@@ -9,16 +9,15 @@
 /* === MODIFIED: FULL WIDTH WRAPPER === */
 .main-footer {
     width: 100%;
-    /* These lines break out of any container restrictions */
     position: relative;
     left: 0;
     right: 0;
     margin-left: calc(-50vw + 50%);
     margin-right: calc(-50vw + 50%);
     width: 100vw;
-
-    background-color: #1B2430;
+    background-color: #1f2937;
     color: #fff;
+    font-family: 'Inter', sans-serif;
 }
 
 .container {
@@ -29,14 +28,14 @@
 
 /* Footer Top Section */
 .footer-top {
-    padding: 60px 0 40px;
+    padding: 78px 0 56px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .footer-content {
     display: grid;
-    grid-template-columns: 2fr 1fr 1.5fr 2fr 1fr;
-    gap: 50px;
+    grid-template-columns: 1.35fr 1fr 1fr 1.35fr 0.8fr;
+    gap: 55px;
     animation: fadeInUp 0.8s ease-out;
 }
 
@@ -91,12 +90,13 @@
 }
 
 .footer-title {
-    font-size: 22px;
-    font-weight: 700;
-    margin-bottom: 20px;
+    font-size: 26px;
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 36px;
     color: #fff;
     position: relative;
-    padding-bottom: 12px;
+    padding-bottom: 20px;
     text-align: left;
 }
 
@@ -105,9 +105,9 @@
     position: absolute;
     bottom: 0;
     left: 0;
-    width: 100px;
+    width: 96px;
     height: 3px;
-    background: linear-gradient(135deg, #38bdf8 0%, #60a5fa 100%);
+    background: #22c7ef;
     text-align: left;
 }
 
@@ -126,17 +126,17 @@
 /* Company Info */
 .company-description {
     color: rgba(255, 255, 255, 0.8);
-    line-height: 1.8;
-    font-size: 14px;
+    line-height: 1.7;
+    font-size: 16px;
     text-align: left;
 }
 
 .read-more {
     display: inline-block;
-    margin-top: 15px;
+    margin-top: 22px;
     color: #7dd3fc;
     text-decoration: none;
-    font-size: 14px;
+    font-size: 16px;
     transition: all 0.3s ease;
     text-align: left;
 }
@@ -153,7 +153,7 @@
 }
 
 .quick-links ul li {
-    margin-bottom: 12px;
+    margin-bottom: 16px;
     transition: transform 0.3s ease;
 }
 
@@ -164,7 +164,7 @@
 .quick-links ul li a {
     color: rgba(255, 255, 255, 0.8);
     text-decoration: none;
-    font-size: 14px;
+    font-size: 17px;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -192,10 +192,10 @@
 .contact-info ul li {
     display: flex;
     gap: 15px;
-    margin-bottom: 20px;
+    margin-bottom: 24px;
     color: rgba(255, 255, 255, 0.8);
-    font-size: 14px;
-    line-height: 1.6;
+    font-size: 16px;
+    line-height: 1.65;
     transition: transform 0.3s ease;
     text-align: left;
 }
@@ -244,13 +244,13 @@
 /* Social Media */
 .social-icons {
     display: flex;
-    gap: 15px;
+    gap: 18px;
     flex-wrap: wrap;
 }
 
 .social-icon {
-    width: 45px;
-    height: 45px;
+    width: 64px;
+    height: 64px;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.1);
     display: flex;
@@ -258,7 +258,7 @@
     justify-content: center;
     color: #fff;
     text-decoration: none;
-    font-size: 18px;
+    font-size: 24px;
     transition: all 0.4s ease;
     position: relative;
     overflow: hidden;
@@ -380,8 +380,8 @@
 /* Responsive Design */
 @media (max-width: 1200px) {
     .footer-content {
-        grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
-        gap: 30px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px 30px;
     }
 }
 

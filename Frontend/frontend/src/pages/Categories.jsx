@@ -2,6 +2,7 @@ import React, { useContext, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import SEO from '../components/SEO';
+import InternalProductLinks from '../components/InternalProductLinks';
 import { ShopContext } from '../components/context/ShopContext';
 import { isQuoteOnly } from '../pricing';
 import { CATEGORY_GROUPS, describeCategory, getCategoryIndex, getCategoryList, productSlug, slugify } from '../catalog';
@@ -27,6 +28,10 @@ export const CategoryPage = () => {
     const entry = index.get(categorySlug);
     const otherCategories = useMemo(
         () => getCategoryList(products).filter((item) => item.category.slug !== categorySlug && item.category.group === entry?.category.group),
+        [products, categorySlug, entry],
+    );
+    const crossGroupCategories = useMemo(
+        () => getCategoryList(products).filter((item) => item.category.slug !== categorySlug && item.category.group !== entry?.category.group).slice(0, 8),
         [products, categorySlug, entry],
     );
 
@@ -118,7 +123,27 @@ export const CategoryPage = () => {
                             </div>
                         </section>
                     )}
+
+                    {crossGroupCategories.length > 0 && (
+                        <section className="cat-more">
+                            <h2>Explore other categories</h2>
+                            <div className="cat-chip-row">
+                                {crossGroupCategories.map((item) => (
+                                    <Link key={item.category.slug} to={`/category/${item.category.slug}`}>{item.category.title}</Link>
+                                ))}
+                                <Link to="/categories" className="cat-chip-all">View all categories <ArrowRight size={14} /></Link>
+                            </div>
+                        </section>
+                    )}
                 </div>
+            </div>
+            <div className="cat-container">
+                <InternalProductLinks
+                    products={entry.products}
+                    seed={`category-${categorySlug}`}
+                    title={`Popular ${category.title} products`}
+                    subtitle="Explore eight selected products from this category."
+                />
             </div>
         </>
     );
@@ -151,11 +176,25 @@ export const CategoriesIndex = () => {
 
                     {list.length === 0 && <div className="cat-state">Loading categories...</div>}
 
+                    {list.length > 0 && (
+                        <nav className="cat-family-nav" aria-label="Category groups">
+                            {CATEGORY_GROUPS.map((group) => {
+                                const count = list.filter((item) => item.category.group === group).length;
+                                if (count === 0) return null;
+                                return (
+                                    <a key={group} href={`#group-${slugify(group)}`}>
+                                        {group} <span>{count}</span>
+                                    </a>
+                                );
+                            })}
+                        </nav>
+                    )}
+
                     {CATEGORY_GROUPS.map((group) => {
                         const items = list.filter((item) => item.category.group === group);
                         if (items.length === 0) return null;
                         return (
-                            <section className="cat-family" key={group}>
+                            <section className="cat-family" id={`group-${slugify(group)}`} key={group}>
                                 <h2>{group}</h2>
                                 <div className="cat-card-grid">
                                     {items.map((item) => (
@@ -170,6 +209,14 @@ export const CategoriesIndex = () => {
                         );
                     })}
                 </div>
+            </div>
+            <div className="cat-container">
+                <InternalProductLinks
+                    products={products}
+                    seed="categories"
+                    title="Explore products across categories"
+                    subtitle="Browse eight selected software and hardware solutions from NeuroStore."
+                />
             </div>
         </>
     );

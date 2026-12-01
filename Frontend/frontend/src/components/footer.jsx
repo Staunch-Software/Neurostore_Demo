@@ -14,9 +14,9 @@ const Footer = () => {
               <p className="company-description">
                 Empowering Businesses with AI Innovation
               </p>
-              <a href="/about" className="read-more">
+              <Link to="/about" className="read-more">
                 read more →
-              </a>
+              </Link>
             </div>
 
             {/* Quick Links Section */}
@@ -24,13 +24,13 @@ const Footer = () => {
               <h3 className="footer-title">Quick Links</h3>
               <ul>
                 <li>
-                  <a href="/"> Home</a>
+                  <Link to="/"> Home</Link>
                 </li>
                 <li>
-                  <a href="/about"> About Us</a>
+                  <Link to="/about"> About Us</Link>
                 </li>
                 <li>
-                  <a href="/contact"> Contact</a>
+                  <Link to="/contact"> Contact</Link>
                 </li>
               </ul>
             </div>

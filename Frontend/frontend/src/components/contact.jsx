@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import SEO from '../components/SEO';
+import QuickLinksSection from '../components/QuickLinksSection';
 import './contact.css';
 
 // ===== CAPTCHA COMPONENT =====
@@ -457,6 +458,12 @@ const Contact = () => {
                 </div>
             </div>
         </section>
+
+        <QuickLinksSection
+            kicker="Explore NeuroStore"
+            title="Quick Links"
+            subtitle="Browse our catalog, company details, and store policies."
+        />
         </>
     );
 };

@@ -165,25 +165,107 @@ const ringNeighbours = (list, index, count) => {
     return result;
 };
 
-export const getRelatedProducts = (product, products, limit = 6) => {
-    const entry = getCategoryIndex(products).get(getCategory(product).slug);
+export const getRelatedProducts = (product, products, limit = 8) => {
+    const index = getCategoryIndex(products);
+    const currentCategory = getCategory(product);
+    const entry = index.get(currentCategory.slug);
     if (!entry) return [];
+
     const result = [];
     const seen = new Set([product.id]);
-    const add = (items) => items.forEach((item) => {
-        if (result.length < limit && !seen.has(item.id)) {
+    const addOne = (item) => {
+        if (item && result.length < limit && !seen.has(item.id)) {
             seen.add(item.id);
             result.push(item);
+            return true;
         }
-    });
+        return false;
+    };
 
+    // 1. Up to 2 immediate neighbours in the same family (e.g., BizTalk Standard / Enterprise).
     const sameFamily = entry.products.filter((item) => item.family === product.family);
     const familyIndex = sameFamily.findIndex((item) => item.id === product.id);
-    if (familyIndex >= 0) add(ringNeighbours(sameFamily, familyIndex, limit));
+    if (familyIndex >= 0) {
+        ringNeighbours(sameFamily, familyIndex, 2).forEach(addOne);
+    }
 
-    const categoryIndex = entry.products.findIndex((item) => item.id === product.id);
-    if (categoryIndex >= 0) add(ringNeighbours(entry.products, categoryIndex, limit * 2));
+    // 2. Up to 1 additional product from the same category (different family if available).
+    const differentFamilyInCat = entry.products.filter((item) => item.family !== product.family);
+    if (differentFamilyInCat.length > 0) {
+        addOne(differentFamilyInCat[hash(product.id) % differentFamilyInCat.length]);
+    } else if (result.length < 3) {
+        const categoryIndex = entry.products.findIndex((item) => item.id === product.id);
+        if (categoryIndex >= 0) ringNeighbours(entry.products, categoryIndex, 3 - result.length).forEach(addOne);
+    }
+
+    // 3. Pick 1 product from other categories (same group first, then other groups) for diverse cross-product links.
+    const allCategories = getCategoryList(products).filter((item) => item.category.slug !== currentCategory.slug);
+    const sameGroupCats = allCategories.filter((item) => item.category.group === currentCategory.group);
+    const otherGroupCats = allCategories.filter((item) => item.category.group !== currentCategory.group);
+
+    const pickFromCategories = (catList, seedOffset) => {
+        if (catList.length === 0) return;
+        const start = hash(`${product.id}-${seedOffset}`) % catList.length;
+        for (let i = 0; i < catList.length && result.length < limit; i++) {
+            const catEntry = catList[(start + i) % catList.length];
+            const catProds = catEntry.products;
+            if (catProds.length > 0) {
+                const prodIdx = hash(`${product.id}-${catEntry.category.slug}`) % catProds.length;
+                addOne(catProds[prodIdx]);
+            }
+        }
+    };
+
+    // Reserve at least 3 slots for other groups (e.g. Cybersecurity, Adobe, AI Hardware) when available.
+    const sameGroupBudget = Math.min(sameGroupCats.length, Math.max(0, limit - result.length - Math.min(3, otherGroupCats.length)));
+    if (sameGroupBudget > 0) {
+        const start = hash(`${product.id}-same`) % sameGroupCats.length;
+        for (let i = 0; i < sameGroupCats.length && result.length < limit - Math.min(3, otherGroupCats.length); i++) {
+            const catEntry = sameGroupCats[(start + i) % sameGroupCats.length];
+            const prodIdx = hash(`${product.id}-${catEntry.category.slug}`) % catEntry.products.length;
+            addOne(catEntry.products[prodIdx]);
+        }
+    }
+
+    pickFromCategories(otherGroupCats, 'other');
+    pickFromCategories(sameGroupCats, 'same-fill');
+
+    // 4. Final fallback across all products if catalog has fewer categories.
+    if (result.length < limit && products.length > 1) {
+        const start = hash(`${product.id}-cross`) % products.length;
+        ringNeighbours(products, start, limit * 2).forEach(addOne);
+    }
+
     return result;
+};
+
+export const getRelatedCategories = (category, products, limit = 8) => {
+    if (!category || !products || products.length === 0) return [];
+    const list = getCategoryList(products).filter((item) => item.category.slug !== category.slug);
+    const sameGroup = list.filter((item) => item.category.group === category.group);
+    const otherGroups = list.filter((item) => item.category.group !== category.group);
+    return [...sameGroup, ...otherGroups].slice(0, limit);
+};
+
+export const getProductVariants = (product, products) => {
+    if (!product || !products || products.length === 0) return [];
+    const family = clean(product.family);
+    if (!family) return [];
+    const variants = products.filter((item) => clean(item.family) === family);
+    if (variants.length <= 1) return [];
+    return [...variants].sort(compareProducts);
+};
+
+export const getVariantLabel = (variant) => {
+    const name = clean(variant?.name);
+    const family = clean(variant?.family);
+    if (family && name.toLowerCase().startsWith(family.toLowerCase())) {
+        const rest = name.slice(family.length).replace(/^[\s\-–:]+/, '').trim();
+        if (rest) return rest;
+    }
+    const level = clean(variant?.additionalInfo?.['Level Detail']);
+    if (level && !/^not specified$/i.test(level)) return level;
+    return name;
 };
 
 /* ───────────────────────── Product content ───────────────────────── */

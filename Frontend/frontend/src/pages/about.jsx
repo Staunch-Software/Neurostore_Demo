@@ -1,5 +1,8 @@
-import React, { useEffect } from 'react';
+import React, { useContext, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
+import InternalProductLinks from '../components/InternalProductLinks';
+import { ShopContext } from '../components/context/ShopContext';
 import './about.css'; // Fixed import path to point to current directory
 
 // All entries below are quoted from staunchtec.com (signature-projects, Client, Alliance pages).
@@ -51,6 +54,7 @@ const SourceLinks = ({ links }) => (
 );
 
 const About = () => {
+    const { products } = useContext(ShopContext);
     useEffect(() => {
         // Intersection Observer for scroll animations
         const observerOptions = {
@@ -141,9 +145,9 @@ const About = () => {
                                     <a href="#why-us" className="btn btn-primary">
                                         View Credentials
                                     </a>
-                                    <a href="/contact" className="btn btn-secondary">
+                                    <Link to="/contact" className="btn btn-secondary">
                                         Contact Us
-                                    </a>
+                                    </Link>
                                 </div>
                             </div>
 
@@ -401,6 +405,15 @@ const About = () => {
                     </div>
                 </div>
             </section>
+
+            <div className="container">
+                <InternalProductLinks
+                    products={products}
+                    seed="about"
+                    title="Products we provide"
+                    subtitle="Explore eight solutions across software, cybersecurity, backup, and AI hardware."
+                />
+            </div>
         </>
     );
 };

@@ -1,5 +1,6 @@
 import React from 'react';
 import SEO from '../components/SEO';
+import QuickLinksSection from '../components/QuickLinksSection';
 import { Link, useLocation } from 'react-router-dom';
 import '../components/policy-pages.css';
 
@@ -139,6 +140,13 @@ const PrivacyPolicy = () => {
             <li>Phone: +91 (044) 22353175</li>
             <li>Address: Staunch Technologies Pvt Ltd, No.18 (Old No. 166-A), 2nd Floor, Standard House, Mount Road, Little Mount, Chennai-600015</li>
           </ul>
+
+          <QuickLinksSection
+            variant="embedded"
+            kicker="Explore NeuroStore"
+            title="Quick Links"
+            subtitle="Jump to our product catalog, support, or other store policies."
+          />
         </div>
       </main>
     </div>

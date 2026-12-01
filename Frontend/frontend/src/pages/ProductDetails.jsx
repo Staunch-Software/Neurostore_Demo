@@ -6,7 +6,7 @@ import { createPortal } from 'react-dom';
 import { ShopContext } from '../components/context/ShopContext';
 import QuoteRequestModal from '../components/QuoteRequestModal';
 import { isQuoteOnly } from '../pricing';
-import { buildProductContent, getCategory, getRelatedProducts, productSlug } from '../catalog';
+import { buildProductContent, getCategory, getProductVariants, getRelatedProducts, getVariantLabel, productSlug } from '../catalog';
 import { Phone, CheckCircle2, Truck, Package, ShieldCheck, Mail, ChevronLeft, ShoppingCart, Check, Heart, X, Plus, Minus, Trash2, ArrowRight, ShieldCheck as Shield, Smartphone, CreditCard, Building2, WalletCards } from 'lucide-react';
 import './ProductDetails.css';
 import './ProductExtras.css';
@@ -45,7 +45,11 @@ const ProductDetails = () => {
 
     const category = useMemo(() => (product ? getCategory(product) : null), [product]);
     const extraContent = useMemo(() => (product ? buildProductContent(product) : null), [product]);
-    const relatedProducts = useMemo(() => (product ? getRelatedProducts(product, products) : []), [product, products]);
+    const variants = useMemo(() => (product ? getProductVariants(product, products) : []), [product, products]);
+    const relatedProducts = useMemo(
+        () => (product ? getRelatedProducts(product, products, 8).slice(0, 8) : []),
+        [product, products],
+    );
     
     // GA4 View Item Tracking
     useEffect(() => {
@@ -526,6 +530,42 @@ const ProductDetails = () => {
                     </div>
                 </div>
 
+                {variants.length > 1 && (
+                    <section className="pd-extra-section" aria-labelledby="pd-variants-heading">
+                        <h2 id="pd-variants-heading">
+                            Other Licensing Levels &amp; Editions ({variants.length})
+                        </h2>
+                        <p className="pd-extra-note">
+                            Compare all available licensing levels, subscription terms, and SKUs for <strong>{product.family}</strong>.
+                        </p>
+                        <div className="pd-variants-grid">
+                            {variants.map((variant) => {
+                                const isCurrent = variant.id === product.id;
+                                const label = getVariantLabel(variant);
+                                return (
+                                    <Link
+                                        key={variant.id}
+                                        to={`/products/${productSlug(variant)}`}
+                                        className={`pd-variant-card ${isCurrent ? 'pd-variant-card--active' : ''}`}
+                                        aria-current={isCurrent ? 'page' : undefined}
+                                        title={variant.name}
+                                    >
+                                        <span className="pd-variant-label">{label}</span>
+                                        <span className="pd-variant-meta">
+                                            {variant.term && <span className="pd-variant-term">{variant.term}</span>}
+                                            <strong className="pd-variant-price">
+                                                {isQuoteOnly(variant)
+                                                    ? 'Price on Request'
+                                                    : `₹${Number(variant.price).toLocaleString('en-IN')}`}
+                                            </strong>
+                                        </span>
+                                    </Link>
+                                );
+                            })}
+                        </div>
+                    </section>
+                )}
+
                 <div className="pd-bottom-section">
                     <div className="pd-tabs-header">
                         <button className={`pd-tab-btn ${activeTab === 'description' ? 'active' : ''}`} onClick={() => setActiveTab('description')}>Description</button>
@@ -628,6 +668,12 @@ const ProductDetails = () => {
                         </Link>
                     </section>
                 )}
+
+                <nav className="pd-context-links" aria-label="Related NeuroStore pages">
+                    <Link to={`/category/${category.slug}`}>Browse {category.title}</Link>
+                    <Link to="/categories">All Categories</Link>
+                    <Link to="/about">About NeuroStore</Link>
+                </nav>
             </div>
 
             {cartDrawer}

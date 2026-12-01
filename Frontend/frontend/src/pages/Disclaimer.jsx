@@ -1,5 +1,6 @@
 import React from 'react';
 import SEO from '../components/SEO';
+import QuickLinksSection from '../components/QuickLinksSection';
 import { Link, useLocation } from 'react-router-dom';
 import '../components/policy-pages.css';
 
@@ -175,6 +176,13 @@ const Disclaimer = () => {
           <div className="warning">
             <strong>Final Note:</strong> This disclaimer is designed to inform users of the limitations of our liability. By using our website and services, you acknowledge that you have read, understood, and agree to be bound by this disclaimer.
           </div>
+
+          <QuickLinksSection
+            variant="embedded"
+            kicker="Explore NeuroStore"
+            title="Quick Links"
+            subtitle="Jump to our product catalog, support, or other store policies."
+          />
         </div>
       </main>
     </div>
