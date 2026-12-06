@@ -1,0 +1,64 @@
+# NeuroStore
+
+> NeuroStore (neurostore.in) is the online store of Staunch Technologies Pvt Ltd, a GeM-registered enterprise IT and cybersecurity provider headquartered in Chennai, India, with an office in Singapore. It sells genuine software licences (Microsoft servers, Windows, Office LTSC, SQL Server, Extended Security Updates, Adobe), AI workstations and hardware, and IT services such as backup, cybersecurity and IT operations to businesses and government buyers in India.
+
+Key facts:
+- Prices are listed in Indian Rupees (INR) and exclude 18% GST; some products are "Price on Request".
+- Buyers can order online (checkout and payment on the site) or request a quote by phone or email.
+- Seller: Staunch Technologies Pvt Ltd, No.18 (Old No. 166-A), 2nd Floor, Standard House, Mount Road, Little Mount, Chennai - 600015, Tamil Nadu, India.
+- Sales phone: +91 93848 13818 | Office: +91 (044) 22353175 | Email: info@staunchtec.com
+
+## Main pages
+
+- [Home](https://neurostore.in/): Featured products, categories and brands
+- [All Products](https://neurostore.in/products): Full product catalogue with prices
+- [All Categories](https://neurostore.in/categories): Index of every product category
+- [About](https://neurostore.in/about): Company background, clients, certifications and alliances
+- [Contact](https://neurostore.in/contact): Sales enquiries and quotes
+
+## Microsoft licensing categories
+
+- [Windows Server](https://neurostore.in/category/windows-server)
+- [Windows Server CALs](https://neurostore.in/category/windows-server-cals)
+- [Windows Server ESU](https://neurostore.in/category/windows-server-esu): Extended Security Updates
+- [SQL Server](https://neurostore.in/category/sql-server)
+- [SQL Server ESU](https://neurostore.in/category/sql-server-esu): Extended Security Updates
+- [Exchange Server](https://neurostore.in/category/exchange-server)
+- [SharePoint Server](https://neurostore.in/category/sharepoint-server)
+- [Skype for Business Server](https://neurostore.in/category/skype-for-business-server)
+- [Project Server](https://neurostore.in/category/project-server)
+- [BizTalk Server](https://neurostore.in/category/biztalk-server)
+- [Windows Desktop](https://neurostore.in/category/windows-desktop)
+- [Windows 10 ESU](https://neurostore.in/category/windows-10-esu): Extended Security Updates
+- [Office LTSC](https://neurostore.in/category/office-ltsc)
+- [Project, Visio and Visual Studio](https://neurostore.in/category/project-visio-visual-studio)
+
+## Adobe categories
+
+- [Adobe Creative Cloud](https://neurostore.in/category/adobe-creative-cloud)
+- [Adobe Acrobat PDF](https://neurostore.in/category/adobe-acrobat-pdf)
+- [Adobe Acrobat Sign](https://neurostore.in/category/adobe-acrobat-sign)
+- [Adobe Photo and Imaging](https://neurostore.in/category/adobe-photo-imaging)
+- [Adobe Video and Audio](https://neurostore.in/category/adobe-video-audio)
+- [Adobe Design and Layout](https://neurostore.in/category/adobe-design-layout)
+- [Adobe eLearning and Technical](https://neurostore.in/category/adobe-elearning-technical)
+- [Adobe Web and Servers](https://neurostore.in/category/adobe-web-and-servers)
+- [Adobe Stock and Credits](https://neurostore.in/category/adobe-stock-and-credits)
+
+## Hardware and services
+
+- [AI Workstations](https://neurostore.in/category/ai-workstations)
+- [Backup and Recovery](https://neurostore.in/category/backup-and-recovery)
+- [Cybersecurity Services](https://neurostore.in/category/cybersecurity-services)
+- [IT Operations Services](https://neurostore.in/category/it-operations-services)
+
+## Policies
+
+- [Shipping Policy](https://neurostore.in/shipping-policy)
+- [Terms and Conditions](https://neurostore.in/terms-and-conditions)
+- [Privacy Policy](https://neurostore.in/privacy-policy)
+- [Disclaimer](https://neurostore.in/disclaimer)
+
+## Optional
+
+- [Sitemap](https://neurostore.in/sitemap.xml): Complete list of all product URLs

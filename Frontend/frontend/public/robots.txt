@@ -1,11 +1,62 @@
-User-agent: ClaudeBot
-Allow: /
+# AI search and answer engines (GEO / AEO)
 
+# ChatGPT (OpenAI)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /login
+Disallow: /cart
+Disallow: /wishlist
+Disallow: /brands
+Disallow: /admin
+
+# Claude (Anthropic)
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
 User-agent: Claude-User
 Allow: /
+Disallow: /login
+Disallow: /cart
+Disallow: /wishlist
+Disallow: /brands
+Disallow: /admin
 
+# Perplexity
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+Disallow: /login
+Disallow: /cart
+Disallow: /wishlist
+Disallow: /brands
+Disallow: /admin
+
+# Google Search and AI Overviews
+User-agent: Googlebot
+Allow: /
+Disallow: /login
+Disallow: /cart
+Disallow: /wishlist
+Disallow: /brands
+Disallow: /admin
+
+# Gemini (Google)
+User-agent: Google-Extended
+Allow: /
+Disallow: /login
+Disallow: /cart
+Disallow: /wishlist
+Disallow: /brands
+Disallow: /admin
+
+# All other crawlers
 User-agent: *
 Allow: /
 Disallow: /login
+Disallow: /cart
+Disallow: /wishlist
+Disallow: /brands
+Disallow: /admin
 
 Sitemap: https://neurostore.in/sitemap.xml
