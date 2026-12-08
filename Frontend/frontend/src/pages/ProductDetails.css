@@ -1095,3 +1095,18 @@
     .cart-drawer__header { padding: 18px 20px; }
     .cart-drawer__body   { padding: 14px; }
 }
+/* Primary quote CTA (sits above Add to Cart) */
+.pd-inquiry-btn--primary {
+    background: #b45309;
+    margin-bottom: 8px;
+    padding: 17px 15px;
+    font-size: 1rem;
+    box-shadow: 0 6px 16px rgba(180, 83, 9, 0.28);
+}
+.pd-inquiry-btn--primary:hover { background: #92400e; }
+.pd-quote-note {
+    margin: 0 0 14px;
+    font-size: 0.8rem;
+    color: #64748b;
+    text-align: center;
+}

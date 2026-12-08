@@ -2,6 +2,7 @@ import React, { useContext, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import SEO from '../components/SEO';
+import { breadcrumbSchema, collectionSchema } from '../seoSchema';
 import InternalProductLinks from '../components/InternalProductLinks';
 import { ShopContext } from '../components/context/ShopContext';
 import { isQuoteOnly } from '../pricing';
@@ -59,9 +60,22 @@ export const CategoryPage = () => {
     return (
         <>
             <SEO
-                title={`${category.title} - Buy Online in India | Neurostore`}
+                title={`${category.title} Licences - Buy Online in India | NeuroStore`}
                 description={description.slice(0, 300)}
                 keywords={`${category.title}, buy ${category.title} India, ${category.group} licences India, neurostore`}
+                jsonLd={[
+                    collectionSchema({
+                        name: category.title,
+                        description: description.slice(0, 300),
+                        url: `https://neurostore.in/category/${category.slug}`,
+                        products: entry.products.map((p) => ({ name: p.name, url: `https://neurostore.in/products/${productSlug(p)}` })),
+                    }),
+                    breadcrumbSchema([
+                        { name: 'Home', path: '/' },
+                        { name: 'Categories', path: '/categories' },
+                        { name: category.title, path: `/category/${category.slug}` },
+                    ]),
+                ]}
             />
             <div className="cat-page">
                 <div className="cat-container">

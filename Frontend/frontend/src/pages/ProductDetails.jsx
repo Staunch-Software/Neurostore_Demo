@@ -1,5 +1,6 @@
 import React, { useContext, useState, useEffect, useMemo, useRef } from 'react';
-import SEO from '../components/SEO';     
+import SEO from '../components/SEO';
+import { productSchema, breadcrumbSchema, faqSchema } from '../seoSchema';
 import { trackEvent, trackAdsConversion } from '../adsTracking'; 
 import { useParams, Link, useNavigate,  } from 'react-router-dom';
 import { createPortal } from 'react-dom';
@@ -176,6 +177,20 @@ const ProductDetails = () => {
         maximumFractionDigits: 2,
     });
 
+    const productUrl = `https://neurostore.in/products/${productName}`;
+    const quoteOnly = isQuoteOnly(product);
+    const termText = product.term || product.additionalInfo?.['Licence Term'] || '';
+    const seoTitle = `Buy ${product.name} Licence in India${quoteOnly ? ' - Get Quote' : ` - ₹${formatPrice(basePrice)} + GST`} | NeuroStore`;
+    const seoDescription = (
+        `${product.name}${termText ? ` (${termText})` : ''}: genuine ${product.brand || ''} licence with GST invoice. ` +
+        `${quoteOnly ? 'Request a bulk quote.' : `From ₹${formatPrice(basePrice)} + GST. Bulk quote available.`} ` +
+        `Instant email delivery across India.`
+    ).replace(/\s+/g, ' ').trim();
+
+    const handleQuoteClick = (source) => {
+        trackEvent('quote_click', { lead_source: source, item_id: String(product.id), item_name: product.name, currency: 'INR', value: basePrice });
+    };
+
     const cartProducts = products.filter(p => cartItems[p.id] > 0);
     const totalAmount  = getTotalCartAmount();
     const quoteProducts = cartProducts.filter(isQuoteOnly);
@@ -199,6 +214,7 @@ const ProductDetails = () => {
                 body:    JSON.stringify(inquiryData)
             });
             if (response.ok) {
+                trackEvent('generate_lead', { lead_source: 'product_inquiry_form', item_id: String(product.id), item_name: product.name, currency: 'INR', value: basePrice });
                 setShowSuccess(true);
                 setShowModal(false);
                 e.target.reset();
@@ -323,11 +339,21 @@ const ProductDetails = () => {
     return (
         <>
             <SEO
-                title={`Buy ${product.name} in India | Neurostore`}
-                description={`Buy ${product.name} at Neurostore India. ${product.shortDescription || ''} Call for best price, fast delivery across India. Genuine product with warranty.`}
+                title={seoTitle}
+                description={seoDescription}
                 keywords={`buy ${product.name} India, ${product.name} price India, ${product.name} online India, ${product.brand || ''} ${product.name}, ${product.category || ''} India, neurostore`}
                 ogImage={product.image || "https://neurostore.in/og-image.webp"}
                 ogType="product"
+                jsonLd={[
+                    productSchema(product, { url: productUrl, sku: productId || product.id, images: productImages }),
+                    breadcrumbSchema([
+                        { name: 'Home', path: '/' },
+                        { name: 'Categories', path: '/categories' },
+                        { name: category.title, path: `/category/${category.slug}` },
+                        { name: product.name, path: `/products/${productName}` },
+                    ]),
+                    faqSchema(extraContent.faqs),
+                ].filter(Boolean)}
             />
         <div className="product-details-wrapper">
             <div className="container">
@@ -470,14 +496,15 @@ const ProductDetails = () => {
                         )}
 
                         <div className="pd-action-row">
-                            <a href="tel:+919384813818" className="pd-call-btn">
-                                <Phone size={16} /> {product.enquiryOnly ? 'Call' : 'Call for Price'}
+                            <a href="tel:+919384813818" className="pd-call-btn" onClick={() => handleQuoteClick('phone_click')}>
+                                <Phone size={16} /> Call Sales
                             </a>
                             <a
                                 href={`https://wa.me/919384813818?text=Hi, I'm interested in ${encodeURIComponent(product.name)}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="pd-call-btn pd-whatsapp-btn"
+                                onClick={() => handleQuoteClick('whatsapp_click')}
                             >
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                                     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
@@ -501,15 +528,16 @@ const ProductDetails = () => {
                             <span><ShieldCheck  size={16} color="#10b981" /> Secure 256-bit Checkout</span>
                         </div>
 
+                        <button onClick={() => { handleQuoteClick('quote_button'); setShowModal(true); }} className="pd-inquiry-btn pd-inquiry-btn--primary">
+                            <Mail size={18} /> {quoteOnly ? 'REQUEST QUOTE' : 'GET BULK QUOTE'}
+                        </button>
+                        <p className="pd-quote-note">GST invoice &bull; Volume discounts &bull; Genuine licences</p>
+
                         <button
                             onClick={handleAddToCart}
                             className={`pd-cart-btn ${justAdded ? 'pd-cart-btn--added' : ''} ${inCart ? 'pd-cart-btn--in-cart' : ''}`}
                         >
                             {justAdded ? <><Check size={18} /> Added to Cart!</> : inCart ? <><ShoppingCart size={18} /> Add More ({cartCount} in cart)</> : <><ShoppingCart size={18} /> ADD TO CART</>}
-                        </button>
-
-                        <button onClick={() => setShowModal(true)} className="pd-inquiry-btn">
-                            <Mail size={18} /> SEND INQUIRY
                         </button>
 
                         <div className="pd-logistics">

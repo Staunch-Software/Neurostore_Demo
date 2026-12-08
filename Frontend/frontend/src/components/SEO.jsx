@@ -7,7 +7,8 @@ function SEO({
   keywords,
   ogImage = 'https://neurostore.in/og-image.webp',
   ogType = 'website',
-  noindex = false
+  noindex = false,
+  jsonLd = null
 }) {
   const location = useLocation();
   const cleanPath = location.pathname.replace(/\/+$/, '') || '/';
@@ -36,6 +37,11 @@ function SEO({
       {title && <meta name="twitter:title" content={title} />}
       {description && <meta name="twitter:description" content={description} />}
       <meta name="twitter:image" content={ogImage} />
+
+      {/* ── Structured data (JSON-LD) ── */}
+      {jsonLd && (Array.isArray(jsonLd) ? jsonLd : [jsonLd]).map((item, i) => (
+        <script key={i} type="application/ld+json">{JSON.stringify(item)}</script>
+      ))}
     </Helmet>
   );
 }

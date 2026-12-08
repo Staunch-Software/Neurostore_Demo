@@ -1,5 +1,6 @@
 import React, { useContext, useEffect, useState } from 'react';
 import SEO from '../components/SEO';
+import { organizationSchema, webSiteSchema } from '../seoSchema';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BadgeCheck, Headphones, Search, ShieldCheck, Truck } from 'lucide-react';
 import '../pages/home.css';
@@ -111,9 +112,10 @@ const Home = () => {
     return (
         <>
             <SEO
-                title="Buy AI Cameras, GPU Servers & AI Hardware in India | Neurostore"
-                description="Neurostore is India's trusted AI hardware store. Buy AI cameras, GPU workstations, NVIDIA graphics cards, Raspberry Pi, developer kits and cybersecurity solutions. Fast delivery across India."
-                keywords="buy AI camera India, AI hardware store India, GPU server price India, NVIDIA RTX 5090 buy India, Raspberry Pi 5 buy India, AI workstation India, neurostore"
+                title="Buy Microsoft & Adobe Software Licences in India | Windows Server, SQL Server, Office | NeuroStore"
+                description="Genuine Microsoft and Adobe software licences for Indian businesses: Windows Server, SQL Server, Office LTSC, ESU, Acrobat and Creative Cloud. GST invoice, bulk quotes, instant email delivery. Also AI workstations and cybersecurity."
+                keywords="buy Microsoft licence India, Windows Server licence price India, SQL Server licence India, Windows 10 ESU India, Office LTSC 2024 India, Adobe Acrobat India, Windows Server CAL, AI workstation India, neurostore"
+                jsonLd={[organizationSchema(), webSiteSchema()]}
                 ogImage="https://neurostore.in/og-image.webp"
                 ogType="website"
             />
@@ -122,16 +124,17 @@ const Home = () => {
                     <div className="storefront-hero-shade" />
                     <div className="container storefront-hero-content">
                         <p className="storefront-kicker">India&apos;s AI technology marketplace</p>
-                        <h1>NeuroStore</h1>
+                        <h1>Genuine Microsoft &amp; Adobe Software Licences for Indian Businesses</h1>
                         <p className="storefront-hero-copy">
-                            Enterprise software, AI workstations, cybersecurity and infrastructure products,
-                            sourced for teams that need technology to work from day one.
+                            NeuroStore by Staunch Technologies supplies Windows Server, SQL Server, Office LTSC,
+                            Extended Security Updates and Adobe licences, plus AI workstations and cybersecurity,
+                            with GST invoices and bulk quotes for businesses and government buyers.
                         </p>
                         <div className="storefront-hero-actions">
                             <Link to="/products" className="storefront-primary-btn">
                                 Shop all products <ArrowRight size={18} />
                             </Link>
-                            <Link to="/contact" className="storefront-secondary-btn">Talk to a specialist</Link>
+                            <Link to="/contact" className="storefront-secondary-btn">Get a Quote</Link>
                         </div>
                         <Link to="/products" className="storefront-search-prompt" aria-label="Search the NeuroStore catalog">
                             <Search size={20} />

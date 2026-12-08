@@ -278,8 +278,8 @@ const Contact = () => {
     return (
         <>
 <SEO
-  title="Contact Neurostore | AI Hardware Sales & Support India"
-  description="Contact Neurostore for AI hardware sales, GPU pricing, bulk orders and technical support. Reach us at our Chennai office or via WhatsApp, email and phone."
+  title="Contact NeuroStore | Get a Software Licence Quote | Chennai, India"
+  description="Request a quote for Microsoft and Adobe licences, ESU, AI workstations and IT services. Call +91 93848 13818, WhatsApp or email our Chennai sales team."
   keywords="contact neurostore, AI hardware support India, GPU sales inquiry India, bulk AI hardware order India, neurostore Chennai"
   ogImage="https://neurostore.in/og-image.webp"
   ogType="website"

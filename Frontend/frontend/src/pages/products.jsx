@@ -238,8 +238,8 @@ const Products = () => {
 
     // Single static SEO block — no per-category SEO needed anymore
     const currentSEO = {
-        title: "Buy AI Hardware & Technology Products Online India | Neurostore",
-        description: "Shop AI cameras, GPU servers, AI workstations, developer kits, graphics cards and cybersecurity software at Neurostore India. Best prices with fast delivery.",
+        title: "All Products: Microsoft, Adobe Licences & AI Hardware in India | NeuroStore",
+        description: "Browse the full NeuroStore catalogue: Windows Server, SQL Server, Office LTSC, ESU, Adobe software, AI workstations and cybersecurity. Prices in INR, GST invoice, bulk quotes available.",
         keywords: "buy AI hardware India, AI products online India, GPU server buy India, AI camera price India, AI workstation buy, NVIDIA GPU India, developer kit buy India, AI tech store India"
     };
 
