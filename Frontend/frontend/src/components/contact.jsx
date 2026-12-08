@@ -288,9 +288,9 @@ const Contact = () => {
             <div className="contact-page-container contact-page-contact-container">
                 <div className="contact-page-contact-header contact-page-animate-on-scroll">
                     <span className="contact-page-contact-badge">Get in Touch</span>
-                    <h2 className="contact-page-contact-title">
+                    <h1 className="contact-page-contact-title">
                         We're Here to <span className="contact-page-text-gradient">Help You</span>
-                    </h2>
+                    </h1>
                     <p className="contact-page-contact-description">
                         Have questions about our AI products and solutions? Our team is ready to assist you. Reach out through any of the channels below.
                     </p>

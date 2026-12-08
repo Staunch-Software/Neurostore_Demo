@@ -123,7 +123,7 @@ const Home = () => {
                 <section className="storefront-hero" style={{ backgroundImage: `url(${heroBanner})` }}>
                     <div className="storefront-hero-shade" />
                     <div className="container storefront-hero-content">
-                        <p className="storefront-kicker">India&apos;s AI technology marketplace</p>
+                        <p className="storefront-kicker">Software licences, AI hardware &amp; IT services</p>
                         <h1>Genuine Microsoft &amp; Adobe Software Licences for Indian Businesses</h1>
                         <p className="storefront-hero-copy">
                             NeuroStore by Staunch Technologies supplies Windows Server, SQL Server, Office LTSC,

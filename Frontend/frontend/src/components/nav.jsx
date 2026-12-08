@@ -171,7 +171,7 @@ export const Navbar = () => {
               +91 93848 13818
             </a>
 
-            <a href="mailto:info@neurostore.ai" className="neuro-contact-link">
+            <a href="mailto:info@staunchtec.com" className="neuro-contact-link">
               <Mail size={14} />
               info@staunchtec.com
             </a>

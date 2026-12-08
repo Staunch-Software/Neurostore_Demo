@@ -144,7 +144,31 @@ async function main() {
       }
       queue.push({ urlPath, selector: 'h1.cat-title', outDir, outFile });
     }
-    const totalJobs = queue.length + skipped;
+
+    let deferredHomeJob = null;
+    // Static pages: always re-rendered (dist/index.html always exists after a build).
+    // `selector` may be an array: all must appear before the HTML is captured.
+    const staticPages = [
+      { urlPath: '/', selector: ['.storefront-hero h1', '.storefront-home a[href^="/products/"]'], file: 'index.html' },
+      { urlPath: '/products', selector: ['.neuro-products-header', 'a[href^="/products/"]'] },
+      { urlPath: '/about', selector: ['h1'] },
+      { urlPath: '/contact', selector: ['h1'] },
+      { urlPath: '/privacy-policy', selector: ['h1'] },
+      { urlPath: '/terms-and-conditions', selector: ['h1'] },
+      { urlPath: '/shipping-policy', selector: ['h1'] },
+      { urlPath: '/disclaimer', selector: ['h1'] },
+    ];
+    // PRERENDER_ONLY_STATIC=1: skip products/categories (quick test of the static pages)
+    if (process.env.PRERENDER_ONLY_STATIC === '1') queue.length = 0;
+    for (const page of staticPages) {
+      const outDir = page.urlPath === '/' ? distDir : path.join(distDir, ...page.urlPath.split('/').filter(Boolean));
+      const job = { urlPath: page.urlPath, selector: page.selector, outDir, outFile: path.join(outDir, page.file || 'index.html') };
+      // Home overwrites dist/index.html, which the preview server uses as the SPA shell for every
+      // other route. Render it LAST so no other page is captured with home's head tags in the shell.
+      if (page.urlPath === '/') deferredHomeJob = job;
+      else queue.push(job);
+    }
+    const totalJobs = queue.length + skipped + (deferredHomeJob ? 1 : 0);
 
     let nextIndex = 0;
     let lastRestartAt = completed;
@@ -154,7 +178,9 @@ async function main() {
       for (let attempt = 1; attempt <= 3; attempt++) {
         try {
           await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
-          await page.waitForSelector(job.selector, { timeout: 15000 });
+          for (const sel of [].concat(job.selector)) {
+            await page.waitForSelector(sel, { timeout: 15000 });
+          }
           break;
         } catch (e) {
           if (attempt === 3) throw e;
@@ -243,6 +269,17 @@ async function main() {
     await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
 
     if (fatalError) throw fatalError;
+
+    if (deferredHomeJob) {
+      const homePage = await newPage(browser);
+      try {
+        await renderOne(homePage, deferredHomeJob);
+        success++;
+        console.log(`[${++completed}/${totalJobs}] OK  / (home, rendered last)`);
+      } finally {
+        await homePage.close().catch(() => {});
+      }
+    }
 
     console.log(`\nDone. ${success} rendered, ${skipped} already done, ${failed} failed.`);
     if (failed > 0) throw new Error(`${failed} pages failed to render`);

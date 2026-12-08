@@ -107,9 +107,12 @@
     margin-bottom: 30px;
 }
 
+.neuro-products-header h1,
 .neuro-products-header h2 {
     font-family: 'Space Grotesk', sans-serif;
     font-size: 2rem;
+    font-weight: 700;
+    margin: 0.83em 0;
     color: #1a1a1a;
 }
 

@@ -109,7 +109,7 @@ const Payment = () => {
         if (amount > MAX_AMOUNT) {
             setPayError(
                 `Amount ₹${fmt(amount)} exceeds the maximum allowed limit of ₹${fmt(MAX_AMOUNT)}. ` +
-                `Please contact us at info@neurostore.ai to complete this order manually.`
+                `Please contact us at info@staunchtec.com to complete this order manually.`
             );
             return;
         }

@@ -256,8 +256,8 @@ const Products = () => {
             <main className="neuro-products-content">
                 <div className="neuro-products-header">
                     <div>
-                        <h2>Inventory</h2>
-                        <p className="inventory-subtitle">Security, IT operations, and backup solutions</p>
+                        <h1>All Products</h1>
+                        <p className="inventory-subtitle">Microsoft and Adobe licences, AI workstations, cybersecurity and backup</p>
                     </div>
                     <span className="result-indicator">
                         Showing <strong>{filtered.length === 0 ? 0 : indexOfFirstItem + 1}-{Math.min(indexOfLastItem, filtered.length)}</strong> of <strong>{filtered.length}</strong> results

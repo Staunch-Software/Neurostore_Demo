@@ -116,11 +116,11 @@ const About = () => {
                                 
                                 
                              
-                                <h2 className="about-title">
+                                <h1 className="about-title">
                                     Enterprise IT Expertise,
                                     <span className="text-gradient"> Now Online</span>
                                     
-                                </h2>
+                                </h1>
                              
                                 <p className="about-description">
                                     NeuroStore is the online store of Staunch Technologies Pvt Ltd, an
