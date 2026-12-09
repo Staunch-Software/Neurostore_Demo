@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import '../pages/bookservice.css';
+import { trackLead } from '../adsTracking';
 
 const BookService = ({ open, onClose, serviceName, services }) => {
   const [selectedService, setSelectedService] = useState(serviceName || '');
@@ -46,6 +47,7 @@ const BookService = ({ open, onClose, serviceName, services }) => {
       const data = await response.json();
 
       if (data.status === "success") {
+        trackLead('book_service', { item_name: selectedService });
         setFormData({
           name: "",
           email: "",

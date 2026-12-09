@@ -1,6 +1,6 @@
 import React, { useContext, useState, useEffect, useMemo, useRef } from 'react';
 import SEO from '../components/SEO';
-import { productSchema, breadcrumbSchema, faqSchema } from '../seoSchema';
+import { productSchema, breadcrumbSchema, faqSchema, trimMeta } from '../seoSchema';
 import { trackEvent, trackAdsConversion } from '../adsTracking'; 
 import { useParams, Link, useNavigate,  } from 'react-router-dom';
 import { createPortal } from 'react-dom';
@@ -179,13 +179,10 @@ const ProductDetails = () => {
 
     const productUrl = `https://neurostore.in/products/${productName}`;
     const quoteOnly = isQuoteOnly(product);
-    const termText = product.term || product.additionalInfo?.['Licence Term'] || '';
     const seoTitle = `Buy ${product.name} Licence in India${quoteOnly ? ' - Get Quote' : ` - ₹${formatPrice(basePrice)} + GST`} | NeuroStore`;
-    const seoDescription = (
-        `${product.name}${termText ? ` (${termText})` : ''}: genuine ${product.brand || ''} licence with GST invoice. ` +
-        `${quoteOnly ? 'Request a bulk quote.' : `From ₹${formatPrice(basePrice)} + GST. Bulk quote available.`} ` +
-        `Instant email delivery across India.`
-    ).replace(/\s+/g, ' ').trim();
+    // Keep the useful tail (price, quote, delivery) intact; shorten only a very long product name.
+    const descTail = `Genuine ${product.brand || ''} licence, ${quoteOnly ? 'bulk quote on request' : `₹${formatPrice(basePrice)} + GST. Bulk quote`}, instant email delivery.`.replace(/\s+/g, ' ');
+    const seoDescription = `${trimMeta(product.name, 155 - descTail.length - 2)}: ${descTail}`;
 
     const handleQuoteClick = (source) => {
         trackEvent('quote_click', { lead_source: source, item_id: String(product.id), item_name: product.name, currency: 'INR', value: basePrice });

@@ -2,7 +2,8 @@ import React, { useContext, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import SEO from '../components/SEO';
-import { breadcrumbSchema, collectionSchema } from '../seoSchema';
+import { breadcrumbSchema, collectionSchema, trimMeta } from '../seoSchema';
+import QuickQuoteForm from '../components/QuickQuoteForm';
 import InternalProductLinks from '../components/InternalProductLinks';
 import { ShopContext } from '../components/context/ShopContext';
 import { isQuoteOnly } from '../pricing';
@@ -61,7 +62,7 @@ export const CategoryPage = () => {
         <>
             <SEO
                 title={`${category.title} Licences - Buy Online in India | NeuroStore`}
-                description={description.slice(0, 300)}
+                description={trimMeta(description)}
                 keywords={`${category.title}, buy ${category.title} India, ${category.group} licences India, neurostore`}
                 jsonLd={[
                     collectionSchema({
@@ -89,6 +90,7 @@ export const CategoryPage = () => {
                         <span className="cat-group-badge">{category.group}</span>
                         <h1 className="cat-title">{category.title}</h1>
                         <p className="cat-description">{description}</p>
+                        <a className="cat-quote-link" href="#category-quote">Request a quote for {category.title}</a>
                     </header>
 
                     {families.length > 1 && (
@@ -125,6 +127,13 @@ export const CategoryPage = () => {
                             </ul>
                         </section>
                     ))}
+
+                    <QuickQuoteForm
+                        id="category-quote"
+                        source={`category_${category.slug}`}
+                        product={category.title}
+                        title={`Need a quote for ${category.title}?`}
+                    />
 
                     {otherCategories.length > 0 && (
                         <section className="cat-more">

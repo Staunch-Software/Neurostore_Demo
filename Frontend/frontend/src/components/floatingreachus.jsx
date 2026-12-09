@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { MessageCircle, Send, RefreshCw, Sparkles } from 'lucide-react';
 import '../pages/floatingreachus.css';
+import { trackLead } from '../adsTracking';
 
 const FloatingReachUs = () => {
   const [open, setOpen] = useState(false);
@@ -53,6 +54,7 @@ const FloatingReachUs = () => {
         const data = await response.json();
 
         if (data.status === "success") {
+            trackLead('floating_reach_us', { item_name: productInterest || 'General Inquiry' });
             setSubmitted(true);
             setTimeout(() => {
                 setSubmitted(false);

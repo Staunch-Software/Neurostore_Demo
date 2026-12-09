@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
 import '../pages/ProductDetails.css';
+import { trackLead } from '../adsTracking';
 
 const QuoteRequestModal = ({ items, onClose, onSent }) => {
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -25,6 +26,7 @@ const QuoteRequestModal = ({ items, onClose, onSent }) => {
                 }),
             });
             if (response.ok) {
+                trackLead('cart_quote_request', { item_name: productList });
                 setSent(true);
                 onSent?.();
             } else {

@@ -286,3 +286,5 @@
         grid-template-columns: 1fr;
     }
 }
+
+.cat-quote-link { display: inline-block; margin-top: 12px; font-weight: 700; color: #b45309; text-decoration: underline; }

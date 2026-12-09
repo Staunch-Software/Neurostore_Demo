@@ -10,6 +10,16 @@ const abs = (url) => {
 };
 
 export const ORG_ID = `${SITE}/#organization`;
+export const LOCAL_ID = `${SITE}/#localbusiness`;
+
+// Trim text to a meta-description length at a word boundary.
+export const trimMeta = (text, max = 155) => {
+    const clean = String(text || '').replace(/\s+/g, ' ').trim();
+    if (clean.length <= max) return clean;
+    const cut = clean.slice(0, max - 1);
+    const lastSpace = cut.lastIndexOf(' ');
+    return `${cut.slice(0, lastSpace > 80 ? lastSpace : cut.length).replace(/[\s,;:.-]+$/, '')}\u2026`;
+};
 
 export const organizationSchema = () => ({
     '@context': 'https://schema.org',
@@ -31,6 +41,10 @@ export const organizationSchema = () => ({
         postalCode: '600015',
         addressCountry: 'IN',
     },
+    location: [
+        { '@id': LOCAL_ID },
+        { '@type': 'Place', name: 'Staunch Technologies, Singapore office', address: { '@type': 'PostalAddress', addressCountry: 'SG' } },
+    ],
     contactPoint: [
         {
             '@type': 'ContactPoint',
@@ -41,6 +55,28 @@ export const organizationSchema = () => ({
             availableLanguage: ['English'],
         },
     ],
+});
+
+// Chennai head office as a LocalBusiness node (only details published on the site).
+export const localBusinessSchema = () => ({
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    '@id': LOCAL_ID,
+    name: 'NeuroStore by Staunch Technologies Pvt Ltd',
+    url: SITE,
+    image: `${SITE}/og-image.webp`,
+    telephone: ['+91-93848-13818', '+91-44-22353175'],
+    email: 'info@staunchtec.com',
+    parentOrganization: { '@id': ORG_ID },
+    areaServed: { '@type': 'Country', name: 'India' },
+    address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'No.18 (Old No. 166-A), 2nd Floor, Standard House, Mount Road, Little Mount',
+        addressLocality: 'Chennai',
+        addressRegion: 'Tamil Nadu',
+        postalCode: '600015',
+        addressCountry: 'IN',
+    },
 });
 
 export const webSiteSchema = () => ({

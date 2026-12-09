@@ -11,3 +11,8 @@
    export function trackAdsConversion(sendTo, params = {}) {
      trackEvent('conversion', { send_to: sendTo, ...params });
    }
+
+// GA4 recommended event: fire ONLY after a form was accepted by the backend.
+export function trackLead(source, params = {}) {
+  trackEvent('generate_lead', { lead_source: source, currency: 'INR', ...params });
+}

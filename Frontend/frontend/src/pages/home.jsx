@@ -1,33 +1,23 @@
 import React, { useContext, useEffect, useState } from 'react';
 import SEO from '../components/SEO';
-import { organizationSchema, webSiteSchema } from '../seoSchema';
+import { organizationSchema, localBusinessSchema, webSiteSchema } from '../seoSchema';
+import { trackLead } from '../adsTracking';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BadgeCheck, Headphones, Search, ShieldCheck, Truck } from 'lucide-react';
 import '../pages/home.css';
 import BookService from '../components/bookservice';
 import InternalProductLinks from '../components/InternalProductLinks';
+import QuickQuoteForm from '../components/QuickQuoteForm';
 import { ShopContext } from '../components/context/ShopContext';
 import { FEATURED_CATEGORY_SLUGS, getCategoryBySlug } from '../catalog';
 import heroBanner from '../assets/hero-banner-1.jpg';
 
-const backendUrl = import.meta.env.VITE_API_URL || "";
-
 const generateSlug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
-
-const enquiryMessages = [
-    "Can't find the product you're looking for?",
-    'Need help choosing the right technology?',
-    'Looking for a product that is not listed?',
-    'Need a custom quote for your business?',
-    'Unsure which license fits your team?',
-];
 
 const Home = () => {
     const { products } = useContext(ShopContext);
     const [bookingOpen, setBookingOpen] = useState(false);
     const [selectedService, setSelectedService] = useState('');
-
-    const [thankYouOpen, setThankYouOpen] = useState(false);
 
     const featuredProducts = products
         .filter((product) => product.price && product.image)
@@ -77,45 +67,13 @@ const Home = () => {
         };
     }, []);
 
-    // ===== SEND INQUIRY TO UNIFIED PYTHON BACKEND =====
-    const handleFormSubmit = async (e) => {
-        e.preventDefault();
-
-        const inquiryData = {
-            name: e.target.name.value,
-            email: e.target.email.value,
-            phone: e.target.phone.value,
-            product: e.target.product.value,
-            message: e.target.message.value
-        };
-
-        try {
-            // Python Backend handles this natively now
-            const response = await fetch(`${backendUrl || 'https://neurostore.in'}/api/inquiry`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(inquiryData)
-            });
-
-            if (response.ok) {
-                setThankYouOpen(true);
-                e.target.reset();
-            } else {
-                alert("Sorry, there was an issue sending your inquiry to the server.");
-            }
-        } catch (error) {
-            console.error("Backend Server Error:", error);
-            alert("Could not connect to the backend server. Please ensure app.py is running!");
-        }
-    };
-
     return (
         <>
             <SEO
                 title="Buy Microsoft & Adobe Software Licences in India | Windows Server, SQL Server, Office | NeuroStore"
                 description="Genuine Microsoft and Adobe software licences for Indian businesses: Windows Server, SQL Server, Office LTSC, ESU, Acrobat and Creative Cloud. GST invoice, bulk quotes, instant email delivery. Also AI workstations and cybersecurity."
                 keywords="buy Microsoft licence India, Windows Server licence price India, SQL Server licence India, Windows 10 ESU India, Office LTSC 2024 India, Adobe Acrobat India, Windows Server CAL, AI workstation India, neurostore"
-                jsonLd={[organizationSchema(), webSiteSchema()]}
+                jsonLd={[organizationSchema(), localBusinessSchema(), webSiteSchema()]}
                 ogImage="https://neurostore.in/og-image.webp"
                 ogType="website"
             />
@@ -134,7 +92,7 @@ const Home = () => {
                             <Link to="/products" className="storefront-primary-btn">
                                 Shop all products <ArrowRight size={18} />
                             </Link>
-                            <Link to="/contact" className="storefront-secondary-btn">Get a Quote</Link>
+                            <a href="#get-quote" className="storefront-secondary-btn">Get a Quote</a>
                         </div>
                         <Link to="/products" className="storefront-search-prompt" aria-label="Search the NeuroStore catalog">
                             <Search size={20} />
@@ -144,17 +102,12 @@ const Home = () => {
                     </div>
                 </section>
 
-                <div className="enquiry-ticker-wrapper" aria-label="Product enquiry contact">
-                    <div className="enquiry-ticker-track">
-                        {[...enquiryMessages, ...enquiryMessages].map((message, index) => (
-                            <span key={index} className="enquiry-ticker-item">
-                                {message}&nbsp;
-                                <strong>Enquire now:</strong>&nbsp;
-                                <a href="tel:+919384813818" className="ticker-phone">+91 93848 13818</a>
-                                <span className="ticker-sep">✦</span>
-                            </span>
-                        ))}
-                    </div>
+                <div className="enquiry-banner" role="region" aria-label="Product enquiry contact">
+                    <span>Need a custom quote or help choosing the right licence?</span>
+                    <a href="tel:+919384813818" className="enquiry-banner-phone" onClick={() => trackLead('home_banner_call')}>
+                        Call +91 93848 13818
+                    </a>
+                    <a href="#get-quote" className="enquiry-banner-link">Request a quote</a>
                 </div>
 
                 <section className="storefront-benefits" aria-label="Shopping benefits">
@@ -485,49 +438,7 @@ const Home = () => {
                 </div>
             </section>
 
-            {/* INQUIRY FORM SECTION */}
-            <section className="inquiry-section">
-                <div className="container inquiry-container">
-                    <div className="section-header">
-                        <h2>Get in Touch</h2>
-                        <p>Have questions about our AI products? Fill out the form below and our team will get back to you shortly.</p>
-                    </div>
-                    <form className="inquiry-form" onSubmit={handleFormSubmit}>
-                        <div className="form-row">
-                            <div className="form-group">
-                                <label htmlFor="name">Full Name *</label>
-                                <input type="text" id="name" name="name" required />
-                            </div>
-                            <div className="form-group">
-                                <label htmlFor="email">Email Address *</label>
-                                <input type="email" id="email" name="email" required />
-                            </div>
-                        </div>
-                        <div className="form-row">
-                            <div className="form-group">
-                                <label htmlFor="phone">Phone Number *</label>
-                                <input type="tel" id="phone" name="phone" required />
-                            </div>
-                            <div className="form-group">
-                                <label htmlFor="product">Product Interest</label>
-                                <select id="product" name="product">
-                                    <option value="">Select a product</option>
-                                    <option value="ai-camera">AI Cameras</option>
-                                    <option value="ai-server">AI Servers</option>
-                                    <option value="ai-workstation">AI Workstations</option>
-                                    <option value="ai-books">AI Learning Resources</option>
-                                    <option value="other">Other</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div className="form-group">
-                            <label htmlFor="message">Your Message *</label>
-                            <textarea id="message" name="message" required></textarea>
-                        </div>
-                        <button type="submit" className="submit-btn">Send Inquiry</button>
-                    </form>
-                </div>
-            </section>
+            <QuickQuoteForm id="get-quote" source="home" title="Get a Quote for Your Business" />
 
             <div className="container">
                 <InternalProductLinks
@@ -537,22 +448,6 @@ const Home = () => {
                     subtitle="Explore eight selected software and hardware solutions available on NeuroStore."
                 />
             </div>
-
-            {/* THANK YOU MODAL */}
-            {thankYouOpen && (
-                <div className="thankyou-overlay">
-                    <div className="thankyou-modal">
-                        <button className="thankyou-close-x" onClick={() => setThankYouOpen(false)}>✕</button>
-                        <h2 className="thankyou-title">Thank You!</h2>
-                        <p className="thankyou-message">
-                            We have received your message. Our team will reach out to you soon!
-                        </p>
-                        <button className="thankyou-btn" onClick={() => setThankYouOpen(false)}>
-                            Close
-                        </button>
-                    </div>
-                </div>
-            )}
 
             {/* Booking Dialog Component */}
             <BookService

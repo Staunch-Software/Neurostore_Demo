@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import SEO from '../components/SEO';
 import QuickLinksSection from '../components/QuickLinksSection';
+import { trackLead } from '../adsTracking';
 import './contact.css';
 
 // ===== CAPTCHA COMPONENT =====
@@ -258,6 +259,7 @@ const Contact = () => {
         const data = await response.json();
 
         if (data.status === "success") {
+          trackLead('contact_form', { item_name: selectedProduct || 'General Inquiry' });
           setShowModal(true);
           form.reset();
           setIsCaptchaVerified(false);
