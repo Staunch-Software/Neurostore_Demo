@@ -1,0 +1,58 @@
+.guide-page { background: #f8fafc; padding: 32px 0 48px; }
+.guide-container { max-width: 860px; margin: 0 auto; padding: 0 20px; color: #1e293b; line-height: 1.7; }
+.guide-breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: #64748b; margin-bottom: 18px; }
+.guide-breadcrumb a { color: #2563eb; text-decoration: none; }
+.guide-title { font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.2; margin: 0 0 8px; color: #0f172a; }
+.guide-meta { margin: 0 0 18px; font-size: 0.85rem; color: #64748b; }
+.guide-intro { font-size: 1.05rem; margin: 0 0 20px; }
+.guide-cta {
+    display: inline-flex; align-items: center; gap: 8px; margin-bottom: 8px; padding: 12px 18px;
+    background: #b45309; color: #fff; border-radius: 8px; font-weight: 700; text-decoration: none;
+}
+.guide-cta:hover { background: #92400e; }
+.guide-container h2 { font-size: 1.35rem; margin: 30px 0 8px; color: #0f172a; }
+.guide-container ul { padding-left: 20px; }
+.guide-container li { margin-bottom: 6px; }
+.guide-faq { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px; margin-bottom: 8px; }
+.guide-faq summary { cursor: pointer; font-weight: 600; }
+.guide-faq p { margin: 8px 0 0; }
+.guide-list { list-style: none; padding: 0; display: grid; gap: 14px; }
+.guide-list a {
+    display: block; padding: 18px 20px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px;
+    text-decoration: none; color: inherit;
+}
+.guide-list a:hover { border-color: #2563eb; }
+.guide-list strong { display: block; font-size: 1.1rem; color: #0f172a; margin-bottom: 4px; }
+.guide-list span { display: block; color: #475569; font-size: 0.95rem; }
+.guide-list em { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; color: #2563eb; font-style: normal; font-weight: 600; }
+.guide-more ul { list-style: none; padding: 0; }
+.guide-more a { color: #2563eb; }
+
+/* ---- Quote form inside a guide ---- */
+.guide-container .qq-section { padding: 36px 0 8px; }
+.guide-container .qq-box {
+    grid-template-columns: 1fr; gap: 22px; padding: 32px; border-radius: 18px;
+}
+.guide-container .qq-intro h2 { margin: 0 0 8px; font-size: 1.6rem; color: #fff; }
+.guide-container .qq-intro p { margin: 0 0 14px; color: rgba(235, 228, 255, 0.92); line-height: 1.55; }
+.guide-container .qq-form input,
+.guide-container .qq-form textarea { padding: 13px 15px; border-radius: 10px; border: 1px solid #e2e8f0; line-height: 1.4; }
+.guide-container .qq-form input::placeholder,
+.guide-container .qq-form textarea::placeholder { color: #94a3b8; }
+.guide-container .qq-form textarea { resize: vertical; min-height: 96px; }
+.guide-container .qq-form button { border-radius: 10px; padding: 15px; }
+.guide-container .qq-form button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* ---- More guides as cards ---- */
+.guide-more { margin-top: 36px; }
+.guide-more ul { list-style: none; padding: 0; display: grid; gap: 12px; }
+.guide-more li { margin: 0; }
+.guide-more a {
+    display: block; padding: 14px 18px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px;
+    color: #0f172a; font-weight: 600; text-decoration: none; transition: border-color .2s, box-shadow .2s;
+}
+.guide-more a:hover { border-color: #2563eb; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.12); color: #2563eb; }
+
+@media (max-width: 600px) {
+    .guide-container .qq-box { padding: 22px 18px; }
+}

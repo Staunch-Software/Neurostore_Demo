@@ -11,6 +11,7 @@ import ProductDetails from './pages/ProductDetails';
 import About from './pages/about';
 import Brands from './components/Brandcomponents';
 import { CategoryPage, CategoriesIndex } from './pages/Categories';
+import { GuidesIndex, GuidePage } from './pages/Guides';
 import Wishlist from './components/wishlist';
 import Cart from './components/cart';
 import Contact from './components/contact';
@@ -65,6 +66,8 @@ function App() {
               <Route path="/brands" element={<Brands />} />
               <Route path="/categories" element={<CategoriesIndex />} />
               <Route path="/category/:categorySlug" element={<CategoryPage />} />
+              <Route path="/guides" element={<GuidesIndex />} />
+              <Route path="/guides/:guideSlug" element={<GuidePage />} />
 
               <Route path="/wishlist" element={<Wishlist />} />
               <Route path="/cart" element={<Cart />} />

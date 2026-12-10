@@ -44,6 +44,7 @@ const Footer = () => {
                 <li><Link to="/products?brand=Adobe">Adobe</Link></li>
                 <li><Link to="/products?brand=AI%20PC">AI PC</Link></li>
                 <li><Link to="/categories">All Categories</Link></li>
+                <li><Link to="/guides">Buying Guides</Link></li>
               </ul>
             </div>
 

@@ -52,6 +52,13 @@ Key facts:
 - [Cybersecurity Services](https://neurostore.in/category/cybersecurity-services)
 - [IT Operations Services](https://neurostore.in/category/it-operations-services)
 
+## Buying guides
+
+- [All guides](https://neurostore.in/guides): Licensing guides for Indian businesses
+- [Windows 10 ESU for business](https://neurostore.in/guides/windows-10-esu-india): What ESU covers, 3-year structure, how to buy
+- [SQL Server 2014 ESU](https://neurostore.in/guides/sql-server-2014-esu-india): End of support dates, eligibility, how to buy
+- [Windows Server licensing](https://neurostore.in/guides/windows-server-licensing-india): Core licences, CALs, Standard vs Datacenter
+
 ## Policies
 
 - [Shipping Policy](https://neurostore.in/shipping-policy)

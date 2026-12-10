@@ -158,3 +158,16 @@ export const collectionSchema = ({ name, description, url, products = [] }) => (
         })),
     },
 });
+
+export const articleSchema = ({ title, description, url, datePublished, dateModified }) => ({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    mainEntityOfPage: url,
+    datePublished,
+    dateModified: dateModified || datePublished,
+    inLanguage: 'en-IN',
+    author: { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
+});

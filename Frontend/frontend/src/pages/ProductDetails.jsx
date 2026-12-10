@@ -1,6 +1,7 @@
 import React, { useContext, useState, useEffect, useMemo, useRef } from 'react';
 import SEO from '../components/SEO';
 import { productSchema, breadcrumbSchema, faqSchema, trimMeta } from '../seoSchema';
+import { GUIDE_BY_CATEGORY } from '../guides';
 import { trackEvent, trackAdsConversion } from '../adsTracking'; 
 import { useParams, Link, useNavigate,  } from 'react-router-dom';
 import { createPortal } from 'react-dom';
@@ -517,6 +518,12 @@ const ProductDetails = () => {
                             {/* <p><strong>Category:</strong> {product.category}</p> */}
                             <p><strong>Brand:</strong> {product.brand}</p>
                         </div>
+
+                        {GUIDE_BY_CATEGORY[category.slug] && (
+                            <p className="pd-guide-link">
+                                Not sure which to choose? <Link to={`/guides/${GUIDE_BY_CATEGORY[category.slug].slug}`}>Read our {GUIDE_BY_CATEGORY[category.slug].shortTitle}</Link>
+                            </p>
+                        )}
 
                         <div className="pd-features">
                             <span><CheckCircle2 size={16} color="#10b981" /> 100% Genuine License</span>
