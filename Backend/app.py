@@ -5,6 +5,11 @@ import random
 import string
 import hashlib
 import smtplib
+import time
+import urllib.request
+import urllib.parse
+import urllib.error
+from html import escape as html_escape
 import sqlite3
 import base64
 import razorpay
@@ -140,27 +145,138 @@ def require_admin(f):
 EMAIL_USER         = os.getenv("EMAIL_USER", "staunchtech2025@gmail.com")
 EMAIL_PASS         = os.getenv("EMAIL_PASS", "iureiloiizprbolo")
 OTP_EXPIRY_MINUTES = int(os.getenv("OTP_EXPIRY_MINUTES", 10))
-STORE_EMAIL        = os.getenv("STORE_EMAIL", EMAIL_USER)  # admin/store notification address
+STORE_EMAIL        = os.getenv("STORE_EMAIL", "info@staunchtec.com")  # new-order alerts go here
+
+# Address customers see on order mails (confirmation / processing / shipping / OTP), and which also
+# receives a copy (BCC) of every customer order mail.
+ORDER_FROM_EMAIL   = os.getenv("ORDER_FROM_EMAIL", "info@staunchtec.com")
+
+# SMTP account used to deliver mail. Defaults to the existing Gmail login. For the From address above
+# to show as info@staunchtec.com, either log in as that mailbox here (SMTP_USER/SMTP_PASS/SMTP_HOST),
+# or add info@staunchtec.com as a "Send mail as" alias in the Gmail account.
+SMTP_HOST          = os.getenv("SMTP_HOST", "smtp.gmail.com")
+SMTP_PORT          = int(os.getenv("SMTP_PORT", 587))
+SMTP_USER          = os.getenv("SMTP_USER", EMAIL_USER)
+SMTP_PASS          = os.getenv("SMTP_PASS", EMAIL_PASS)
+
+
+def smtp_connect(timeout=15):
+    server = smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=timeout)
+    server.starttls()
+    server.login(SMTP_USER, SMTP_PASS)
+    return server
+
+
+# Microsoft Graph (preferred): sends as ORDER_FROM_EMAIL (e.g. a shared mailbox) with an app
+# registration, no mailbox password. Set all three to enable; otherwise SMTP above is used.
+GRAPH_TENANT_ID     = os.getenv("GRAPH_TENANT_ID", "")
+GRAPH_CLIENT_ID     = os.getenv("GRAPH_CLIENT_ID", "")
+GRAPH_CLIENT_SECRET = os.getenv("GRAPH_CLIENT_SECRET", "")
+GRAPH_ENABLED       = bool(GRAPH_TENANT_ID and GRAPH_CLIENT_ID and GRAPH_CLIENT_SECRET)
+
+_graph_token = {"value": None, "expires_at": 0}
+_graph_lock = threading.Lock()
+
+
+def _graph_get_token():
+    """Client-credentials token, cached until shortly before it expires."""
+    with _graph_lock:
+        if _graph_token["value"] and time.time() < _graph_token["expires_at"] - 60:
+            return _graph_token["value"]
+        body = urllib.parse.urlencode({
+            "client_id": GRAPH_CLIENT_ID,
+            "client_secret": GRAPH_CLIENT_SECRET,
+            "scope": "https://graph.microsoft.com/.default",
+            "grant_type": "client_credentials",
+        }).encode()
+        req = urllib.request.Request(
+            f"https://login.microsoftonline.com/{GRAPH_TENANT_ID}/oauth2/v2.0/token", data=body, method="POST")
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode())
+        _graph_token["value"] = data["access_token"]
+        _graph_token["expires_at"] = time.time() + int(data.get("expires_in", 3600))
+        return _graph_token["value"]
+
+
+def _clean_addr(a):
+    return str(a).replace("\r", "").replace("\n", "").strip()
+
+
+def _send_via_graph(subject, html_body, to_list, from_addr, reply_to, bcc_list):
+    def rcpt(lst):
+        return [{"emailAddress": {"address": _clean_addr(a)}} for a in lst]
+    message = {
+        "subject": subject,
+        "body": {"contentType": "HTML", "content": html_body},
+        "toRecipients": rcpt(to_list),
+    }
+    if bcc_list:
+        message["bccRecipients"] = rcpt(bcc_list)
+    if reply_to:
+        message["replyTo"] = rcpt([reply_to])
+    payload = json.dumps({"message": message, "saveToSentItems": True}).encode()
+    url = f"https://graph.microsoft.com/v1.0/users/{urllib.parse.quote(from_addr)}/sendMail"
+    req = urllib.request.Request(url, data=payload, method="POST", headers={
+        "Authorization": f"Bearer {_graph_get_token()}",
+        "Content-Type": "application/json",
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            return resp.status in (200, 202)
+    except urllib.error.HTTPError as e:
+        print(f"[GRAPH MAIL ERROR] {e.code} {e.read().decode(errors='replace')[:400]}")
+        return False
+
+
+def _send_via_smtp(subject, html_body, to_list, from_addr, from_name, reply_to, bcc_list):
+    msg = MIMEMultipart('alternative')
+    msg['Subject'] = subject
+    msg['From']    = f"{from_name} <{from_addr}>"
+    msg['To']      = ", ".join(to_list)
+    if reply_to:
+        msg['Reply-To'] = _clean_addr(reply_to)
+    msg.attach(MIMEText(html_body, 'html'))
+    server = smtp_connect()
+    try:
+        # BCC recipients go in the envelope only, never in a visible header
+        server.sendmail(from_addr, list(dict.fromkeys(list(to_list) + list(bcc_list or []))), msg.as_string())
+    finally:
+        server.quit()
+    return True
+
+
+def mail_send(subject, html_body, to, from_name="NeuroStore", from_addr=None, reply_to=None, bcc=None):
+    """Single entry point for every outgoing mail. Microsoft Graph if configured, else SMTP.
+    Returns True on success, False on failure (never raises)."""
+    from_addr = from_addr or ORDER_FROM_EMAIL
+    to_list = [to] if isinstance(to, str) else list(to)
+    bcc_list = [b for b in (bcc or []) if b and b not in to_list]
+    try:
+        if GRAPH_ENABLED:
+            return _send_via_graph(subject, html_body, to_list, from_addr, reply_to, bcc_list)
+        return _send_via_smtp(subject, html_body, to_list, from_addr, from_name, reply_to, bcc_list)
+    except Exception as e:
+        print(f"[MAIL ERROR] {type(e).__name__}: {e}")
+        return False
+
+
+# Every website inquiry/booking form (contact, floating "Reach Us", home + category quote forms,
+# cart quote modal, product inquiry, book-a-service) posts to /api/inquiry or /api/book-service,
+# and both send through send_email_helper() below. Override with INQUIRY_EMAIL (comma-separated
+# for several recipients). EMAIL_USER is only the Gmail account the server sends FROM.
+INQUIRY_EMAIL = os.getenv("INQUIRY_EMAIL", "info@staunchtec.com")
+INQUIRY_RECIPIENTS = [e.strip() for e in INQUIRY_EMAIL.split(",") if "@" in e]
 
 
 def send_email_helper(subject, html_body, reply_to):
-    try:
-        msg = MIMEMultipart()
-        msg['From']    = f"Website Notification <{EMAIL_USER}>"
-        msg['To']      = EMAIL_USER
-        msg['Subject'] = subject
-        if reply_to:
-            msg.add_header('reply-to', reply_to)
-        msg.attach(MIMEText(html_body, 'html'))
-        server = smtplib.SMTP('smtp.gmail.com', 587)
-        server.starttls()
-        server.login(EMAIL_USER, EMAIL_PASS)
-        server.send_message(msg)
-        server.quit()
-        return True
-    except Exception as e:
-        print(f"EMAIL ERROR: {e}")
-        return False
+    ok = mail_send(
+        subject, html_body, INQUIRY_RECIPIENTS,
+        from_name="Website Notification",
+        reply_to=reply_to if (reply_to and "@" in str(reply_to)) else None,
+    )
+    if not ok:
+        print("EMAIL ERROR: inquiry email failed")
+    return ok
 
 
 def send_otp_email(to_email, name, otp_code):
@@ -186,18 +302,7 @@ def send_otp_email(to_email, name, otp_code):
           </div>
         </div>"""
 
-        msg = MIMEMultipart('alternative')
-        msg['Subject'] = 'Your NeuroStore Verification Code'
-        msg['From']    = f'NeuroStore <{EMAIL_USER}>'
-        msg['To']      = to_email
-        msg.attach(MIMEText(html_body, 'html'))
-
-        server = smtplib.SMTP('smtp.gmail.com', 587)
-        server.starttls()
-        server.login(EMAIL_USER, EMAIL_PASS)
-        server.sendmail(EMAIL_USER, to_email, msg.as_string())
-        server.quit()
-        return True
+        return mail_send('Your NeuroStore Verification Code', html_body, to_email)
     except Exception as e:
         print(f"OTP EMAIL ERROR: {e}")
         return False
@@ -390,37 +495,22 @@ def send_order_confirmation_email(
         </div>"""
 
         # â”€â”€ Send emails in one SMTP session â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-        server = smtplib.SMTP('smtp.gmail.com', 587, timeout=15)
-        server.starttls()
-        server.login(EMAIL_USER, EMAIL_PASS)
-
-        # â€” Customer email (only if valid recipient address provided) â€”
+        # Customer confirmation (only if a valid recipient address was provided).
+        # info@ is BCC'd so the shared mailbox keeps a copy of every customer order mail.
         if to_email and isinstance(to_email, str) and '@' in to_email:
-            try:
-                msg_customer = MIMEMultipart('alternative')
-                msg_customer['Subject'] = f'Order Confirmed \u2705 \u2014 NeuroStore #{order_id}'
-                msg_customer['From']    = f'NeuroStore <{EMAIL_USER}>'
-                msg_customer['To']      = to_email
-                msg_customer.attach(MIMEText(customer_html, 'html'))
-                server.sendmail(EMAIL_USER, to_email, msg_customer.as_string())
-                print(f"[EMAIL] Customer confirmation sent to {to_email}")
-            except Exception as customer_err:
-                print(f"[EMAIL ERROR] Failed sending to customer {to_email}: {customer_err}")
+            ok = mail_send(
+                f'Order Confirmed \u2705 \u2014 NeuroStore #{order_id}', customer_html, to_email,
+                reply_to=ORDER_FROM_EMAIL, bcc=[ORDER_FROM_EMAIL],
+            )
+            print(f"[EMAIL] Customer confirmation {'sent to' if ok else 'FAILED for'} {to_email}")
 
-        # â€” Store/admin notification (always sent) â€”
+        # Store/admin new-order alert (always sent)
         if STORE_EMAIL and isinstance(STORE_EMAIL, str) and '@' in STORE_EMAIL:
-            try:
-                msg_admin = MIMEMultipart('alternative')
-                msg_admin['Subject'] = f'\U0001f6d2 New Order #{order_id} \u2014 \u20b9{int(total):,} ({payment_label})'
-                msg_admin['From']    = f'NeuroStore Orders <{EMAIL_USER}>'
-                msg_admin['To']      = STORE_EMAIL
-                msg_admin.attach(MIMEText(admin_html, 'html'))
-                server.sendmail(EMAIL_USER, STORE_EMAIL, msg_admin.as_string())
-                print(f"[EMAIL] Admin notification sent to {STORE_EMAIL}")
-            except Exception as admin_err:
-                print(f"[EMAIL ERROR] Failed sending to admin {STORE_EMAIL}: {admin_err}")
-
-        server.quit()
+            ok = mail_send(
+                f'\U0001f6d2 New Order #{order_id} \u2014 \u20b9{int(total):,} ({payment_label})', admin_html, STORE_EMAIL,
+                from_name="NeuroStore Orders",
+            )
+            print(f"[EMAIL] Admin notification {'sent to' if ok else 'FAILED for'} {STORE_EMAIL}")
         return True
 
     except Exception as e:
@@ -640,17 +730,12 @@ def send_order_status_update_email(to_email, customer_name, order_id, new_status
           </div>
         </div>"""
 
-        msg = MIMEMultipart('alternative')
-        msg['Subject'] = f'{subject_title} \u2014 {new_status} | NeuroStore'
-        msg['From']    = f'NeuroStore <{EMAIL_USER}>'
-        msg['To']      = to_email
-        msg.attach(MIMEText(html_body, 'html'))
-
-        server = smtplib.SMTP('smtp.gmail.com', 587, timeout=15)
-        server.starttls()
-        server.login(EMAIL_USER, EMAIL_PASS)
-        server.sendmail(EMAIL_USER, to_email, msg.as_string())
-        server.quit()
+        ok = mail_send(
+            f'{subject_title} \u2014 {new_status} | NeuroStore', html_body, to_email,
+            reply_to=ORDER_FROM_EMAIL, bcc=[ORDER_FROM_EMAIL],
+        )
+        if not ok:
+            return False
         print(f"[EMAIL] Order status update ({new_status}) sent to {to_email}")
         return True
 
@@ -8056,12 +8141,14 @@ def admin_user_profile(email):
 
 @app.route('/api/inquiry', methods=['POST'])
 def handle_inquiry():
-    data    = request.json
-    name    = data.get('name', 'N/A')
-    email   = data.get('email', 'N/A')
-    phone   = data.get('phone', 'Not Provided')
-    product = data.get('product', 'Not Selected')
-    message = data.get('message', '')
+    data    = request.get_json(silent=True) or {}
+    reply_email = str(data.get('email', ''))          # raw address, used only for Reply-To
+    # Escape visitor input before it goes into the HTML email sent to staff
+    name    = html_escape(str(data.get('name', 'N/A')))
+    email   = html_escape(reply_email or 'N/A')
+    phone   = html_escape(str(data.get('phone', 'Not Provided')))
+    product = html_escape(str(data.get('product', 'Not Selected')))
+    message = html_escape(str(data.get('message', ''))).replace("\n", "<br/>")
 
     html_content = f"""
     <div style="margin:0;padding:40px 0;background:#eef2f7;font-family:Segoe UI,Arial,sans-serif;">
@@ -8093,7 +8180,7 @@ def handle_inquiry():
         </table>
     </div>"""
 
-    success = send_email_helper("New Inquiry from Website", html_content, email)
+    success = send_email_helper("New Inquiry from Website", html_content, reply_email)
     if success:
         return jsonify({"status": "success", "message": "Inquiry sent successfully!"})
     return jsonify({"status": "error", "message": "Failed to send email."}), 500
@@ -8101,13 +8188,14 @@ def handle_inquiry():
 
 @app.route('/api/book-service', methods=['POST'])
 def handle_booking():
-    data    = request.json
-    name    = data.get('name', 'N/A')
-    email   = data.get('email', 'N/A')
-    phone   = data.get('phone', 'Not Provided')
-    company = data.get('company', 'Not Provided')
-    message = data.get('message', 'No message provided.')
-    service = data.get('service', 'Service')
+    data    = request.get_json(silent=True) or {}
+    reply_email = str(data.get('email', ''))          # raw address, used only for Reply-To
+    name    = html_escape(str(data.get('name', 'N/A')))
+    email   = html_escape(reply_email or 'N/A')
+    phone   = html_escape(str(data.get('phone', 'Not Provided')))
+    company = html_escape(str(data.get('company', 'Not Provided')))
+    message = html_escape(str(data.get('message', 'No message provided.'))).replace("\n", "<br/>")
+    service = html_escape(str(data.get('service', 'Service')))
 
     html_content = f"""
     <div style="background:#f1f5f9;padding:50px 0;font-family:Segoe UI,Arial,sans-serif;">
@@ -8142,7 +8230,8 @@ def handle_booking():
       </table>
     </div>"""
 
-    success = send_email_helper(f"New Service Booking - {service}", html_content, email)
+    subject_service = str(data.get('service', 'Service')).replace("\r", " ").replace("\n", " ")[:100]
+    success = send_email_helper(f"New Service Booking - {subject_service}", html_content, reply_email)
     if success:
         return jsonify({"status": "success", "message": "Booking sent successfully!"})
     return jsonify({"status": "error", "message": "Failed to send booking email."}), 500
