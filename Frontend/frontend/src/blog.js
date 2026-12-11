@@ -79,6 +79,22 @@ export const BLOG_POSTS = [
                 q: "Where can I read more about ESU?",
                 a: "See our guide to Windows 10 ESU for business in India, which explains coverage, the three-year structure and how to buy.",
             },
+            {
+                q: "What is the difference between end of support and end of life?",
+                a: "For Windows 10 they mean the same practical thing: Microsoft stops providing regular security updates, technical support and fixes. The software still runs, but it is no longer maintained unless you buy Extended Security Updates.",
+            },
+            {
+                q: "Which Windows 10 version is needed for ESU?",
+                a: "Devices should be on Windows 10 version 22H2 to be eligible for Extended Security Updates. Update any older machines to 22H2 before you apply ESU.",
+            },
+            {
+                q: "Is ESU licensed per user or per device?",
+                a: "ESU is licensed per device. You buy it only for the Windows 10 machines you need to keep running, and the price per device rises in each of the three years.",
+            },
+            {
+                q: "Should we replace old PCs or buy ESU?",
+                a: "Compare the three-year ESU cost of a device with the cost of a replacement. If the two are close, replacing is usually better, because the new machine also gives you better performance and a longer support period.",
+            },
         ],
     },
     {
@@ -147,6 +163,22 @@ export const BLOG_POSTS = [
             {
                 q: "Can you supply Windows licences in bulk?",
                 a: "Yes. Send us the number of PCs and the edition you need and we will reply with a bulk quote.",
+            },
+            {
+                q: "What are the main Windows 11 hardware requirements?",
+                a: "In general a PC needs a supported 64-bit processor, at least 4 GB of memory, at least 64 GB of storage, UEFI firmware with Secure Boot and a TPM 2.0 chip. Check Microsoft's supported processor list for each model.",
+            },
+            {
+                q: "How do I check whether a PC can run Windows 11?",
+                a: "Run Microsoft's PC Health Check app on the machine. It reports whether the PC meets the requirements and which requirement it fails.",
+            },
+            {
+                q: "Should I upgrade all PCs at once?",
+                a: "No. Start with a small pilot group, fix the problems they find, then roll out department by department. This limits disruption and gives you a fallback.",
+            },
+            {
+                q: "Which Windows 11 edition should a business choose?",
+                a: "Windows 11 Pro is the usual choice for business, because it adds management and security features that the Home edition does not include. Confirm the edition and licence type before you buy.",
             },
         ],
     },
@@ -218,6 +250,22 @@ export const BLOG_POSTS = [
             {
                 q: "What if my server version is already out of support?",
                 a: "Plan an upgrade. Some versions have paid Extended Security Updates available. See our Windows Server ESU products or ask us for the current options.",
+            },
+            {
+                q: "How many cores do I need to license on a Windows Server?",
+                a: "Every processor must be licensed for at least 8 cores, and every server for at least 16 cores. Additional cores are licensed in packs, so count the physical cores of the host.",
+            },
+            {
+                q: "What is the difference between mainstream and extended support?",
+                a: "Mainstream support includes feature fixes and security updates. Extended support provides security updates only. After extended support ends, the version receives no security updates unless you buy a special programme.",
+            },
+            {
+                q: "Which Windows Server version is best for a new server?",
+                a: "For a server you plan to keep for several years, the newest version usually gives the longest support, provided your applications are supported on it. Check with your application vendors first.",
+            },
+            {
+                q: "Can I upgrade a server in place to a newer version?",
+                a: "In-place upgrades are possible for some version paths, but they carry risk. Many businesses prefer to build a new server and migrate, so the old one stays available as a fallback.",
             },
         ],
     },
@@ -296,6 +344,22 @@ export const BLOG_POSTS = [
                 q: "Where can I read a full explanation?",
                 a: "Our Windows Server licensing guide explains cores, CALs and editions step by step.",
             },
+            {
+                q: "How many virtual machines does Windows Server Standard allow?",
+                a: "Standard allows a limited number of virtual machines per fully licensed host, while Datacenter allows unlimited virtual machines. If you run more virtual machines than Standard covers, you need to license additional cores or move to Datacenter.",
+            },
+            {
+                q: "What is the difference between a user CAL and a device CAL?",
+                a: "A user CAL lets one person access the server from any number of devices. A device CAL lets one device be used by any number of people. Choose by whether people or shared devices are the better thing to count.",
+            },
+            {
+                q: "Are CALs needed for administrators who only manage the server?",
+                a: "Remote administration rules are specific. Ask us about your exact setup so we can confirm which licences are needed.",
+            },
+            {
+                q: "What happens if I am found under-licensed?",
+                a: "You may need to buy the missing licences, and publishers can require back-payment. It is far cheaper and simpler to count cores, users and virtual machines correctly before you buy.",
+            },
         ],
     },
     {
@@ -367,6 +431,22 @@ export const BLOG_POSTS = [
                 q: "Do you sell Exchange Server licences?",
                 a: "Yes. Browse our Exchange Server category or request a quote for your mailbox count.",
             },
+            {
+                q: "When did Exchange Server 2016 and 2019 reach end of support?",
+                a: "Both reached end of support on 14 October 2025. After that date they no longer receive security updates or technical support.",
+            },
+            {
+                q: "What is Exchange Server Subscription Edition?",
+                a: "Subscription Edition is the supported on-premises version of Exchange. It suits businesses that must keep mail on their own servers, and it still needs server licences, CALs and a supported Windows Server.",
+            },
+            {
+                q: "Is it safe to keep running an unsupported Exchange server?",
+                a: "It is risky. Exchange servers face the internet, so unpatched weaknesses are attractive targets. If you must delay, limit exposure and plan the migration quickly.",
+            },
+            {
+                q: "How long does an Exchange migration take?",
+                a: "It depends on the number of mailboxes, the data size and whether you move to a new on-premises version or to the cloud. Plan a pilot and a staged move rather than a single weekend cutover.",
+            },
         ],
     },
     {
@@ -433,6 +513,22 @@ export const BLOG_POSTS = [
             {
                 q: "Do you offer bulk pricing?",
                 a: "Yes. Send us the quantity and we will reply with a bulk quote.",
+            },
+            {
+                q: "When did Office 2016 and 2019 reach end of support?",
+                a: "Both reached end of support on 14 October 2025. They no longer receive security updates, so files and add-ins carry a higher risk.",
+            },
+            {
+                q: "Can I keep using Office 2019 after support ends?",
+                a: "The applications continue to open and save files, but new security weaknesses are not fixed. It is better to move to a supported version.",
+            },
+            {
+                q: "Is Office LTSC 2024 licensed per device or per user?",
+                a: "Office LTSC is licensed per device. Microsoft 365 is licensed per user. Tell us your setup and we will confirm the right licence type.",
+            },
+            {
+                q: "Will my existing documents and macros work in the new version?",
+                a: "Newer versions open files from older versions. Macros and add-ins should be tested first, especially old or custom ones, before you roll out to everyone.",
             },
         ],
     },
@@ -505,6 +601,22 @@ export const BLOG_POSTS = [
                 q: "Which is cheaper?",
                 a: "It depends on how many years you keep the software and which plan you compare. Send us your user count and we will help you compare.",
             },
+            {
+                q: "Does Office LTSC include Outlook, Word, Excel and PowerPoint?",
+                a: "The suite includes the core desktop apps such as Word, Excel, PowerPoint and Outlook. The exact set depends on the edition, so check the product page before you buy.",
+            },
+            {
+                q: "Can Office LTSC be used without an internet connection?",
+                a: "Yes. Once installed and activated, the apps run offline, which is why LTSC suits restricted or isolated environments.",
+            },
+            {
+                q: "What happens to Microsoft 365 apps if I stop paying?",
+                a: "Subscription apps move to a limited mode, so you can view documents but not edit them. LTSC licences do not expire in this way, because they are a one-time purchase.",
+            },
+            {
+                q: "How many devices can one licence be installed on?",
+                a: "LTSC is licensed per device. Microsoft 365 plans are licensed per user and allow installation on several devices. Confirm the terms for the plan you choose.",
+            },
         ],
     },
     {
@@ -575,6 +687,22 @@ export const BLOG_POSTS = [
             {
                 q: "Do you sell SQL Server licences in bulk?",
                 a: "Yes. Request a quote with your core count and edition.",
+            },
+            {
+                q: "What is the minimum core licence for SQL Server?",
+                a: "Core-based licensing has a minimum number of cores per physical processor, and per virtual machine. We confirm the current rule for your version when we quote.",
+            },
+            {
+                q: "Is Server + CAL available for Enterprise edition?",
+                a: "No. Server plus CAL licensing is available for the Standard edition. Enterprise is licensed per core.",
+            },
+            {
+                q: "What is Software Assurance for SQL Server?",
+                a: "Software Assurance is an add-on that provides benefits such as version upgrade rights and, in certain cases, rights for failover servers. Whether you need it depends on your plans.",
+            },
+            {
+                q: "Can I license SQL Server on a virtual machine?",
+                a: "Yes. You licence the virtual cores assigned to the virtual machine, subject to a minimum. Send us your host and virtual machine details so we can price it correctly.",
             },
         ],
     },
@@ -648,6 +776,22 @@ export const BLOG_POSTS = [
             {
                 q: "Does Microsoft 365 back up my data?",
                 a: "It provides availability and some recovery options, but a separate backup protects you against deletion, errors and attacks.",
+            },
+            {
+                q: "What are RPO and RTO?",
+                a: "Recovery Point Objective is how much recent data you can afford to lose. Recovery Time Objective is how long you can afford to be down. Together they decide how often you back up and what tools you need.",
+            },
+            {
+                q: "What is an immutable backup?",
+                a: "An immutable backup cannot be altered or deleted for a set period, even by an administrator. It protects your data when ransomware attacks your main systems.",
+            },
+            {
+                q: "How often should I test restores?",
+                a: "At least a few times a year, and after any major change. Restore a file, a folder and a full system to a test machine, and note how long it takes.",
+            },
+            {
+                q: "Do I need to back up laptops?",
+                a: "Yes, if people keep important files on them. Either back up the laptops or make sure the work is saved to a server or cloud location that is backed up.",
             },
         ],
     },
@@ -732,6 +876,22 @@ export const BLOG_POSTS = [
                 q: "Does supported software really help?",
                 a: "Yes. Keeping systems supported and patched closes many of the doors attackers use.",
             },
+            {
+                q: "What should we do first if we see a ransom message?",
+                a: "Disconnect the affected computers from the network, tell your IT contact and management at once, and avoid using the infected machines. Do not delete anything until you know what is affected.",
+            },
+            {
+                q: "Can we recover without paying?",
+                a: "Often yes, if you have clean backups that attackers could not reach. This is why offline or immutable backups and regular restore tests matter.",
+            },
+            {
+                q: "Should we report a ransomware incident?",
+                a: "Many organisations are required, or advised, to report serious incidents, for example to CERT-In or to a cyber insurer. Take professional advice on your obligations.",
+            },
+            {
+                q: "What are the most effective ways to reduce the risk?",
+                a: "Keep software supported and patched, use endpoint protection, enable multi-factor authentication, limit access rights, train staff on phishing and keep tested backups.",
+            },
         ],
     },
     {
@@ -801,6 +961,22 @@ export const BLOG_POSTS = [
                 q: "Can one licence be shared by two people?",
                 a: "Generally no. Team licences are assigned to named users.",
             },
+            {
+                q: "What is the difference between single-app and all-apps plans?",
+                a: "A single-app plan covers one Adobe application, while an all-apps plan covers the full Creative Cloud set. Count how many people use each app, because mixing plans can cost less than buying all apps for everyone.",
+            },
+            {
+                q: "Can an administrator reassign a licence?",
+                a: "Yes. Team licences are managed by an administrator, who can reassign a licence when a person leaves or changes role.",
+            },
+            {
+                q: "What is the usual licence term?",
+                a: "Many team licences are sold for a one-year term. Tell us how long you need the licences and whether you expect to add users, and we will plan the quote.",
+            },
+            {
+                q: "Can I get a quote for a mix of Adobe products?",
+                a: "Yes. Send us the apps and the number of users for each, and we will reply with a combined quote.",
+            },
         ],
     },
     {
@@ -868,6 +1044,22 @@ export const BLOG_POSTS = [
             {
                 q: "Do the plans change?",
                 a: "Adobe updates its plans over time, so we confirm current details when we quote.",
+            },
+            {
+                q: "Does Acrobat Standard work on Mac?",
+                a: "Acrobat Standard is generally for Windows, while Acrobat Pro is available for both Windows and Mac. Check Adobe's current plan comparison when you choose.",
+            },
+            {
+                q: "What is PDF redaction?",
+                a: "Redaction permanently removes sensitive text or images from a PDF, which is different from simply covering them. Redaction is an advanced tool and is part of the Pro plan.",
+            },
+            {
+                q: "Can I use Acrobat to sign documents?",
+                a: "Yes. Acrobat lets you fill in forms and sign documents. For sending contracts for signature and tracking them, ask us about Acrobat Sign.",
+            },
+            {
+                q: "Can different people in the same company have different plans?",
+                a: "Yes. You can give Pro to the people who need advanced tools and a simpler plan to everyone else.",
             },
         ],
     },
@@ -937,6 +1129,22 @@ export const BLOG_POSTS = [
             {
                 q: "What should I do if I already bought a doubtful key?",
                 a: "Contact us with the details, and we can help you move to a properly licensed product.",
+            },
+            {
+                q: "How can I verify that a licence is genuine?",
+                a: "Ask the seller for a written quote and invoice that name the product, edition, term and quantity, and ask how delivery and verification work. If the seller cannot explain these, do not buy.",
+            },
+            {
+                q: "What should a software invoice contain?",
+                a: "It should show the seller and buyer names, GST details, product name, quantity, price and tax. Keep it with your licence records.",
+            },
+            {
+                q: "Can I claim GST input credit on software?",
+                a: "A GST-registered business may be able to claim input tax credit on a valid tax invoice. Confirm the position for your business with your accountant.",
+            },
+            {
+                q: "Is a very cheap key safe to buy?",
+                a: "Not usually. A price far below normal can mean a misused, regional or invalid key, which may stop working or fail an audit. Ask for proof and a proper invoice.",
             },
         ],
     },

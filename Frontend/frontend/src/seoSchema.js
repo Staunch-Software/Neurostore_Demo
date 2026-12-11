@@ -171,3 +171,58 @@ export const articleSchema = ({ title, description, url, datePublished, dateModi
     author: { '@id': ORG_ID },
     publisher: { '@id': ORG_ID },
 });
+
+const wordsIn = (post) =>
+    [post.intro, ...post.sections.flatMap((x) => [...(x.p || []), ...(x.list || [])])].join(' ').split(/\s+/).filter(Boolean).length;
+
+// BlogPosting for one blog article. The FAQ and breadcrumb schemas are added separately in the page,
+// built from the same data that is shown on the page, so the markup always matches the visible text.
+export const blogPostingSchema = (post, { url, dateModified } = {}) => ({
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    headline: post.title,
+    description: post.description,
+    url,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    image: `${SITE}/og-image.webp`,
+    datePublished: post.date,
+    dateModified: dateModified || post.date,
+    inLanguage: 'en-IN',
+    articleSection: post.tag,
+    keywords: [post.tag, post.category.label, 'NeuroStore', 'India'].join(', '),
+    wordCount: wordsIn(post),
+    about: { '@type': 'Thing', name: post.category.label },
+    isPartOf: { '@type': 'Blog', '@id': `${SITE}/blog#blog`, name: 'NeuroStore Blog', url: `${SITE}/blog` },
+    author: { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
+});
+
+// Blog index: a Blog entity listing its posts, plus an ItemList in order.
+export const blogSchema = (posts = []) => ({
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    '@id': `${SITE}/blog#blog`,
+    name: 'NeuroStore Blog',
+    description: 'Practical articles on Windows, Windows Server, SQL Server, Office, Adobe and backup for Indian businesses.',
+    url: `${SITE}/blog`,
+    inLanguage: 'en-IN',
+    publisher: { '@id': ORG_ID },
+    blogPost: posts.map((p) => ({
+        '@type': 'BlogPosting',
+        headline: p.title,
+        url: `${SITE}/blog/${p.slug}`,
+        datePublished: p.date,
+    })),
+});
+
+export const blogListSchema = (posts = []) => ({
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: posts.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: `${SITE}/blog/${p.slug}`,
+        name: p.title,
+    })),
+});

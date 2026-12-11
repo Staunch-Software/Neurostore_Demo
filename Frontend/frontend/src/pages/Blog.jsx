@@ -5,7 +5,7 @@ import SEO from '../components/SEO';
 import QuickQuoteForm from '../components/QuickQuoteForm';
 import { BLOG_POSTS, getPost } from '../blog';
 import { getGuide } from '../guides';
-import { articleSchema, breadcrumbSchema, faqSchema, trimMeta } from '../seoSchema';
+import { blogPostingSchema, blogSchema, blogListSchema, breadcrumbSchema, faqSchema, organizationSchema, trimMeta } from '../seoSchema';
 import './Guides.css';
 
 const SITE = 'https://neurostore.in';
@@ -26,7 +26,12 @@ export const BlogIndex = () => (
         <SEO
             title="NeuroStore Blog: Software Licensing Tips for Indian Businesses"
             description={trimMeta('Practical articles on Windows, Windows Server, SQL Server, Office, Adobe and backup for Indian businesses, with links to current products.')}
-            jsonLd={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }])]}
+            jsonLd={[
+                organizationSchema(),
+                blogSchema(BLOG_POSTS),
+                blogListSchema(BLOG_POSTS),
+                breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }]),
+            ]}
         />
         <div className="guide-page">
             <div className="guide-container">
@@ -81,7 +86,8 @@ export const BlogPostPage = () => {
                 description={trimMeta(post.description)}
                 ogType="article"
                 jsonLd={[
-                    articleSchema({ title: post.title, description: post.description, url, datePublished: post.date }),
+                    organizationSchema(),
+                    blogPostingSchema(post, { url }),
                     faqSchema(post.faqs),
                     breadcrumbSchema([
                         { name: 'Home', path: '/' },
