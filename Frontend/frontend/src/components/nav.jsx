@@ -217,6 +217,10 @@ export const Navbar = () => {
               About
             </Link>
 
+            <Link to="/blog" className="neuro-nav-link">
+              Blog
+            </Link>
+
             {/* Products Dropdown */}
             <div
               className="neuro-dropdown-wrapper"
@@ -605,6 +609,14 @@ export const Navbar = () => {
                 onClick={() => setIsOpen(false)}
               >
                 Categories
+              </Link>
+
+              <Link
+                to="/blog"
+                className="neuro-mobile-nav-link"
+                onClick={() => setIsOpen(false)}
+              >
+                Blog
               </Link>
 
               <Link

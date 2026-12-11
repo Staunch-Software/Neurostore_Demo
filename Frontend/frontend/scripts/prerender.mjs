@@ -5,6 +5,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { getCategoryList } from '../src/catalog.js';
 import { GUIDES } from '../src/guides.js';
+import { BLOG_POSTS } from '../src/blog.js';
 
 if (process.env.SKIP_PRERENDER === '1') {
   console.log('SKIP_PRERENDER=1: skipping prerender (local build only).');
@@ -160,6 +161,8 @@ async function main() {
       { urlPath: '/disclaimer', selector: ['h1'] },
       { urlPath: '/guides', selector: ['h1'] },
       ...GUIDES.map((g) => ({ urlPath: `/guides/${g.slug}`, selector: ['article h1'] })),
+      { urlPath: '/blog', selector: ['h1'] },
+      ...BLOG_POSTS.map((p) => ({ urlPath: `/blog/${p.slug}`, selector: ['article h1'] })),
     ];
     // PRERENDER_ONLY_STATIC=1: skip products/categories (quick test of the static pages)
     if (process.env.PRERENDER_ONLY_STATIC === '1') queue.length = 0;

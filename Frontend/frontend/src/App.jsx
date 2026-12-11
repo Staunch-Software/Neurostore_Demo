@@ -12,6 +12,7 @@ import About from './pages/about';
 import Brands from './components/Brandcomponents';
 import { CategoryPage, CategoriesIndex } from './pages/Categories';
 import { GuidesIndex, GuidePage } from './pages/Guides';
+import { BlogIndex, BlogPostPage } from './pages/Blog';
 import Wishlist from './components/wishlist';
 import Cart from './components/cart';
 import Contact from './components/contact';
@@ -68,6 +69,8 @@ function App() {
               <Route path="/category/:categorySlug" element={<CategoryPage />} />
               <Route path="/guides" element={<GuidesIndex />} />
               <Route path="/guides/:guideSlug" element={<GuidePage />} />
+              <Route path="/blog" element={<BlogIndex />} />
+              <Route path="/blog/:postSlug" element={<BlogPostPage />} />
 
               <Route path="/wishlist" element={<Wishlist />} />
               <Route path="/cart" element={<Cart />} />

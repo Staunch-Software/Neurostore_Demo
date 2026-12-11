@@ -1,0 +1,945 @@
+// Blog posts: plain data, shared by the blog pages (src/pages/Blog.jsx) and the prerender script.
+// Keep statements factual and general; send prices and exact terms to the category pages and to
+// Microsoft / Adobe's own published pages instead of hard-coding them here.
+// Each post: slug, date, tag, title, shortTitle, description, category {slug,label}, intro,
+// sections [{h, p[], list[]}], faqs [{q,a}].
+
+export const BLOG_UPDATED = "2026-12-11";
+
+export const BLOG_POSTS = [
+    {
+        slug: "windows-10-end-of-support-checklist",
+        date: "2026-12-10",
+        tag: "Windows",
+        title: "Windows 10 End of Support: A Practical Checklist for Indian IT Teams",
+        shortTitle: "Windows 10 end-of-support checklist",
+        description:
+            "Windows 10 reached end of support on 14 October 2025. Use this checklist to count devices, decide between upgrading and ESU, and plan the move to Windows 11.",
+        category: { slug: "windows-10-esu", label: "Windows 10 ESU licences" },
+        intro:
+            "Windows 10 reached end of support on 14 October 2025. PCs that still run it no longer receive regular security fixes, which makes them an easy target for attackers. If your office still has Windows 10 machines, this checklist walks you through what to do with each one, in order.",
+        sections: [
+            {
+                h: "What end of support actually means",
+                p: [
+                    "Your Windows 10 PCs do not stop working. What stops is the flow of free security updates. Every new weakness that is found after that date stays open on those machines unless you buy Extended Security Updates (ESU) or move to a supported system.",
+                    "For a business this matters more than for a home user. A single unpatched laptop connected to your network, file server or email can become the way in for ransomware, and cyber insurers and customers increasingly ask whether your systems are supported.",
+                ],
+            },
+            {
+                h: "Step 1: Build a complete device list",
+                list: [
+                    "List every Windows 10 PC and laptop, including spare machines, shared reception PCs and computers that run only one old application.",
+                    "Record the Windows version. A device should be on version 22H2 to be eligible for ESU.",
+                    "Record the age, processor and memory of each device, because this decides whether it can run Windows 11.",
+                    "Note who uses each device and what business application depends on it.",
+                ],
+            },
+            {
+                h: "Step 2: Decide what happens to each device",
+                list: [
+                    "Hardware that meets the Windows 11 requirements: upgrade it. This is the best long-term fix and it costs the least.",
+                    "Hardware that cannot run Windows 11 but must stay in use for now: buy ESU as a bridge while you plan a replacement.",
+                    "Machines that are old, slow or no longer needed: retire them, and wipe the drives securely before disposal.",
+                    "Machines that run an application which does not work on Windows 11: keep them on ESU, and put them on a separate, restricted network segment.",
+                ],
+            },
+            {
+                h: "Step 3: Work out the budget",
+                p: [
+                    "ESU is bought per device and per year, for up to three years, and the price rises each year. That makes it sensible for a small number of machines, but expensive to run for a whole fleet for three years.",
+                    "A simple test: compare the three-year ESU cost of a device with the cost of replacing it. If the replacement costs about the same, replacing it is usually the better decision, because you also get better performance and a longer support period.",
+                    "Prices on our site are shown before 18% GST. If you have more than a handful of devices, ask for a bulk quote so we can price all the years together.",
+                ],
+            },
+            {
+                h: "Step 4: Protect the machines that stay behind",
+                list: [
+                    "Apply every ESU update promptly once you have bought it.",
+                    "Keep antivirus or endpoint protection up to date, and remove administrator rights from daily users.",
+                    "Block risky activity such as opening email attachments from unknown senders on these machines.",
+                    "Back up their data regularly, and test that you can restore it.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "Do Windows 10 PCs stop working after end of support?",
+                a: "No. They keep working, but they stop receiving regular security updates unless ESU is purchased. That raises the risk of malware and data loss.",
+            },
+            {
+                q: "Is ESU a permanent solution?",
+                a: "No. ESU is available for a limited period, up to three years, and is meant to give you time to upgrade or replace devices.",
+            },
+            {
+                q: "Can I buy ESU for only some of my PCs?",
+                a: "Yes. ESU is licensed per device, so you buy it only for the machines you need to keep running on Windows 10.",
+            },
+            {
+                q: "Where can I read more about ESU?",
+                a: "See our guide to Windows 10 ESU for business in India, which explains coverage, the three-year structure and how to buy.",
+            },
+        ],
+    },
+    {
+        slug: "windows-11-upgrade-planning-for-business",
+        date: "2026-12-11",
+        tag: "Windows",
+        title: "Windows 11 Upgrade Planning for Business: Requirements, Rollout and Licences",
+        shortTitle: "Windows 11 upgrade planning",
+        description:
+            "Planning a Windows 11 rollout for your office? Learn the hardware requirements, how to test applications, how to phase the rollout and what licences you need.",
+        category: { slug: "windows-desktop", label: "Windows 10 and Windows 11 licences" },
+        intro:
+            "Moving a whole office to Windows 11 is easier when you treat it as a small project instead of a weekend task. A short plan covering hardware, applications, rollout order and licences avoids most of the surprises.",
+        sections: [
+            {
+                h: "Check the hardware first",
+                p: [
+                    "Windows 11 has stricter hardware requirements than Windows 10. In general a PC needs a 64-bit processor from a supported list, at least 4 GB of memory, at least 64 GB of storage, UEFI firmware with Secure Boot, and a TPM 2.0 security chip.",
+                    "As a rough guide, many PCs bought in the last five or six years qualify, while older ones often do not. Microsoft publishes the supported processor list, and its PC Health Check tool shows whether a specific machine passes.",
+                ],
+            },
+            {
+                h: "Test your business applications",
+                list: [
+                    "List the applications every department depends on, such as accounting, ERP, design tools and printer or scanner software.",
+                    "Ask each software vendor whether their current version supports Windows 11.",
+                    "Install the applications on a pilot PC and test the daily tasks, not just whether the program opens.",
+                    "Pay special attention to old in-house tools and hardware drivers, which are the most common problem.",
+                ],
+            },
+            {
+                h: "Roll out in phases",
+                p: [
+                    "Start with a small pilot group of five to ten users from different departments, ideally people who are comfortable reporting problems. Fix the issues they find, then widen the rollout department by department.",
+                    "Keep a few spare PCs ready so a user whose machine has a problem can keep working. Schedule upgrades outside busy periods such as month-end closing.",
+                ],
+            },
+            {
+                h: "Licences and editions",
+                list: [
+                    "Windows 11 Pro is the usual choice for business PCs, because it adds the management and security features that Home does not have.",
+                    "Computers bought with a licence pre-installed already carry the right to run that edition. New PCs bought for the upgrade need to be licensed properly.",
+                    "Confirm the licence type before you buy, because rights differ between pre-installed, volume and other licence types.",
+                ],
+            },
+            {
+                h: "What to do with PCs that cannot upgrade",
+                p: [
+                    "Plan to replace them over time. If some must stay on Windows 10 for a while, use Extended Security Updates to keep them protected until they are replaced, and keep them away from your most sensitive systems.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "Is the Windows 11 upgrade free?",
+                a: "Eligible Windows 10 PCs with a valid licence can usually be upgraded, but the licence must be valid and appropriate for the edition. Confirm your licence type with us before you start.",
+            },
+            {
+                q: "How long does an upgrade take per PC?",
+                a: "Often less than an hour of machine time, but allow for backups, driver checks and testing. Plan the rollout, not just the install.",
+            },
+            {
+                q: "What if my PC fails the compatibility check?",
+                a: "Do not force the upgrade on unsupported hardware. Use ESU as a bridge and plan a replacement, because unsupported installs can miss updates.",
+            },
+            {
+                q: "Can you supply Windows licences in bulk?",
+                a: "Yes. Send us the number of PCs and the edition you need and we will reply with a bulk quote.",
+            },
+        ],
+    },
+    {
+        slug: "windows-server-2025-vs-2022-vs-2019",
+        date: "2026-12-10",
+        tag: "Windows Server",
+        title: "Windows Server 2025 vs 2022 vs 2019: Which Version Should You Buy?",
+        shortTitle: "Windows Server version comparison",
+        description:
+            "Compare Windows Server 2025, 2022 and 2019 for Indian businesses: support timelines, when to choose a newer version, and how licences are counted.",
+        category: { slug: "windows-server", label: "Windows Server licences" },
+        intro:
+            "A server is a long-term purchase, so the version you choose decides how many years of security updates you get before the next migration. This post gives a simple way to compare the three versions most businesses consider today.",
+        sections: [
+            {
+                h: "Start with the support timeline",
+                p: [
+                    "Every Windows Server version has a mainstream support phase, followed by an extended phase that provides security fixes only. Once extended support ends, the version no longer receives security updates unless you buy a special programme.",
+                    "A newer version simply gives you more years before you must migrate again. Check the exact end dates on Microsoft's lifecycle page before you buy, because the dates differ for each version and edition.",
+                ],
+            },
+            {
+                h: "When to choose the newest version",
+                list: [
+                    "You are building a new server that you expect to run for five years or more.",
+                    "Your application vendors confirm support for the newer release.",
+                    "You want current security features, and the latest management and networking options.",
+                    "You want to avoid paying for another migration soon after this one.",
+                ],
+            },
+            {
+                h: "When an older version can make sense",
+                list: [
+                    "A vendor application is certified only on an older release.",
+                    "You are extending an existing cluster or domain and want versions to match.",
+                    "You have a short-term project and know the server will be replaced soon.",
+                    "In many cases a newer licence can be used to run an older version through downgrade rights. Confirm the rights for your licence type first.",
+                ],
+            },
+            {
+                h: "How the licences are counted",
+                p: [
+                    "Current Windows Server editions are licensed per physical core. Every processor needs at least 8 core licences, and every server needs at least 16. Extra cores are added in packs of 2 or 16.",
+                    "Each person or device that connects to the server also needs a Client Access Licence (CAL), and CALs must be the same version as the server or newer. A move to a newer server version therefore usually needs matching CALs.",
+                ],
+            },
+            {
+                h: "Standard or Datacenter?",
+                p: [
+                    "Standard allows a small number of virtual machines per licensed server and suits most small and mid-size offices. Datacenter allows unlimited virtual machines on the licensed host and suits heavily virtualised environments.",
+                    "Our Windows Server licensing guide explains the difference in more detail, with examples.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "Can I run an older Windows Server version on a new licence?",
+                a: "Microsoft generally allows downgrade rights to earlier versions. Confirm the exact rights for your licence type with us before you buy.",
+            },
+            {
+                q: "Do I need new CALs when I move to a newer version?",
+                a: "Yes. CALs must be the same version as the server or newer, so a newer server version usually needs matching CALs.",
+            },
+            {
+                q: "Is Datacenter or Standard right for me?",
+                a: "Standard suits servers with a few virtual machines. Datacenter suits highly virtualised hosts. Send us your setup and we will suggest an edition.",
+            },
+            {
+                q: "What if my server version is already out of support?",
+                a: "Plan an upgrade. Some versions have paid Extended Security Updates available. See our Windows Server ESU products or ask us for the current options.",
+            },
+        ],
+    },
+    {
+        slug: "windows-server-licensing-mistakes",
+        date: "2026-12-11",
+        tag: "Windows Server",
+        title: "7 Common Windows Server Licensing Mistakes (and How to Avoid Them)",
+        shortTitle: "Windows Server licensing mistakes",
+        description:
+            "Under-licensed cores, missing CALs and wrong editions are common. Learn seven Windows Server licensing mistakes Indian businesses make and how to avoid them.",
+        category: { slug: "windows-server", label: "Windows Server licences" },
+        intro:
+            "Windows Server licensing has several moving parts: cores, editions, CALs and virtual machines. Small gaps are easy to miss and can cause compliance trouble during an audit. These are the mistakes we see most often.",
+        sections: [
+            {
+                h: "1. Forgetting the minimum core count",
+                p: [
+                    "Licences are counted per physical core, but there is a minimum of 8 cores per processor and 16 cores per server. A small server with only four physical cores still needs the minimum of 16 core licences.",
+                ],
+            },
+            {
+                h: "2. Buying server licences but no CALs",
+                p: [
+                    "The server licence lets you run the software. Each user or device that accesses the server also needs a Client Access Licence. Without CALs the setup is not fully licensed, even if the server licence is correct.",
+                ],
+            },
+            {
+                h: "3. Using old CALs on a newer server",
+                p: [
+                    "CALs must be the same version as the server or newer. CALs for an older version do not cover a newer server, so a version upgrade often means buying new CALs.",
+                ],
+            },
+            {
+                h: "4. Mixing up user CALs and device CALs",
+                list: [
+                    "User CALs suit staff who use several devices, such as a laptop, a phone and a desktop.",
+                    "Device CALs suit shared machines, such as shift-based PCs used by many people.",
+                    "Choosing the wrong type can mean paying for more licences than you need.",
+                ],
+            },
+            {
+                h: "5. Ignoring virtual machines",
+                p: [
+                    "Standard edition allows a limited number of virtual machines per licensed host. If you run more, you need to license additional cores or move to Datacenter. Count the virtual machines on every host, including test machines.",
+                ],
+            },
+            {
+                h: "6. Not licensing every host a VM can move to",
+                p: [
+                    "If virtual machines can move between hosts in a cluster, every host they can run on must be licensed for them. Licensing only the host they run on today is a common gap.",
+                ],
+            },
+            {
+                h: "7. Keeping no records",
+                p: [
+                    "Keep the invoice, product details and licence quantities in one place. During an audit, a renewal or a hardware change, you will need to show what you own. A simple spreadsheet is enough.",
+                    "If you are unsure, send us your server and user counts and we will check the quantities for you.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "Do I need CALs for external users?",
+                a: "Rules differ for users outside your organisation. Ask us about your exact case so we can confirm the licences you need.",
+            },
+            {
+                q: "Does hardware age change the licence count?",
+                a: "No, the count depends on physical cores, not the age of the server.",
+            },
+            {
+                q: "Can you review my existing licences?",
+                a: "Yes. Send us your server specifications and the number of users and devices, and we will tell you what is needed.",
+            },
+            {
+                q: "Where can I read a full explanation?",
+                a: "Our Windows Server licensing guide explains cores, CALs and editions step by step.",
+            },
+        ],
+    },
+    {
+        slug: "exchange-server-2016-2019-end-of-support",
+        date: "2026-12-11",
+        tag: "Exchange Server",
+        title: "Exchange Server 2016 and 2019 End of Support: What Businesses Should Do",
+        shortTitle: "Exchange Server end of support",
+        description:
+            "Exchange Server 2016 and 2019 reached end of support on 14 October 2025. Learn the risks and your options: upgrade, Subscription Edition or move to the cloud.",
+        category: { slug: "exchange-server", label: "Exchange Server licences" },
+        intro:
+            "If your company runs its own mail server, the end of support for Exchange Server 2016 and 2019 on 14 October 2025 matters. Email servers face the internet all day, which makes unpatched ones a favourite target.",
+        sections: [
+            {
+                h: "Why email servers are high risk",
+                p: [
+                    "An on-premises Exchange server is reachable from outside your network so people can read email on the go. That exposure is exactly why attackers target it, and why security updates for it are important.",
+                    "Once support ends, new weaknesses are not fixed for those versions. Running an unsupported mail server is one of the riskier things a business can do.",
+                ],
+            },
+            {
+                h: "Option 1: Move to Exchange Server Subscription Edition",
+                list: [
+                    "Subscription Edition is the supported on-premises version of Exchange.",
+                    "It suits businesses that need to keep mail on their own servers, for compliance or connectivity reasons.",
+                    "You will still need server licences, CALs and a supported version of Windows Server underneath.",
+                ],
+            },
+            {
+                h: "Option 2: Move mail to the cloud",
+                list: [
+                    "Hosted email removes the need to run and patch a mail server.",
+                    "It suits businesses that prefer a per-user monthly cost and want less server work.",
+                    "Plan the migration of mailboxes, shared mailboxes and any apps that send mail through the server.",
+                ],
+            },
+            {
+                h: "A simple decision guide",
+                p: [
+                    "Keep mail on-premises if you have strong reasons such as regulations, special integrations or limited internet reliability. Move to the cloud if you want fewer servers to manage and your internet connection is dependable.",
+                    "Many businesses choose a hybrid setup for a while, moving mailboxes in stages.",
+                ],
+            },
+            {
+                h: "What to do this month",
+                list: [
+                    "Check which Exchange version you run and which operating system it sits on.",
+                    "Make a full backup of mailboxes and server settings before any change.",
+                    "Count mailboxes and decide whether on-premises or cloud suits you.",
+                    "Ask us for a quote for the licences your plan needs.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "Will my Exchange 2016 or 2019 server stop working?",
+                a: "No. It keeps running, but it no longer receives security fixes, which makes it riskier to keep exposed to the internet.",
+            },
+            {
+                q: "Do I need new CALs for Subscription Edition?",
+                a: "Typically yes. Check the current licensing terms with us so you buy the correct CALs.",
+            },
+            {
+                q: "Can I upgrade directly from Exchange 2016?",
+                a: "Upgrade paths have conditions. Plan the migration carefully and test it, or ask a specialist to help.",
+            },
+            {
+                q: "Do you sell Exchange Server licences?",
+                a: "Yes. Browse our Exchange Server category or request a quote for your mailbox count.",
+            },
+        ],
+    },
+    {
+        slug: "office-2019-end-of-support-what-to-do",
+        date: "2026-12-11",
+        tag: "Office",
+        title: "Office 2016 and 2019 End of Support: Your Options for Business",
+        shortTitle: "Office 2016/2019 end of support",
+        description:
+            "Office 2016 and Office 2019 reached end of support on 14 October 2025. See your options: Office LTSC 2024, Microsoft 365 or staying put, and the risks of each.",
+        category: { slug: "office-ltsc", label: "Office LTSC 2024 licences" },
+        intro:
+            "Many offices still run Office 2016 or Office 2019. Both reached end of support on 14 October 2025, so they no longer receive security updates. Here is how to decide what to move to.",
+        sections: [
+            {
+                h: "What changes when support ends",
+                p: [
+                    "The applications keep opening and saving files. What changes is that new security weaknesses are not fixed. Office files are a common route for malware, so unpatched Office on staff PCs is a real exposure.",
+                ],
+            },
+            {
+                h: "Option 1: Office LTSC 2024",
+                list: [
+                    "A one-time licence for a fixed set of apps, with no feature changes during its life.",
+                    "A good match for offices that dislike change and want a predictable one-time cost.",
+                    "Works on shared PCs and on machines with limited internet access.",
+                ],
+            },
+            {
+                h: "Option 2: Microsoft 365",
+                list: [
+                    "A per-user subscription with regular feature updates and cloud services.",
+                    "Suits teams who work on several devices and want shared storage and collaboration.",
+                    "Costs continue for as long as you use it.",
+                ],
+            },
+            {
+                h: "Option 3: Do nothing (not recommended)",
+                p: [
+                    "Staying on an unsupported version saves money today, but increases risk, can fail audits and can cause compatibility issues with newer file formats and add-ins. If you must delay, restrict internet access on those PCs and keep antivirus current.",
+                ],
+            },
+            {
+                h: "How to choose",
+                p: [
+                    "Count your users and decide how they work. If most people use one office PC and need standard apps, LTSC is usually enough. If your team travels, shares documents live and uses several devices, a subscription is a better fit.",
+                    "Windows must also be supported. If those PCs run Windows 10, plan their upgrade at the same time.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "Can I install Office LTSC 2024 on Windows 10?",
+                a: "System requirements apply. Check Microsoft's current requirements for the version, or ask us before buying.",
+            },
+            {
+                q: "Will my old files open in the new version?",
+                a: "Yes. Newer Office versions open files from older versions.",
+            },
+            {
+                q: "Do I buy per user or per device?",
+                a: "LTSC is licensed per device. Subscriptions are licensed per user. Tell us your setup and we will confirm.",
+            },
+            {
+                q: "Do you offer bulk pricing?",
+                a: "Yes. Send us the quantity and we will reply with a bulk quote.",
+            },
+        ],
+    },
+    {
+        slug: "office-ltsc-2024-vs-microsoft-365",
+        date: "2026-12-10",
+        tag: "Office",
+        title: "Office LTSC 2024 vs Microsoft 365: Which Is Right for Your Business?",
+        shortTitle: "Office LTSC vs Microsoft 365",
+        description:
+            "Office LTSC 2024 is a one-time licence for fixed desktop apps, while Microsoft 365 is a subscription. See which suits your business and how to decide.",
+        category: { slug: "office-ltsc", label: "Office LTSC 2024 licences" },
+        intro:
+            "Both options give your team Word, Excel and PowerPoint, but they are sold, updated and paid for in different ways. The better choice depends less on price and more on how your people work.",
+        sections: [
+            {
+                h: "Office LTSC 2024: the one-time licence",
+                list: [
+                    "You pay once per licence instead of every year.",
+                    "The apps stay the same: they receive security and quality fixes but no new features.",
+                    "Works well on shared or kiosk PCs, in offices with limited internet access and in locked-down environments.",
+                    "Well suited to businesses that value stability and a predictable cost.",
+                ],
+            },
+            {
+                h: "Microsoft 365: the subscription",
+                list: [
+                    "You pay on a recurring basis, per user.",
+                    "Apps receive new features regularly, and the subscription can include cloud storage, email and collaboration tools depending on the plan.",
+                    "Users can install on several devices, which suits people who work from the office, home and on the move.",
+                    "Costs continue for as long as you use it, so budget for it as an ongoing expense.",
+                ],
+            },
+            {
+                h: "A simple way to compare",
+                p: [
+                    "Think of LTSC as buying a fixed tool, and Microsoft 365 as renting a service that keeps improving. Over many years a one-time licence can cost less if your needs stay simple. If you rely on cloud collaboration and the newest features, the subscription earns its cost.",
+                ],
+            },
+            {
+                h: "Questions to ask your team",
+                list: [
+                    "Do people need the same documents on several devices?",
+                    "Do we need live co-authoring or cloud storage?",
+                    "Do some computers have limited or no internet access?",
+                    "Would we rather pay once or budget monthly?",
+                ],
+            },
+            {
+                h: "Can I mix both?",
+                p: [
+                    "Yes. Some businesses use LTSC on fixed office PCs and a subscription for the staff who travel or collaborate heavily. Tell us how many users you have and how they work, and we will suggest a mix.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "Does Office LTSC get feature updates?",
+                a: "No. It receives security and quality fixes but not new features, which is the point of the long-term servicing channel.",
+            },
+            {
+                q: "Can I mix both in one company?",
+                a: "Yes. Some businesses use LTSC on fixed machines and a subscription for users who need the latest features.",
+            },
+            {
+                q: "Is the price shown with GST?",
+                a: "Prices on our site are shown before 18% GST, which is added on the invoice.",
+            },
+            {
+                q: "Which is cheaper?",
+                a: "It depends on how many years you keep the software and which plan you compare. Send us your user count and we will help you compare.",
+            },
+        ],
+    },
+    {
+        slug: "sql-server-standard-licensing-cores-vs-cal",
+        date: "2026-12-10",
+        tag: "SQL Server",
+        title: "SQL Server Licensing: Per-Core vs Server + CAL, Explained Simply",
+        shortTitle: "SQL Server licensing models",
+        description:
+            "SQL Server can be licensed per core or by Server plus CALs. Learn the difference, when each model fits, and what to check before you buy in India.",
+        category: { slug: "sql-server", label: "SQL Server licences" },
+        intro:
+            "SQL Server licensing confuses many buyers because there is more than one model, and the right one depends on how your database is used. This post explains the two common models in plain language and the questions to answer before you buy.",
+        sections: [
+            {
+                h: "Per-core licensing",
+                p: [
+                    "You license the processor cores of the server that runs SQL Server. The number of users or devices that connect does not matter, so you can serve as many people as the server can handle.",
+                    "There is a minimum number of core licences per processor, and core licences are sold in packs. This model suits public-facing applications, websites and any workload where you cannot count the users.",
+                ],
+            },
+            {
+                h: "Server + CAL licensing",
+                p: [
+                    "You buy one server licence, plus a Client Access Licence (CAL) for each user or device that connects.",
+                    "This can cost less when a small, known group of people uses the database, such as the staff of one office. It is available for the Standard edition, but not for every edition, so check this before you plan around it.",
+                ],
+            },
+            {
+                h: "Standard or Enterprise?",
+                list: [
+                    "Standard covers the needs of most small and mid-size businesses.",
+                    "Enterprise adds advanced availability, scale and performance features for large or critical systems.",
+                    "Choose the edition by the features you need, not by habit, because Enterprise costs substantially more.",
+                ],
+            },
+            {
+                h: "Virtual machines and Software Assurance",
+                p: [
+                    "If SQL Server runs inside a virtual machine, the virtual cores are licensed, subject to a minimum per virtual machine. Software Assurance adds benefits such as version upgrades and, in some cases, rights for failover servers.",
+                    "Virtual licensing has its own rules, so give us your host and virtual machine details and we will price it correctly.",
+                ],
+            },
+            {
+                h: "What to check before buying",
+                list: [
+                    "The edition and version you need.",
+                    "How many cores the server (or virtual machine) has.",
+                    "How many users or devices connect, and whether they are internal or external.",
+                    "Whether you need failover or high-availability servers.",
+                    "Whether the application vendor requires a particular version.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "Which model is cheaper?",
+                a: "It depends on your user count and server size. Send us the details and we will compare both for you.",
+            },
+            {
+                q: "Are there minimum core requirements?",
+                a: "Yes. Core-based licensing has a minimum number of cores per processor or virtual machine. We will confirm the current rule for your version.",
+            },
+            {
+                q: "What if I run an old SQL Server version?",
+                a: "Old versions may be out of support. See our SQL Server 2014 ESU guide for options.",
+            },
+            {
+                q: "Do you sell SQL Server licences in bulk?",
+                a: "Yes. Request a quote with your core count and edition.",
+            },
+        ],
+    },
+    {
+        slug: "backup-strategy-for-small-business-india",
+        date: "2026-12-10",
+        tag: "Backup",
+        title: "A Simple Backup Strategy for Small Businesses in India (the 3-2-1 Rule)",
+        shortTitle: "Small business backup strategy",
+        description:
+            "Learn the 3-2-1 backup rule and how a small Indian business can protect servers, laptops and cloud data from ransomware and hardware failure.",
+        category: { slug: "backup-and-recovery", label: "Backup and recovery" },
+        intro:
+            "Losing data to ransomware, hardware failure, theft or a simple mistake can stop a business for days. A clear backup plan costs far less than the downtime. Start with one easy rule.",
+        sections: [
+            {
+                h: "The 3-2-1 rule",
+                list: [
+                    "3 copies of your data: the original and two backups.",
+                    "2 different types of storage, for example a local disk and the cloud.",
+                    "1 copy kept offsite, away from your office, so a fire or flood cannot destroy everything.",
+                ],
+            },
+            {
+                h: "What to back up",
+                list: [
+                    "File servers and shared folders.",
+                    "Databases such as accounting and ERP systems.",
+                    "Virtual machines and critical applications.",
+                    "Laptops of people who store important files locally.",
+                    "Cloud data such as email and shared files, which providers do not always back up for you.",
+                ],
+            },
+            {
+                h: "Two numbers that guide every plan",
+                p: [
+                    "Recovery Point Objective (RPO) is how much recent data you can afford to lose, for example one hour or one day. It decides how often you back up.",
+                    "Recovery Time Objective (RTO) is how long you can afford to be down. It decides what kind of backup and restore tools you need.",
+                    "Write both numbers down for each important system. They turn a vague wish into a plan you can price.",
+                ],
+            },
+            {
+                h: "Protect backups from ransomware",
+                list: [
+                    "Keep at least one copy that attackers cannot change or delete, such as an offline or immutable copy.",
+                    "Do not leave backup drives permanently connected to the network.",
+                    "Use separate credentials for the backup system.",
+                ],
+            },
+            {
+                h: "Test your restores",
+                p: [
+                    "A backup is only useful if you can restore from it. At least a few times a year, restore a file, a folder and a whole system to a test machine, and note how long it takes.",
+                    "Many businesses discover a broken backup only on the day they need it. A scheduled test removes that risk.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "How often should we back up?",
+                a: "It depends on how much data you can afford to lose. Many businesses back up critical systems daily or more often.",
+            },
+            {
+                q: "Do you provide backup software?",
+                a: "Yes. Browse our Backup and recovery products or request a quote and we will suggest a fit for your setup.",
+            },
+            {
+                q: "Is cloud backup enough?",
+                a: "It helps, but follow the 3-2-1 rule so a single failure does not take out every copy.",
+            },
+            {
+                q: "Does Microsoft 365 back up my data?",
+                a: "It provides availability and some recovery options, but a separate backup protects you against deletion, errors and attacks.",
+            },
+        ],
+    },
+    {
+        slug: "ransomware-recovery-plan-small-business",
+        date: "2026-12-11",
+        tag: "Security",
+        title: "Ransomware Recovery Plan for Small Businesses: What to Prepare Before It Happens",
+        shortTitle: "Ransomware recovery plan",
+        description:
+            "A practical ransomware recovery plan for small businesses in India: prevention basics, backups, who to call, and a step-by-step response checklist.",
+        category: { slug: "backup-and-recovery", label: "Backup and recovery" },
+        intro:
+            "Ransomware is software that locks your files and demands payment. You cannot make a business completely immune, but a plan written in advance turns a crisis into a recovery.",
+        sections: [
+            {
+                h: "How ransomware usually gets in",
+                list: [
+                    "Phishing emails with attachments or links.",
+                    "Unpatched software and unsupported operating systems.",
+                    "Weak or reused passwords, especially on remote access.",
+                    "Infected downloads and pirated software.",
+                ],
+            },
+            {
+                h: "Prevention basics",
+                list: [
+                    "Keep Windows, Office and servers on supported versions and install updates.",
+                    "Use endpoint protection on every PC and server.",
+                    "Turn on multi-factor authentication for email and remote access.",
+                    "Give people only the access they need.",
+                    "Train staff to recognise suspicious emails.",
+                ],
+            },
+            {
+                h: "Backups are your safety net",
+                p: [
+                    "If your backups are intact and out of the attacker's reach, you can restore and carry on without paying anything. That is why the backup design matters more than almost any other control.",
+                    "Keep an offline or immutable copy, and test restores. Our post on the 3-2-1 backup rule explains the basics.",
+                ],
+            },
+            {
+                h: "If an attack happens: first hour",
+                list: [
+                    "Disconnect affected computers from the network, but do not switch them off if you plan to investigate.",
+                    "Tell your IT contact and management immediately.",
+                    "Do not use infected machines or log in with administrator accounts on them.",
+                    "Identify which systems and data are affected.",
+                ],
+            },
+            {
+                h: "Recovery steps",
+                list: [
+                    "Clean or rebuild affected systems before restoring data.",
+                    "Restore from the most recent clean backup.",
+                    "Change passwords, starting with administrator and email accounts.",
+                    "Find how the attacker got in and close that gap.",
+                    "Report the incident as required, for example to CERT-In or your cyber insurer where applicable.",
+                ],
+            },
+            {
+                h: "Write the plan down now",
+                p: [
+                    "Keep a one-page plan with names, phone numbers, backup locations and the order of recovery. Store a printed copy, because your systems may be unavailable when you need it.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "Should we pay the ransom?",
+                a: "Paying does not guarantee you get your data back and can encourage further attacks. Good backups reduce the need. Seek professional and legal advice.",
+            },
+            {
+                q: "Do small businesses get attacked?",
+                a: "Yes. Attackers target businesses of all sizes, and smaller ones often have fewer protections.",
+            },
+            {
+                q: "Can you help with backup and recovery tools?",
+                a: "Yes. Request a quote and tell us about your servers and data size.",
+            },
+            {
+                q: "Does supported software really help?",
+                a: "Yes. Keeping systems supported and patched closes many of the doors attackers use.",
+            },
+        ],
+    },
+    {
+        slug: "adobe-creative-cloud-for-teams-buying-guide",
+        date: "2026-12-10",
+        tag: "Adobe",
+        title: "Adobe Creative Cloud for Teams: What to Check Before You Buy",
+        shortTitle: "Adobe Creative Cloud for teams",
+        description:
+            "Buying Adobe Creative Cloud for a team in India? Check apps, number of users, term and admin needs first. Request a bulk quote for team licences.",
+        category: { slug: "adobe-creative-cloud", label: "Adobe Creative Cloud licences" },
+        intro:
+            "Team licences work differently from individual plans: one administrator manages them, and the company owns the account. A few questions answered before you buy keep the purchase simple and the price accurate.",
+        sections: [
+            {
+                h: "Questions to answer first",
+                list: [
+                    "Which apps does each person actually need: one app, or the full set?",
+                    "How many people need a licence today, and how many in the next year?",
+                    "Do you want a one-year term, and do you need to add users during the term?",
+                    "Do you need shared cloud storage, brand libraries or admin controls?",
+                ],
+            },
+            {
+                h: "Single app or all apps?",
+                p: [
+                    "A person who only edits photos may need just one app, while a designer who moves between layout, photo editing and video may need the full set. Buying the full set for everyone is simple, but may cost more than you need.",
+                    "Count how many people use each app, and mix plans if that is cheaper.",
+                ],
+            },
+            {
+                h: "Why team licences help",
+                list: [
+                    "An administrator can assign and reassign licences when people join or leave.",
+                    "The account belongs to the company, not to an individual employee.",
+                    "Invoices are in the company name, which makes accounting and tax records easier.",
+                    "Support and license management are centralised.",
+                ],
+            },
+            {
+                h: "Named-user licences",
+                p: [
+                    "Adobe team licences are generally assigned to named users. A licence is not a shared pool for any number of people, so plan one licence per person who needs the software.",
+                ],
+            },
+            {
+                h: "How to buy from NeuroStore",
+                p: [
+                    "Many Adobe products are quote-based, because the right plan depends on your team. Send us your user count, the apps needed and the term, and we will reply with a quote. You can use the quote form below or call us.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "Can I add users later?",
+                a: "Usually yes. Tell us your expected growth and we will plan the licence quantity with you.",
+            },
+            {
+                q: "Do I get a GST invoice?",
+                a: "Ask us for the invoice details when you request a quote. Prices on our site are shown before 18% GST.",
+            },
+            {
+                q: "How do I get a price?",
+                a: "Use the quote form on this page or call us. Most Adobe products are priced on request.",
+            },
+            {
+                q: "Can one licence be shared by two people?",
+                a: "Generally no. Team licences are assigned to named users.",
+            },
+        ],
+    },
+    {
+        slug: "acrobat-pro-vs-standard-for-business",
+        date: "2026-12-11",
+        tag: "Adobe",
+        title: "Adobe Acrobat Pro vs Standard for Business: Which Do You Need?",
+        shortTitle: "Acrobat Pro vs Standard",
+        description:
+            "Acrobat Standard or Acrobat Pro? Compare typical business needs such as editing, signing, redaction and Mac support, and get a quote for your team.",
+        category: { slug: "adobe-acrobat-pdf", label: "Adobe Acrobat and PDF" },
+        intro:
+            "Most offices handle PDFs daily: contracts, invoices, forms and reports. Acrobat comes in more than one plan, and picking the right one avoids paying for features that nobody uses.",
+        sections: [
+            {
+                h: "What most people need",
+                list: [
+                    "Open, read and annotate PDF files.",
+                    "Fill in and sign forms.",
+                    "Combine, split and reorder pages.",
+                    "Convert PDF files to Word or Excel and back.",
+                ],
+            },
+            {
+                h: "When a Standard plan can be enough",
+                p: [
+                    "Teams that mainly create, edit, combine and sign PDFs on Windows PCs may find a Standard plan covers the daily work. It is the cost-conscious choice for general office use.",
+                ],
+            },
+            {
+                h: "When to choose Pro",
+                list: [
+                    "You use Mac computers, or a mix of Mac and Windows.",
+                    "You need advanced tools such as redaction, which permanently removes sensitive text.",
+                    "You prepare documents for accessibility, print production or compare versions of documents.",
+                    "You want the fullest feature set for staff who work with PDFs all day.",
+                ],
+            },
+            {
+                h: "Mix plans by role",
+                p: [
+                    "You do not have to buy the same plan for everyone. Give Pro to the few people who need advanced tools, and a simpler plan to everyone else. Adobe's own plan comparison page lists current differences, which can change over time.",
+                ],
+            },
+            {
+                h: "Digital signatures and Acrobat Sign",
+                p: [
+                    "If you send contracts for signature regularly, ask about Acrobat Sign too. It handles sending, tracking and storing signed documents, and may fit better than signing files by hand.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "Is Acrobat Reader enough?",
+                a: "Reader is free for viewing and basic commenting. For editing and creating PDFs you need a paid plan.",
+            },
+            {
+                q: "Can I buy for just a few users?",
+                a: "Yes. Tell us the quantity and plan and we will quote it.",
+            },
+            {
+                q: "Do you offer bulk pricing?",
+                a: "Yes. Ask for a bulk quote with the number of users.",
+            },
+            {
+                q: "Do the plans change?",
+                a: "Adobe updates its plans over time, so we confirm current details when we quote.",
+            },
+        ],
+    },
+    {
+        slug: "how-to-buy-genuine-software-licences-india",
+        date: "2026-12-10",
+        tag: "Buying tips",
+        title: "How to Buy Genuine Software Licences in India: A Buyer’s Checklist",
+        shortTitle: "Genuine software licence checklist",
+        description:
+            "Avoid fake or misused software licences. A short checklist for Indian businesses covering GST invoices, licence proof, seller checks and red flags.",
+        category: { slug: "windows-server", label: "Microsoft licences" },
+        intro:
+            "An unusually cheap licence can be unsupported, misused or invalid, and the cost shows up later in the form of audits, blocked updates or lost data. This checklist helps a business buy with confidence.",
+        sections: [
+            {
+                h: "Why it matters",
+                p: [
+                    "Software publishers can audit companies, and unlicensed software also carries security risk because it may not receive updates or may be modified. The money saved on a doubtful licence is rarely worth the exposure.",
+                ],
+            },
+            {
+                h: "Before you pay",
+                list: [
+                    "Ask for a written quote that names the exact product, edition, version, term and quantity.",
+                    "Confirm the seller will issue a proper GST invoice in your company name.",
+                    "Ask how the licence will be delivered and how you can verify it.",
+                    "Check that the licence type fits your use, for example per core, per user or per device.",
+                ],
+            },
+            {
+                h: "Red flags",
+                list: [
+                    "A price far below every other quote.",
+                    "No invoice, or an invoice in an unrelated name.",
+                    "Pressure to pay immediately or to pay into a personal account.",
+                    "Keys sold with no explanation of licence type or terms.",
+                    "Sellers who cannot answer simple questions about the product.",
+                ],
+            },
+            {
+                h: "Why a GST invoice helps",
+                p: [
+                    "A proper invoice is your proof of purchase. A GST-registered business may also be able to claim input tax credit on it. Check the details with your accountant.",
+                ],
+            },
+            {
+                h: "Keep your records",
+                p: [
+                    "Store the invoice, licence details and delivery email together. They matter for audits, renewals, support requests and when you change hardware.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "Why does licence type matter?",
+                a: "Different licence types have different usage rights, for example per core, per user or per device. The right type avoids compliance problems.",
+            },
+            {
+                q: "Can I ask for a quote before ordering?",
+                a: "Yes. Use the quote form and we will confirm the product, quantity and invoice details before you pay.",
+            },
+            {
+                q: "Are prices shown with GST?",
+                a: "Prices on our site are shown before 18% GST, which is added on the invoice.",
+            },
+            {
+                q: "What should I do if I already bought a doubtful key?",
+                a: "Contact us with the details, and we can help you move to a properly licensed product.",
+            },
+        ],
+    },
+];
+
+export const getPost = (slug) => BLOG_POSTS.find((p) => p.slug === slug);
