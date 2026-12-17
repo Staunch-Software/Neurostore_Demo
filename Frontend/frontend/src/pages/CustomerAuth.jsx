@@ -11,13 +11,15 @@ const API = 'https://neurostore.in';
 const OtpScreen = ({
     email, otp, otpError, successMsg, resendSecs, isLoading,
     otpRefs, onOtpChange, onOtpKeyDown, onOtpPaste,
-    onVerify, onResend, onBack
+    onVerify, onResend, onBack,
+    title = 'Verify your email', verifyLabel = 'Verify & Create Account',
+    backLabel = '← Change email', icon = '✉️'
 }) => (
     <div className="otp-overlay">
         <div className="otp-card">
-            <div className="otp-icon">{successMsg ? '🎉' : '✉️'}</div>
+            <div className="otp-icon">{successMsg ? '🎉' : icon}</div>
             <h2 className="otp-title">
-                {successMsg ? 'Account Created!' : 'Verify your email'}
+                {successMsg ? 'Account Created!' : title}
             </h2>
             {successMsg
                 ? <p className="otp-success-msg">{successMsg}</p>
@@ -45,7 +47,7 @@ const OtpScreen = ({
                         </div>
                         {otpError && <p className="otp-error-msg">{otpError}</p>}
                         <button type="submit" className="auth-btn otp-verify-btn" disabled={isLoading}>
-                            {isLoading ? 'Verifying…' : 'Verify & Create Account'}
+                            {isLoading ? 'Verifying…' : verifyLabel}
                         </button>
                     </form>
                     <div className="otp-resend">
@@ -57,7 +59,7 @@ const OtpScreen = ({
                         }
                     </div>
                     <button type="button" className="otp-back-btn" onClick={onBack}>
-                        ← Change email
+                        {backLabel}
                     </button>
                 </>
             }
@@ -157,6 +159,19 @@ const CustomerAuth = () => {
     const [error, setError]         = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const [signInMethod, setSignInMethod] = useState('email');
+    // 'password' | 'otp' : how the visitor signs in on the Login panel
+    const [loginMode, setLoginMode] = useState('password');
+    // 'register' | 'login' : what the OTP overlay is verifying
+    const [otpPurpose, setOtpPurpose] = useState('register');
+    // Mobile OTP is offered only when the server has an SMS provider configured.
+    const [smsOtpEnabled, setSmsOtpEnabled] = useState(false);
+
+    useEffect(() => {
+        fetch(`${API}/api/auth/login-otp/options`)
+            .then(r => (r.ok ? r.json() : null))
+            .then(d => setSmsOtpEnabled(Boolean(d?.sms)))
+            .catch(() => {});
+    }, []);
 
     const navigate   = useNavigate();
     const location   = useLocation();
@@ -201,6 +216,8 @@ const CustomerAuth = () => {
         setOtp(['', '', '', '', '', '']);
         setOtpError('');
         setSignInMethod('email');
+        setLoginMode('password');
+        setOtpPurpose('register');
     };
 
     const handleChange = (e) =>
@@ -246,6 +263,7 @@ const CustomerAuth = () => {
         e.preventDefault();
         setIsLoading(true);
         setError('');
+        setOtpPurpose('register');
         try {
             const res  = await fetch(`${API}/api/auth/send-otp`, {
                 method:  'POST',
@@ -270,10 +288,82 @@ const CustomerAuth = () => {
         }
     };
 
+    // ── OTP login (email or mobile) ─────────────────────────────────────────────
+    const loginIdentifier = () => (signInMethod === 'email' ? formData.email : formData.phone).trim();
+
+    const maskedIdentifier = () => {
+        const id = loginIdentifier();
+        if (signInMethod === 'email') {
+            const [user, domain] = id.split('@');
+            return user && domain ? `${user.slice(0, 2)}${'*'.repeat(Math.max(user.length - 2, 1))}@${domain}` : id;
+        }
+        const digits = id.replace(/\D/g, '').slice(-10);
+        return digits.length === 10 ? `+91 ${'*'.repeat(6)}${digits.slice(-4)}` : id;
+    };
+
+    const requestLoginOtp = async () => {
+        const res  = await fetch(`${API}/api/auth/login-otp/send`, {
+            method:  'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body:    JSON.stringify({ identifier: loginIdentifier() }),
+        });
+        const data = await res.json().catch(() => ({}));
+        return { ok: res.ok && data.status === 'success', data };
+    };
+
+    const handleLoginOtpSend = async (e) => {
+        e.preventDefault();
+        setIsLoading(true);
+        setError('');
+        try {
+            const { ok, data } = await requestLoginOtp();
+            if (ok) {
+                setOtpPurpose('login');
+                setResendSecs(data.resend_after || 45);
+                setOtp(['', '', '', '', '', '']);
+                setOtpError('');
+                setOtpStep(true);
+                setTimeout(() => otpRefs.current[0]?.focus(), 150);
+            } else {
+                setError(data.message || 'Could not send the code.');
+            }
+        } catch {
+            setError('Cannot connect to server.');
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    const handleVerifyLoginOtp = async (code) => {
+        setIsLoading(true);
+        setOtpError('');
+        try {
+            const res  = await fetch(`${API}/api/auth/login-otp/verify`, {
+                method:  'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body:    JSON.stringify({ identifier: loginIdentifier(), otp: code }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (res.ok && data.status === 'success') {
+                setOtpStep(false);
+                loginSuccess(data.user);
+            } else {
+                setOtpError(data.message || 'Invalid or expired code.');
+                setOtp(['', '', '', '', '', '']);
+                otpRefs.current[0]?.focus();
+            }
+        } catch {
+            setOtpError('Cannot connect to server.');
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
     const handleVerifyOtp = async (e) => {
         e.preventDefault();
         const code = otp.join('');
         if (code.length < 6) { setOtpError('Enter all 6 digits.'); return; }
+        if (otpPurpose === 'login') { await handleVerifyLoginOtp(code); return; }
         setIsLoading(true);
         setOtpError('');
         try {
@@ -311,6 +401,12 @@ const CustomerAuth = () => {
         setOtp(['', '', '', '', '', '']);
         setIsLoading(true);
         try {
+            if (otpPurpose === 'login') {
+                const { ok, data } = await requestLoginOtp();
+                if (ok) { setResendSecs(data.resend_after || 45); otpRefs.current[0]?.focus(); }
+                else setOtpError(data.message || 'Failed to resend the code.');
+                return;
+            }
             const res = await fetch(`${API}/api/auth/send-otp`, {
                 method:  'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -534,7 +630,11 @@ const CustomerAuth = () => {
 
             {otpStep && (
                 <OtpScreen
-                    email={formData.email}
+                    email={otpPurpose === 'login' ? maskedIdentifier() : formData.email}
+                    title={otpPurpose === 'login' ? 'Enter your login code' : undefined}
+                    verifyLabel={otpPurpose === 'login' ? 'Verify & Login' : undefined}
+                    backLabel={otpPurpose === 'login' ? (signInMethod === 'email' ? '← Change email' : '← Change number') : undefined}
+                    icon={otpPurpose === 'login' && signInMethod === 'phone' ? '📱' : undefined}
                     otp={otp}
                     otpError={otpError}
                     successMsg={successMsg}
@@ -575,16 +675,42 @@ const CustomerAuth = () => {
                             >
                                 ✉️ Email
                             </button>
-                            <button
+                            {(loginMode === 'password' || smsOtpEnabled) && <button
                                 type="button"
                                 className={`toggle-btn ${signInMethod === 'phone' ? 'active' : ''}`}
                                 onClick={() => { setSignInMethod('phone'); setError(''); setFormData(f => ({ ...f, email: '', phone: '' })); }}
                             >
                                 📱 Phone
+                            </button>}
+                        </div>
+
+                        <div className="signin-method-toggle login-mode-toggle" role="tablist" aria-label="Sign in with">
+                            <button
+                                type="button"
+                                role="tab"
+                                aria-selected={loginMode === 'password'}
+                                className={`toggle-btn ${loginMode === 'password' ? 'active' : ''}`}
+                                onClick={() => { setLoginMode('password'); setError(''); }}
+                            >
+                                🔒 Password
+                            </button>
+                            <button
+                                type="button"
+                                role="tab"
+                                aria-selected={loginMode === 'otp'}
+                                className={`toggle-btn ${loginMode === 'otp' ? 'active' : ''}`}
+                                onClick={() => {
+                                    setLoginMode('otp'); setError('');
+                                    if (!smsOtpEnabled && signInMethod === 'phone') {
+                                        setSignInMethod('email'); setFormData(f => ({ ...f, email: '', phone: '' }));
+                                    }
+                                }}
+                            >
+                                🔑 One-time code (OTP)
                             </button>
                         </div>
 
-                        <form onSubmit={handleLoginSubmit} className="auth-form">
+                        <form onSubmit={loginMode === 'otp' ? handleLoginOtpSend : handleLoginSubmit} className="auth-form">
                             <input
                                 key={signInMethod}
                                 type={signInMethod === 'email' ? 'email' : 'tel'}
@@ -596,19 +722,28 @@ const CustomerAuth = () => {
                                 pattern={signInMethod === 'phone' ? '[+]?[0-9\\s\\-]{7,15}' : undefined}
                                 autoFocus
                             />
-                            <input
-                                type="password"
-                                name="password"
-                                placeholder="Password"
-                                required
-                                value={formData.password}
-                                onChange={handleChange}
-                            />
+                            {loginMode === 'password' ? (
+                                <input
+                                    type="password"
+                                    name="password"
+                                    placeholder="Password"
+                                    required
+                                    value={formData.password}
+                                    onChange={handleChange}
+                                />
+                            ) : (
+                                <p className="auth-otp-hint">
+                                    {signInMethod === 'email'
+                                        ? 'We will email a 6-digit code to this address.'
+                                        : 'We will send a 6-digit code by SMS to this mobile number.'}
+                                </p>
+                            )}
                             <button className="auth-submit-btn" type="submit" disabled={isLoading}>
-                                {isLoading ? 'Processing…' : 'Login'}
+                                {isLoading ? 'Processing…' : (loginMode === 'otp' ? 'Send OTP' : 'Login')}
                             </button>
                         </form>
 
+                        {loginMode === 'password' && (
                         <button
                             type="button"
                             className="auth-text-link"
@@ -623,6 +758,7 @@ const CustomerAuth = () => {
                         >
                             Forgot your password?
                         </button>
+                        )}
 
                         <p className="auth-switch-text">
                             New Customer?{' '}
