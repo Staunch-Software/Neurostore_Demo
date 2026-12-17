@@ -86,6 +86,15 @@ def init_db():
         )
     ''')
     conn.execute('''
+        CREATE TABLE IF NOT EXISTS login_otps (
+            identifier TEXT PRIMARY KEY,
+            otp_hash TEXT NOT NULL,
+            expires_at TEXT NOT NULL,
+            attempts INTEGER DEFAULT 0,
+            sent_at TEXT NOT NULL
+        )
+    ''')
+    conn.execute('''
         CREATE TABLE IF NOT EXISTS addresses (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             user_email TEXT NOT NULL,
@@ -7792,8 +7801,13 @@ def verify_otp_register():
     # Hash password before storing
     hashed_pw = generate_password_hash(password)
 
+    # Keep the mobile number (normalised to +91XXXXXXXXXX when valid) so the user can sign in with a mobile OTP.
+    phone_raw = (data.get('phone') or '').strip()
+    phone_norm = normalize_phone(phone_raw)
+    phone_value = f'+91{phone_norm}' if phone_norm else (phone_raw or None)
+
     try:
-        conn.execute('INSERT INTO users (email, name, password) VALUES (?, ?, ?)', (email, name, hashed_pw))
+        conn.execute('INSERT INTO users (email, name, password, phone) VALUES (?, ?, ?, ?)', (email, name, hashed_pw, phone_value))
         conn.commit()
     except Exception:
         conn.close()
@@ -7804,6 +7818,251 @@ def verify_otp_register():
     conn.close()
 
     return jsonify({'status': 'success', 'user': {'name': name, 'email': email}})
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# OTP LOGIN (email or mobile)
+#   POST /api/auth/login-otp/send    { "identifier": "<email or mobile>" }
+#   POST /api/auth/login-otp/verify  { "identifier": "...", "otp": "123456" }
+# Codes are 6 digits, stored hashed, expire after OTP_EXPIRY_MINUTES, allow 5 wrong tries and
+# at most one send per LOGIN_OTP_COOLDOWN_SECS per identifier. Mobile codes go out by SMS_PROVIDER.
+# ──────────────────────────────────────────────────────────────────────────────
+import secrets as _secrets
+import re as _re
+
+LOGIN_OTP_COOLDOWN_SECS = int(os.getenv("LOGIN_OTP_COOLDOWN_SECS", 45))
+LOGIN_OTP_MAX_ATTEMPTS  = 5
+SMS_PROVIDER            = os.getenv("SMS_PROVIDER", "").strip().lower()      # fast2sms | msg91 | twilio | console (dev only)
+MSG91_AUTH_KEY          = os.getenv("MSG91_AUTH_KEY", "")
+MSG91_TEMPLATE_ID       = os.getenv("MSG91_TEMPLATE_ID", "")
+FAST2SMS_API_KEY        = os.getenv("FAST2SMS_API_KEY", "")
+FAST2SMS_ROUTE          = os.getenv("FAST2SMS_ROUTE", "otp").strip().lower()   # otp | dlt
+FAST2SMS_SENDER_ID      = os.getenv("FAST2SMS_SENDER_ID", "")                  # dlt route only
+FAST2SMS_MESSAGE_ID     = os.getenv("FAST2SMS_MESSAGE_ID", "")                 # dlt route only
+TWILIO_SID              = os.getenv("TWILIO_ACCOUNT_SID", "")
+TWILIO_TOKEN            = os.getenv("TWILIO_AUTH_TOKEN", "")
+TWILIO_FROM             = os.getenv("TWILIO_FROM_NUMBER", "")
+_otp_ip_hits = {}                                                           # ip -> [timestamps] (per worker)
+_otp_ip_lock = threading.Lock()
+
+
+def normalize_phone(value):
+    """Return the 10-digit Indian mobile number, or '' when the value is not a valid one."""
+    digits = _re.sub(r'\D', '', value or '')
+    if len(digits) == 12 and digits.startswith('91'):
+        digits = digits[2:]
+    elif len(digits) == 11 and digits.startswith('0'):
+        digits = digits[1:]
+    return digits if _re.fullmatch(r'[6-9]\d{9}', digits) else ''
+
+
+def _client_ip():
+    forwarded = request.headers.get('X-Forwarded-For', '')
+    return (forwarded.split(',')[-1].strip() if forwarded else '') or (request.remote_addr or 'unknown')
+
+
+def _ip_rate_limited(limit=10, window=600):
+    now = time.time()
+    ip = _client_ip()
+    with _otp_ip_lock:
+        hits = [t for t in _otp_ip_hits.get(ip, []) if now - t < window]
+        if len(hits) >= limit:
+            _otp_ip_hits[ip] = hits
+            return True
+        hits.append(now)
+        _otp_ip_hits[ip] = hits
+    return False
+
+
+def _hash_otp(identifier, code):
+    # Set OTP_SECRET in .env to a long random string. The code is never stored in clear text.
+    return hmac.new(os.getenv('OTP_SECRET', 'neurostore-otp').encode(),
+                    f'{identifier}:{code}'.encode(), hashlib.sha256).hexdigest()
+
+
+def send_sms_otp(phone10, code):
+    """Send the code by SMS. Returns (ok, error_message)."""
+    msg = f'{code} is your NeuroStore login code. It expires in {OTP_EXPIRY_MINUTES} minutes. Do not share it with anyone.'
+    try:
+        if SMS_PROVIDER == 'console':
+            print(f'[DEV SMS OTP] +91{phone10}: {code}')
+            return True, ''
+        if SMS_PROVIDER == 'msg91':
+            if not (MSG91_AUTH_KEY and MSG91_TEMPLATE_ID):
+                return False, 'SMS is not configured.'
+            query = urllib.parse.urlencode({'template_id': MSG91_TEMPLATE_ID, 'mobile': f'91{phone10}',
+                                            'authkey': MSG91_AUTH_KEY, 'otp': code,
+                                            'otp_expiry': OTP_EXPIRY_MINUTES})
+            req = urllib.request.Request(f'https://control.msg91.com/api/v5/otp?{query}', data=b'{}', method='POST',
+                                         headers={'Content-Type': 'application/json', 'accept': 'application/json'})
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                body = json.loads(resp.read().decode() or '{}')
+            if body.get('type') == 'success':
+                return True, ''
+            print(f'[SMS ERROR] msg91: {body}')
+            return False, 'Could not send the SMS.'
+        if SMS_PROVIDER == 'fast2sms':
+            if not FAST2SMS_API_KEY:
+                return False, 'SMS is not configured.'
+            params = {'route': FAST2SMS_ROUTE, 'numbers': phone10, 'variables_values': code, 'flash': '0'}
+            if FAST2SMS_ROUTE == 'dlt':          # DLT route: your approved template (message id) + sender id
+                if not (FAST2SMS_SENDER_ID and FAST2SMS_MESSAGE_ID):
+                    return False, 'SMS is not configured.'
+                params.update({'sender_id': FAST2SMS_SENDER_ID, 'message': FAST2SMS_MESSAGE_ID})
+            req = urllib.request.Request('https://www.fast2sms.com/dev/bulkV2', data=urllib.parse.urlencode(params).encode(),
+                                         method='POST', headers={'authorization': FAST2SMS_API_KEY,
+                                                                 'Content-Type': 'application/x-www-form-urlencoded',
+                                                                 'Cache-Control': 'no-cache'})
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                body = json.loads(resp.read().decode() or '{}')
+            if body.get('return') is True:
+                return True, ''
+            print(f'[SMS ERROR] fast2sms: {body}')
+            return False, 'Could not send the SMS.'
+        if SMS_PROVIDER == 'twilio':
+            if not (TWILIO_SID and TWILIO_TOKEN and TWILIO_FROM):
+                return False, 'SMS is not configured.'
+            data = urllib.parse.urlencode({'To': f'+91{phone10}', 'From': TWILIO_FROM, 'Body': msg}).encode()
+            cred = base64.b64encode(f'{TWILIO_SID}:{TWILIO_TOKEN}'.encode()).decode()
+            req = urllib.request.Request(f'https://api.twilio.com/2010-04-01/Accounts/{TWILIO_SID}/Messages.json',
+                                         data=data, method='POST', headers={'Authorization': f'Basic {cred}'})
+            with urllib.request.urlopen(req, timeout=15):
+                pass
+            return True, ''
+        return False, 'Mobile OTP is not available right now.'
+    except urllib.error.HTTPError as e:
+        print(f'[SMS ERROR] {SMS_PROVIDER}: HTTP {e.code} {e.read()[:200]!r}')
+    except Exception as e:
+        print(f'[SMS ERROR] {SMS_PROVIDER}: {e}')
+    return False, 'Could not send the SMS.'
+
+
+def send_login_otp_email(to_email, name, code):
+    html_body = f"""
+    <div style="font-family:Arial,sans-serif;max-width:480px;margin:0 auto;background:#f9fafb;padding:40px 20px;">
+      <div style="background:#fff;border-radius:16px;padding:40px;border:1px solid #e2e8f0;text-align:center;">
+        <h2 style="color:#0f172a;margin:0 0 8px;">NeuroStore</h2>
+        <p style="color:#64748b;margin:0 0 32px;">Login code</p>
+        <p style="color:#0f172a;font-size:16px;margin:0 0 24px;">Hi <strong>{html_escape(name or 'there')}</strong>, use this code to sign in:</p>
+        <div style="background:#f1f5f9;border-radius:12px;padding:20px;margin:0 0 24px;letter-spacing:12px;
+                    font-size:36px;font-weight:700;color:#1e1b4b;font-family:monospace;">{code}</div>
+        <p style="color:#64748b;font-size:14px;margin:0 0 8px;">This code expires in <strong>{OTP_EXPIRY_MINUTES} minutes</strong>.</p>
+        <p style="color:#94a3b8;font-size:12px;margin:0;">If you did not try to sign in, you can ignore this email.</p>
+      </div>
+    </div>"""
+    return mail_send('Your NeuroStore login code', html_body, to_email)
+
+
+def _find_user_for_login(conn, identifier):
+    """Return (user_row, kind, key). kind is 'email' or 'phone'; key is the normalised identifier."""
+    if '@' in identifier:
+        email = identifier.strip().lower()
+        return conn.execute('SELECT * FROM users WHERE email = ?', (email,)).fetchone(), 'email', email
+    phone10 = normalize_phone(identifier)
+    if not phone10:
+        return None, 'phone', ''
+    user = conn.execute(
+        "SELECT * FROM users WHERE phone IS NOT NULL AND substr(replace(replace(replace(replace(phone,' ',''),'-',''),'+',''),'(',''), -10) = ? LIMIT 1",
+        (phone10,)).fetchone()
+    return user, 'phone', phone10
+
+
+def sms_otp_enabled():
+    if SMS_PROVIDER == 'console':
+        return True
+    if SMS_PROVIDER == 'fast2sms':
+        return bool(FAST2SMS_API_KEY) and (FAST2SMS_ROUTE != 'dlt' or bool(FAST2SMS_SENDER_ID and FAST2SMS_MESSAGE_ID))
+    if SMS_PROVIDER == 'msg91':
+        return bool(MSG91_AUTH_KEY and MSG91_TEMPLATE_ID)
+    if SMS_PROVIDER == 'twilio':
+        return bool(TWILIO_SID and TWILIO_TOKEN and TWILIO_FROM)
+    return False
+
+
+@app.route('/api/auth/login-otp/options', methods=['GET'])
+def login_otp_options():
+    return jsonify({'email': True, 'sms': sms_otp_enabled()})
+
+
+@app.route('/api/auth/login-otp/send', methods=['POST'])
+def login_otp_send():
+    data = request.get_json(silent=True) or {}
+    identifier = (data.get('identifier') or '').strip()
+    if not identifier:
+        return jsonify({'status': 'error', 'message': 'Enter your email or mobile number.'}), 400
+    if _ip_rate_limited():
+        return jsonify({'status': 'error', 'message': 'Too many requests. Please try again in a few minutes.'}), 429
+
+    conn = get_db_connection()
+    try:
+        user, kind, key = _find_user_for_login(conn, identifier)
+        if kind == 'phone' and not key:
+            return jsonify({'status': 'error', 'message': 'Enter a valid 10-digit Indian mobile number.'}), 400
+        if not user:
+            msg = ('No account found with this email.' if kind == 'email'
+                   else 'No account is linked to this mobile number. Sign in with your email, or create an account.')
+            return jsonify({'status': 'error', 'message': msg}), 404
+
+        row = conn.execute('SELECT sent_at FROM login_otps WHERE identifier = ?', (key,)).fetchone()
+        if row:
+            elapsed = (datetime.utcnow() - datetime.strptime(row['sent_at'], '%Y-%m-%d %H:%M:%S')).total_seconds()
+            if elapsed < LOGIN_OTP_COOLDOWN_SECS:
+                wait = int(LOGIN_OTP_COOLDOWN_SECS - elapsed) + 1
+                return jsonify({'status': 'error', 'message': f'Please wait {wait}s before requesting another code.', 'retry_after': wait}), 429
+
+        code = ''.join(_secrets.choice(string.digits) for _ in range(6))
+        now = datetime.utcnow()
+        conn.execute(
+            'INSERT OR REPLACE INTO login_otps (identifier, otp_hash, expires_at, attempts, sent_at) VALUES (?, ?, ?, 0, ?)',
+            (key, _hash_otp(key, code),
+             (now + timedelta(minutes=OTP_EXPIRY_MINUTES)).strftime('%Y-%m-%d %H:%M:%S'),
+             now.strftime('%Y-%m-%d %H:%M:%S')))
+        conn.commit()
+
+        if kind == 'email':
+            ok, err = send_login_otp_email(key, user['name'], code), 'Could not send the email. Please try again.'
+        else:
+            ok, err = send_sms_otp(key, code)
+        if not ok:
+            conn.execute('DELETE FROM login_otps WHERE identifier = ?', (key,))
+            conn.commit()
+            return jsonify({'status': 'error', 'message': err or 'Could not send the code.'}), 503
+        return jsonify({'status': 'success', 'message': 'Code sent.', 'channel': kind, 'resend_after': LOGIN_OTP_COOLDOWN_SECS})
+    finally:
+        conn.close()
+
+
+@app.route('/api/auth/login-otp/verify', methods=['POST'])
+def login_otp_verify():
+    data = request.get_json(silent=True) or {}
+    identifier = (data.get('identifier') or '').strip()
+    code = (data.get('otp') or '').strip()
+    if not identifier or not _re.fullmatch(r'\d{6}', code):
+        return jsonify({'status': 'error', 'message': 'Enter the 6-digit code.'}), 400
+
+    conn = get_db_connection()
+    try:
+        user, kind, key = _find_user_for_login(conn, identifier)
+        rec = conn.execute('SELECT * FROM login_otps WHERE identifier = ?', (key,)).fetchone() if key else None
+        if not user or not rec:
+            return jsonify({'status': 'error', 'message': 'No active code. Please request a new one.'}), 404
+        if rec['attempts'] >= LOGIN_OTP_MAX_ATTEMPTS:
+            conn.execute('DELETE FROM login_otps WHERE identifier = ?', (key,))
+            conn.commit()
+            return jsonify({'status': 'error', 'message': 'Too many wrong attempts. Please request a new code.'}), 429
+        if datetime.utcnow() > datetime.strptime(rec['expires_at'], '%Y-%m-%d %H:%M:%S'):
+            conn.execute('DELETE FROM login_otps WHERE identifier = ?', (key,))
+            conn.commit()
+            return jsonify({'status': 'error', 'message': 'This code has expired. Please request a new one.'}), 410
+        conn.execute('UPDATE login_otps SET attempts = attempts + 1 WHERE identifier = ?', (key,))
+        conn.commit()
+        if not hmac.compare_digest(rec['otp_hash'], _hash_otp(key, code)):
+            return jsonify({'status': 'error', 'message': 'Incorrect code. Please try again.'}), 401
+        conn.execute('DELETE FROM login_otps WHERE identifier = ?', (key,))
+        conn.commit()
+        return jsonify({'status': 'success', 'user': {'name': user['name'], 'email': user['email']}})
+    finally:
+        conn.close()
 
 
 @app.route('/api/auth/login', methods=['POST'])
