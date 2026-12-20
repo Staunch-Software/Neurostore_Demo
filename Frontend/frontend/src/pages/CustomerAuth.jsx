@@ -7,6 +7,10 @@ import './CustomerAuth.css';
 
 const API = 'https://neurostore.in';
 
+// Mobile-number OTP login is switched off for now (no SMS provider yet).
+// Set to true to show it again; the server must also have SMS configured.
+const PHONE_OTP_ENABLED = false;
+
 // ── OtpScreen ─────────────────────────────────────────────────────────────────
 const OtpScreen = ({
     email, otp, otpError, successMsg, resendSecs, isLoading,
@@ -169,7 +173,7 @@ const CustomerAuth = () => {
     useEffect(() => {
         fetch(`${API}/api/auth/login-otp/options`)
             .then(r => (r.ok ? r.json() : null))
-            .then(d => setSmsOtpEnabled(Boolean(d?.sms)))
+            .then(d => setSmsOtpEnabled(PHONE_OTP_ENABLED && Boolean(d?.sms)))
             .catch(() => {});
     }, []);
 
@@ -678,12 +682,13 @@ const CustomerAuth = () => {
                             {(loginMode === 'password' || smsOtpEnabled) && <button
                                 type="button"
                                 className={`toggle-btn ${signInMethod === 'phone' ? 'active' : ''}`}
-                                onClick={() => { setSignInMethod('phone'); setError(''); setFormData(f => ({ ...f, email: '', phone: '' })); }}
+                                onClick={() => { setSignInMethod('phone'); setLoginMode('password'); setError(''); setFormData(f => ({ ...f, email: '', phone: '' })); }}
                             >
                                 📱 Phone
                             </button>}
                         </div>
 
+                        {(smsOtpEnabled || signInMethod === 'email') && (
                         <div className="signin-method-toggle login-mode-toggle" role="tablist" aria-label="Sign in with">
                             <button
                                 type="button"
@@ -709,6 +714,7 @@ const CustomerAuth = () => {
                                 🔑 One-time code (OTP)
                             </button>
                         </div>
+                        )}
 
                         <form onSubmit={loginMode === 'otp' ? handleLoginOtpSend : handleLoginSubmit} className="auth-form">
                             <input
