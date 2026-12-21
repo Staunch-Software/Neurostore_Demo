@@ -1658,6 +1658,7 @@ h6 {
 
 .storefront-hero {
     position: relative;
+    z-index: 20; /* keeps the search dropdown above the sections below the hero */
     min-height: clamp(540px, 68vh, 680px);
     display: flex;
     align-items: center;
@@ -1781,11 +1782,15 @@ h6 {
     background: rgba(255, 255, 255, 0.12);
 }
 
-.storefront-search-prompt {
+.storefront-search {
+    position: relative;
     width: min(650px, 100%);
+}
+
+.storefront-search-prompt {
+    width: 100%;
     min-height: 56px;
-    display: grid;
-    grid-template-columns: auto 1fr auto;
+    display: flex;
     align-items: center;
     gap: 12px;
     padding: 6px 7px 6px 18px;
@@ -1793,35 +1798,140 @@ h6 {
     border-radius: 7px;
     background: #fff;
     color: #677184;
-    text-decoration: none;
     box-shadow: 0 18px 48px rgba(0, 0, 0, 0.24);
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.storefront-search-prompt:hover {
-    transform: translateY(-3px);
+.storefront-search-prompt:hover,
+.storefront-search-prompt:focus-within {
     border-color: rgba(120, 212, 255, 0.8);
     box-shadow: 0 22px 56px rgba(0, 0, 0, 0.3);
 }
 
 .storefront-search-prompt svg {
+    flex: none;
     color: #1769e0;
 }
 
-.storefront-search-prompt strong {
+.storefront-search-input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #1d2433;
+    font: inherit;
+    font-size: 1rem;
+}
+
+.storefront-search-input::placeholder {
+    color: #677184;
+}
+
+.storefront-search-clear {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.storefront-search-clear svg {
+    color: #677184;
+}
+
+.storefront-search-clear:hover {
+    background: #eef1f5;
+}
+
+.storefront-search-submit {
+    flex: none;
     align-self: stretch;
     display: flex;
     align-items: center;
     padding: 0 18px;
+    border: 0;
     border-radius: 5px;
     background: #1769e0;
     color: #fff;
+    font: inherit;
     font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
     transition: background 0.2s ease;
 }
 
-.storefront-search-prompt:hover strong {
+.storefront-search-submit:hover {
     background: #0e57bd;
+}
+
+.storefront-search-results {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    z-index: 30;
+    max-height: 420px;
+    overflow-y: auto;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+}
+
+.storefront-search-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #eef1f5;
+    cursor: pointer;
+}
+
+.storefront-search-item.is-active,
+.storefront-search-item:hover {
+    background: #f1f6ff;
+}
+
+.storefront-search-item img {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 4px;
+    object-fit: contain;
+}
+
+.storefront-search-info {
+    min-width: 0;
+}
+
+.storefront-search-info h4 {
+    margin: 0;
+    color: #1d2433;
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.storefront-search-info p {
+    margin: 2px 0 0;
+    color: #5a6577;
+    font-size: 0.8rem;
+}
+
+.storefront-search-more,
+.storefront-search-empty {
+    padding: 12px 14px;
+    color: #677184;
+    font-size: 0.85rem;
+    text-align: center;
 }
 
 .storefront-benefits {
@@ -2197,7 +2307,7 @@ h6 {
 
 .storefront-primary-btn:focus-visible,
 .storefront-secondary-btn:focus-visible,
-.storefront-search-prompt:focus-visible,
+.storefront-search-submit:focus-visible,
 .storefront-section-heading > a:focus-visible,
 .storefront-category-item:focus-visible,
 .storefront-product-card:focus-visible {
@@ -2245,6 +2355,7 @@ h6 {
     .storefront-primary-btn,
     .storefront-secondary-btn,
     .storefront-search-prompt,
+    .storefront-search-submit,
     .storefront-benefits-grid svg,
     .storefront-category-item,
     .storefront-category-mark,
@@ -2315,13 +2426,18 @@ h6 {
     }
 
     .storefront-search-prompt {
-        grid-template-columns: auto 1fr;
         min-height: 52px;
-        padding-right: 16px;
+        padding-left: 14px;
+        gap: 8px;
     }
 
-    .storefront-search-prompt strong {
-        display: none;
+    .storefront-search-input {
+        font-size: 0.92rem;
+    }
+
+    .storefront-search-submit {
+        padding: 0 12px;
+        font-size: 0.8rem;
     }
 
     .storefront-benefits-grid {

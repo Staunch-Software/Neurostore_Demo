@@ -3,11 +3,12 @@ import SEO from '../components/SEO';
 import { organizationSchema, localBusinessSchema, webSiteSchema } from '../seoSchema';
 import { trackLead } from '../adsTracking';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BadgeCheck, Headphones, Search, ShieldCheck, Truck } from 'lucide-react';
+import { ArrowRight, BadgeCheck, Headphones, ShieldCheck, Truck } from 'lucide-react';
 import '../pages/home.css';
 import BookService from '../components/bookservice';
 import InternalProductLinks from '../components/InternalProductLinks';
 import QuickQuoteForm from '../components/QuickQuoteForm';
+import HeroSearch from '../components/HeroSearch';
 import { ShopContext } from '../components/context/ShopContext';
 import { FEATURED_CATEGORY_SLUGS, getCategoryBySlug } from '../catalog';
 import heroBanner from '../assets/hero-banner-1.jpg';
@@ -94,11 +95,7 @@ const Home = () => {
                             </Link>
                             <a href="#get-quote" className="storefront-secondary-btn">Get a Quote</a>
                         </div>
-                        <Link to="/products" className="storefront-search-prompt" aria-label="Search the NeuroStore catalog">
-                            <Search size={20} />
-                            <span>What technology are you looking for?</span>
-                            <strong>Search catalog</strong>
-                        </Link>
+                        <HeroSearch />
                     </div>
                 </section>
 
