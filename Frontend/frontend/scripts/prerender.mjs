@@ -6,6 +6,7 @@ import { fileURLToPath } from 'url';
 import { getCategoryList } from '../src/catalog.js';
 import { GUIDES } from '../src/guides.js';
 import { BLOG_POSTS } from '../src/blog.js';
+import { writeSitemap } from './sitemap.mjs';
 
 if (process.env.SKIP_PRERENDER === '1') {
   console.log('SKIP_PRERENDER=1: skipping prerender (local build only).');
@@ -48,6 +49,17 @@ async function main() {
   if (!res.ok) throw new Error(`Failed to fetch products: ${res.status}`);
   const products = await res.json();
   console.log(`Fetched ${products.length} products`);
+
+  // Sitemap with canonical URLs only (replaces the static public/sitemap.xml copy in dist/)
+  writeSitemap(products, path.join(distDir, 'sitemap.xml'));
+
+  // Keep an untouched copy of Vite's SPA shell before home overwrites dist/index.html.
+  // nginx serves it for client-only routes (/cart, /checkout, /login, ...) and for product
+  // URLs created after the last build, instead of serving the homepage HTML for them.
+  const shellFile = path.join(distDir, 'app-shell.html');
+  const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+  if (/<div id="root"><\/div>/.test(indexHtml)) fs.writeFileSync(shellFile, indexHtml);
+  else if (!fs.existsSync(shellFile)) throw new Error('dist/index.html is already prerendered and no app-shell.html exists: run a fresh `vite build` first');
 
   let browser = null;
   let previewServer = null;
@@ -158,6 +170,9 @@ async function main() {
       { urlPath: '/privacy-policy', selector: ['h1'] },
       { urlPath: '/terms-and-conditions', selector: ['h1'] },
       { urlPath: '/shipping-policy', selector: ['h1'] },
+      { urlPath: '/refund-policy', selector: ['h1'] },
+      // Any unknown URL renders the NotFound page; saved as dist/404.html for nginx's error_page.
+      { urlPath: '/__not-found__', selector: ['.not-found-page h1'], outDir: distDir, file: '404.html' },
       { urlPath: '/disclaimer', selector: ['h1'] },
       { urlPath: '/guides', selector: ['h1'] },
       ...GUIDES.map((g) => ({ urlPath: `/guides/${g.slug}`, selector: ['article h1'] })),
@@ -167,7 +182,7 @@ async function main() {
     // PRERENDER_ONLY_STATIC=1: skip products/categories (quick test of the static pages)
     if (process.env.PRERENDER_ONLY_STATIC === '1') queue.length = 0;
     for (const page of staticPages) {
-      const outDir = page.urlPath === '/' ? distDir : path.join(distDir, ...page.urlPath.split('/').filter(Boolean));
+      const outDir = page.outDir || (page.urlPath === '/' ? distDir : path.join(distDir, ...page.urlPath.split('/').filter(Boolean)));
       const job = { urlPath: page.urlPath, selector: page.selector, outDir, outFile: path.join(outDir, page.file || 'index.html') };
       // Home overwrites dist/index.html, which the preview server uses as the SPA shell for every
       // other route. Render it LAST so no other page is captured with home's head tags in the shell.
@@ -289,6 +304,7 @@ async function main() {
 
     console.log(`\nDone. ${success} rendered, ${skipped} already done, ${failed} failed.`);
     if (failed > 0) throw new Error(`${failed} pages failed to render`);
+    verifyOutput();
   } finally {
     browserClosedNormally = true;
 
@@ -302,6 +318,26 @@ async function main() {
       }).catch(() => {});
     }
   }
+}
+
+// Fail the build (and so the deploy) if key SEO pages came out wrong.
+function verifyOutput() {
+  const read = (rel) => {
+    const f = path.join(distDir, rel);
+    if (!fs.existsSync(f)) throw new Error(`Prerender check failed: ${rel} is missing`);
+    return fs.readFileSync(f, 'utf8');
+  };
+  const checks = [
+    ['products/index.html', (h) => /<title>All Products/i.test(h) && h.includes('href="https://neurostore.in/products"'), '/products must have its own title and canonical'],
+    ['404.html', (h) => /name="robots" content="noindex/i.test(h) && h.includes('not-found-page'), '404 page must be noindex'],
+    ['refund-policy/index.html', (h) => /<title>Refund and Cancellation Policy/i.test(h), '/refund-policy must be prerendered'],
+    ['app-shell.html', (h) => /<div id="root"><\/div>/.test(h), 'app-shell.html must be the empty SPA shell'],
+    ['index.html', (h) => /<h1/i.test(h) && h.includes('href="https://neurostore.in/"'), 'home must be prerendered'],
+  ];
+  for (const [rel, ok, msg] of checks) {
+    if (!ok(read(rel))) throw new Error(`Prerender check failed: ${msg} (${rel})`);
+  }
+  console.log('Prerender output checks passed.');
 }
 
 main().catch((err) => {

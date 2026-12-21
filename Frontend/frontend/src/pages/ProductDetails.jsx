@@ -8,7 +8,7 @@ import { createPortal } from 'react-dom';
 import { ShopContext } from '../components/context/ShopContext';
 import QuoteRequestModal from '../components/QuoteRequestModal';
 import { isQuoteOnly } from '../pricing';
-import { buildProductContent, getCategory, getProductVariants, getRelatedProducts, getVariantLabel, productSlug } from '../catalog';
+import { buildProductContent, getCanonicalProduct, getCategory, getProductVariants, isConsolidatedFamily, getRelatedProducts, getVariantLabel, productSlug } from '../catalog';
 import { Phone, CheckCircle2, Truck, Package, ShieldCheck, Mail, ChevronLeft, ShoppingCart, Check, Heart, X, Plus, Minus, Trash2, ArrowRight, ShieldCheck as Shield, Smartphone, CreditCard, Building2, WalletCards } from 'lucide-react';
 import './ProductDetails.css';
 import './ProductExtras.css';
@@ -180,10 +180,17 @@ const ProductDetails = () => {
 
     const productUrl = `https://neurostore.in/products/${productName}`;
     const quoteOnly = isQuoteOnly(product);
-    const seoTitle = `Buy ${product.name} Licence in India${quoteOnly ? ' - Get Quote' : ` - ₹${formatPrice(basePrice)} + GST`} | NeuroStore`;
+    // Adobe SKU variants share one indexable family page (see getCanonicalProduct in catalog.js).
+    const canonicalProduct = getCanonicalProduct(product, products);
+    const canonicalPath = `/products/${productSlug(canonicalProduct)}`;
+    const consolidated = isConsolidatedFamily(product) && variants.length > 1 && product.family;
+    const seoName = consolidated ? product.family.trim() : product.name;
+    const seoTitle = `Buy ${seoName} Licence in India${quoteOnly ? ' - Get Quote' : ` - ₹${formatPrice(basePrice)} + GST`} | NeuroStore`;
     // Keep the useful tail (price, quote, delivery) intact; shorten only a very long product name.
-    const descTail = `Genuine ${product.brand || ''} licence, ${quoteOnly ? 'bulk quote on request' : `₹${formatPrice(basePrice)} + GST. Bulk quote`}, instant email delivery.`.replace(/\s+/g, ' ');
-    const seoDescription = `${trimMeta(product.name, 155 - descTail.length - 2)}: ${descTail}`;
+    const descTail = consolidated
+        ? `Genuine Adobe licence, ${variants.length} licensing levels and terms. Volume pricing on request, GST invoice.`
+        : `Genuine ${product.brand || ''} licence, ${quoteOnly ? 'bulk quote on request' : `₹${formatPrice(basePrice)} + GST. Bulk quote`}, instant email delivery.`.replace(/\s+/g, ' ');
+    const seoDescription = `${trimMeta(seoName, 155 - descTail.length - 2)}: ${descTail}`;
 
     const handleQuoteClick = (source) => {
         trackEvent('quote_click', { lead_source: source, item_id: String(product.id), item_name: product.name, currency: 'INR', value: basePrice });
@@ -342,6 +349,7 @@ const ProductDetails = () => {
                 keywords={`buy ${product.name} India, ${product.name} price India, ${product.name} online India, ${product.brand || ''} ${product.name}, ${product.category || ''} India, neurostore`}
                 ogImage={product.image || "https://neurostore.in/og-image.webp"}
                 ogType="product"
+                canonical={canonicalPath}
                 jsonLd={[
                     productSchema(product, { url: productUrl, sku: productId || product.id, images: productImages }),
                     breadcrumbSchema([

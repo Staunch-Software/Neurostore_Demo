@@ -1,5 +1,4 @@
 import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
 
 const firebaseConfig = {
@@ -13,7 +12,8 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+// Firebase Analytics (G-YGV6Z2YS6F) intentionally not started: the site reports to one GA4
+// property (G-QHQG0HGR5F, in index.html) so visits and conversions are not double counted.
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 export default app;

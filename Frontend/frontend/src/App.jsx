@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React, { useContext, lazy, Suspense } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { ShopContextProvider, ShopContext } from './components/context/ShopContext';
 
@@ -6,28 +6,37 @@ import Navbar from './components/nav';
 import Footer from './components/footer';
 import ScrollToTop from './components/scrolltotop';
 import Home from './pages/home';
-import Products from './pages/products';
 import ProductDetails from './pages/ProductDetails';
-import About from './pages/about';
-import Brands from './components/Brandcomponents';
 import { CategoryPage, CategoriesIndex } from './pages/Categories';
-import { GuidesIndex, GuidePage } from './pages/Guides';
-import { BlogIndex, BlogPostPage } from './pages/Blog';
-import Wishlist from './components/wishlist';
-import Cart from './components/cart';
-import Contact from './components/contact';
-import TermsAndConditions from './pages/TermsAndConditions';
-import PrivacyPolicy from './pages/PrivacyPolicy';
-import Disclaimer from './pages/Disclaimer';
-import ShippingPolicy from './pages/ShippingPolicy';
-import CustomerAuth from './pages/CustomerAuth';
-import Profile from './pages/Profile';
-import Checkout from './pages/Checkout';
-import Payment from './pages/Payment';
-import OrderSuccess from './pages/Ordersuccess';
 import FloatingReachUs from './components/floatingreachus';
-import AdminLogin from './pages/AdminLogin';
-import AdminDashboard from './pages/AdminDashboard';
+
+// Everything below is code-split: each page loads its own JS chunk only when visited,
+// so the first page load (and Core Web Vitals) is not slowed by admin, checkout or Firebase code.
+const Products = lazy(() => import('./pages/products'));
+const About = lazy(() => import('./pages/about'));
+const Brands = lazy(() => import('./components/Brandcomponents'));
+const GuidesIndex = lazy(() => import('./pages/Guides').then((m) => ({ default: m.GuidesIndex })));
+const GuidePage = lazy(() => import('./pages/Guides').then((m) => ({ default: m.GuidePage })));
+const BlogIndex = lazy(() => import('./pages/Blog').then((m) => ({ default: m.BlogIndex })));
+const BlogPostPage = lazy(() => import('./pages/Blog').then((m) => ({ default: m.BlogPostPage })));
+const Wishlist = lazy(() => import('./components/wishlist'));
+const Cart = lazy(() => import('./components/cart'));
+const Contact = lazy(() => import('./components/contact'));
+const TermsAndConditions = lazy(() => import('./pages/TermsAndConditions'));
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
+const Disclaimer = lazy(() => import('./pages/Disclaimer'));
+const ShippingPolicy = lazy(() => import('./pages/ShippingPolicy'));
+const RefundPolicy = lazy(() => import('./pages/RefundPolicy'));
+const CustomerAuth = lazy(() => import('./pages/CustomerAuth'));
+const Profile = lazy(() => import('./pages/Profile'));
+const Checkout = lazy(() => import('./pages/Checkout'));
+const Payment = lazy(() => import('./pages/Payment'));
+const OrderSuccess = lazy(() => import('./pages/Ordersuccess'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+const AdminLogin = lazy(() => import('./pages/AdminLogin'));
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
+
+const PageFallback = () => <div style={{ minHeight: '60vh' }} aria-busy="true" />;
 
 // ── Protected Route — only for pages that truly require login (e.g. Profile) ──
 const ProtectedRoute = ({ children }) => {
@@ -50,6 +59,7 @@ function App() {
   return (
     <div className="App">
       <ScrollToTop />
+      <Suspense fallback={<PageFallback />}>
       <Routes>
         {/* Admin — standalone layout, no Navbar/Footer */}
         <Route path="/admin" element={<AdminRoute><AdminLogin /></AdminRoute>} />
@@ -59,6 +69,7 @@ function App() {
         <Route path="/*" element={
           <ShopContextProvider>
             <Navbar />
+            <Suspense fallback={<PageFallback />}>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/products" element={<Products />} />
@@ -80,6 +91,7 @@ function App() {
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/disclaimer" element={<Disclaimer />} />
               <Route path="/shipping-policy" element={<ShippingPolicy />} />
+              <Route path="/refund-policy" element={<RefundPolicy />} />
               <Route path="/login" element={<CustomerAuth />} />
 
               {/* Profile - open access */}
@@ -90,12 +102,17 @@ function App() {
               <Route path="/payment" element={<Payment />} />
 
               <Route path="/order-success" element={<OrderSuccess />} />
+
+              {/* Any other URL: real "not found" page (noindex; nginx serves it with HTTP 404) */}
+              <Route path="*" element={<NotFound />} />
             </Routes>
+            </Suspense>
             <Footer />
             <FloatingReachUs />
           </ShopContextProvider>
         } />
       </Routes>
+      </Suspense>
     </div>
 
 

@@ -40,6 +40,11 @@ const TermsAndConditions = () => {
               Shipping Policies
             </Link>
           </li>
+          <li>
+            <Link to="/refund-policy" className={location.pathname === '/refund-policy' ? 'active' : ''}>
+              Refund &amp; Cancellation
+            </Link>
+          </li>
         </ul>
       </aside>
 

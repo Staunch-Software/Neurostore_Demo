@@ -117,6 +117,8 @@ const Footer = () => {
             <Link to="/disclaimer">Disclaimer</Link>
             <span className="separator">|</span>
             <Link to="/shipping-policy">Shipping<br />Policies</Link>
+            <span className="separator">|</span>
+            <Link to="/refund-policy">Refund<br />Policy</Link>
           </div>
           <div className="footer-bottom-motto">
             <p><i>Delivering Innovative Solutions</i></p>

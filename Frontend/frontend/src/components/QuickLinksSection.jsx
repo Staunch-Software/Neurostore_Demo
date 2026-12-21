@@ -75,9 +75,16 @@ const DEFAULT_LINKS = [
     },
     {
         to: '/shipping-policy',
-        label: 'Shipping & Refund Policy',
-        description: 'Delivery timelines, cancellations & refunds',
+        label: 'Shipping Policy',
+        description: 'Delivery timelines and shipping terms',
         icon: Truck,
+        group: 'Policies',
+    },
+    {
+        to: '/refund-policy',
+        label: 'Refund & Cancellation Policy',
+        description: 'Cancellations within 7 days, refunds within 15 days',
+        icon: Shield,
         group: 'Policies',
     },
     {

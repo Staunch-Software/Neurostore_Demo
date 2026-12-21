@@ -256,6 +256,18 @@ export const getProductVariants = (product, products) => {
     return [...variants].sort(compareProducts);
 };
 
+// Adobe sells each product family in many near-identical SKUs (volume levels, terms), all
+// "price on request". Indexing ~1,900 of those pages is thin/duplicate content, so every Adobe
+// variant points its canonical URL at one page per family (the first variant in sort order).
+// Microsoft/Acronis variants differ in price and licence type, so they stay separate pages.
+export const isConsolidatedFamily = (product) => clean(product?.brand).toLowerCase() === 'adobe';
+
+export const getCanonicalProduct = (product, products) => {
+    if (!isConsolidatedFamily(product)) return product;
+    const variants = getProductVariants(product, products);
+    return variants.length > 1 ? variants[0] : product;
+};
+
 export const getVariantLabel = (variant) => {
     const name = clean(variant?.name);
     const family = clean(variant?.family);
