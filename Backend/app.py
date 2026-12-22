@@ -8526,8 +8526,28 @@ def get_user_orders():
     return jsonify({"orders": [dict(o) for o in orders]})
 
 
+def registered_user_email():
+    """Email from the User-Email header if it belongs to a registered account, else None.
+    Used to refuse checkout / payment from visitors who are not logged in."""
+    email = (request.headers.get('User-Email') or '').strip().lower()
+    if not email:
+        return None
+    conn = get_db_connection()
+    try:
+        row = conn.execute('SELECT email FROM users WHERE email = ?', (email,)).fetchone()
+    finally:
+        conn.close()
+    return row['email'] if row else None
+
+
+LOGIN_REQUIRED = ({"status": "error", "success": False, "error": "Please log in to place an order.",
+                   "message": "Please log in to place an order."}, 401)
+
+
 @app.route('/api/orders', methods=['POST'])
 def place_order():
+    if not registered_user_email():
+        return jsonify(LOGIN_REQUIRED[0]), LOGIN_REQUIRED[1]
     data        = request.json
     user_email  = request.headers.get('User-Email')
     guest_email = data.get('guest_email')
@@ -8784,6 +8804,8 @@ def set_default_address(addr_id):
 
 @app.route('/api/razorpay/create-order', methods=['POST'])
 def create_razorpay_order():
+    if not registered_user_email():
+        return jsonify(LOGIN_REQUIRED[0]), LOGIN_REQUIRED[1]
     key_id     = os.getenv("RAZORPAY_KEY_ID")
     key_secret = os.getenv("RAZORPAY_KEY_SECRET")
 
@@ -8815,6 +8837,8 @@ def create_razorpay_order():
 
 @app.route('/api/razorpay/verify', methods=['POST'])
 def verify_razorpay_payment():
+    if not registered_user_email():
+        return jsonify(LOGIN_REQUIRED[0]), LOGIN_REQUIRED[1]
     data                = request.json
     user_email          = request.headers.get('User-Email')  # None for guests â€” that's fine
     razorpay_order_id   = data.get('razorpay_order_id')
