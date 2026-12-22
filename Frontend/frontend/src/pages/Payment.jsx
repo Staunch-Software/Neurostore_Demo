@@ -120,7 +120,7 @@ const Payment = () => {
         try {
             const res = await fetch('/api/razorpay/create-order', {
                 method:  'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json', ...(resolvedEmail ? { 'User-Email': resolvedEmail } : {}) },
                 body:    JSON.stringify({ amount }),
             });
 

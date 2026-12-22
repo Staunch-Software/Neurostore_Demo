@@ -156,7 +156,7 @@ const ForgotScreen = ({
 const CustomerAuth = () => {
     const { setUser } = useContext(ShopContext);
 
-    // 'login' | 'register' | 'guest'
+    // 'login' | 'register'
     const [activePanel, setActivePanel] = useState('login');
 
     const [formData, setFormData]   = useState({ name: '', email: '', phone: '', password: '' });
@@ -233,10 +233,6 @@ const CustomerAuth = () => {
         navigate(redirectTo, { replace: true });
     };
 
-    // ── Guest checkout ─────────────────────────────────────────────────────────
-    const handleGuestCheckout = () => {
-        navigate('/checkout', { state: { guest: true } });
-    };
 
     // ── OTP handlers ───────────────────────────────────────────────────────────
     const handleOtpChange = (index, value) => {
@@ -772,14 +768,6 @@ const CustomerAuth = () => {
                                 Create account
                             </button>
                         </p>
-
-                        <div className="guest-section">
-                            <div className="guest-section-divider" />
-                            <h2 className="guest-section-title">Continue as a guest</h2>
-                            <button type="button" className="guest-continue-btn" onClick={() => switchPanel('guest')}>
-                                Continue
-                            </button>
-                        </div>
                     </div>
                 )}
 
@@ -811,44 +799,9 @@ const CustomerAuth = () => {
                                 Sign In
                             </button>
                         </p>
-
-                        <div className="guest-section">
-                            <div className="guest-section-divider" />
-                            <h2 className="guest-section-title">Continue as a guest</h2>
-                            <button type="button" className="guest-continue-btn" onClick={() => switchPanel('guest')}>
-                                Continue
-                            </button>
-                        </div>
                     </div>
                 )}
 
-                {/* ══════════════════════════════════════
-                    GUEST PANEL
-                ══════════════════════════════════════ */}
-                {activePanel === 'guest' && (
-                    <div className="auth-panel auth-panel--guest">
-                        <div className="guest-avatar">👤</div>
-                        <h1 className="auth-page-title">Continue as Guest</h1>
-                        <p className="guest-desc">
-                            No account needed. Enter your email at checkout to
-                            receive your order confirmation.
-                        </p>
-
-                        <button className="auth-submit-btn guest-checkout-btn" onClick={handleGuestCheckout}>
-                            Continue to Checkout
-                        </button>
-
-                        <div className="guest-back-links">
-                            <button type="button" className="auth-link-btn" onClick={() => switchPanel('login')}>
-                                ← Back to Login
-                            </button>
-                            <span className="guest-or">or</span>
-                            <button type="button" className="auth-link-btn" onClick={() => switchPanel('register')}>
-                                Create an Account
-                            </button>
-                        </div>
-                    </div>
-                )}
 
             </div>
         </div>

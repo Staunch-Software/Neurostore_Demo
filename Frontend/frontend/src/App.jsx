@@ -97,9 +97,9 @@ function App() {
               {/* Profile - open access */}
               <Route path="/profile" element={<Profile />} />
 
-              {/* Checkout & Payment — open to guests, no login required */}
-              <Route path="/checkout" element={<Checkout />} />
-              <Route path="/payment" element={<Payment />} />
+              {/* Checkout & Payment — login required */}
+              <Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
+              <Route path="/payment" element={<ProtectedRoute><Payment /></ProtectedRoute>} />
 
               <Route path="/order-success" element={<OrderSuccess />} />
 
