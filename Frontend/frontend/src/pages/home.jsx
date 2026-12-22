@@ -72,7 +72,7 @@ const Home = () => {
         <>
             <SEO
                 title="Buy Microsoft & Adobe Software Licences in India | Windows Server, SQL Server, Office | NeuroStore"
-                description="Genuine Microsoft and Adobe software licences for Indian businesses: Windows Server, SQL Server, Office LTSC, ESU, Acrobat and Creative Cloud. GST invoice, bulk quotes, instant email delivery. Also AI workstations and cybersecurity."
+                description="Genuine Microsoft and Adobe software licences for Indian businesses: Windows Server, SQL Server, Office LTSC, ESU, Acrobat and Creative Cloud. GST invoice, bulk quotes, licences delivered by email. Also AI workstations and cybersecurity."
                 keywords="buy Microsoft licence India, Windows Server licence price India, SQL Server licence India, Windows 10 ESU India, Office LTSC 2024 India, Adobe Acrobat India, Windows Server CAL, AI workstation India, neurostore"
                 jsonLd={[organizationSchema(), localBusinessSchema(), webSiteSchema()]}
                 ogImage="https://neurostore.in/og-image.webp"

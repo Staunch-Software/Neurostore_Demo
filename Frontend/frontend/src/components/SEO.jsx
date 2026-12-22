@@ -6,7 +6,6 @@ const SITE = 'https://neurostore.in';
 function SEO({
   title,
   description,
-  keywords,
   ogImage = 'https://neurostore.in/og-image.webp',
   ogType = 'website',
   noindex = false,
@@ -29,7 +28,7 @@ function SEO({
       {/* ── Basic SEO ── */}
       {title && <title>{title}</title>}
       {description && <meta name="description" content={description} />}
-      {keywords && <meta name="keywords" content={keywords} />}
+      {/* meta keywords intentionally not rendered: search engines ignore them and they expose targeting */}
       {noindex
         ? <meta name="robots" content="noindex, follow" />
         : <link rel="canonical" href={canonicalUrl} />}

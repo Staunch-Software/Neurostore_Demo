@@ -3,7 +3,7 @@ import { preview } from 'vite';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { getCategoryList } from '../src/catalog.js';
+import { getCategoryList, getSellableProducts } from '../src/catalog.js';
 import { GUIDES } from '../src/guides.js';
 import { BLOG_POSTS } from '../src/blog.js';
 import { writeSitemap } from './sitemap.mjs';
@@ -47,8 +47,10 @@ async function main() {
   console.log('Fetching product list from live API...');
   const res = await fetch('https://neurostore.in/api/products');
   if (!res.ok) throw new Error(`Failed to fetch products: ${res.status}`);
-  const products = await res.json();
-  console.log(`Fetched ${products.length} products`);
+  const allProducts = await res.json();
+  // Discontinued Adobe 3YC offers are not rendered, listed or put in the sitemap
+  const products = getSellableProducts(allProducts);
+  console.log(`Fetched ${allProducts.length} products, ${allProducts.length - products.length} discontinued hidden, ${products.length} rendered`);
 
   // Sitemap with canonical URLs only (replaces the static public/sitemap.xml copy in dist/)
   writeSitemap(products, path.join(distDir, 'sitemap.xml'));

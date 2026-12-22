@@ -8,7 +8,7 @@ import { createPortal } from 'react-dom';
 import { ShopContext } from '../components/context/ShopContext';
 import QuoteRequestModal from '../components/QuoteRequestModal';
 import { isQuoteOnly } from '../pricing';
-import { buildProductContent, getCanonicalProduct, getCategory, getProductVariants, isConsolidatedFamily, getRelatedProducts, getVariantLabel, productSlug } from '../catalog';
+import { buildProductContent, getCanonicalProduct, getCategory, getLicenceUnit, getProductVariants, isConsolidatedFamily, getRelatedProducts, getVariantLabel, productSlug } from '../catalog';
 import { Phone, CheckCircle2, Truck, Package, ShieldCheck, Mail, ChevronLeft, ShoppingCart, Check, Heart, X, Plus, Minus, Trash2, ArrowRight, ShieldCheck as Shield, Smartphone, CreditCard, Building2, WalletCards } from 'lucide-react';
 import './ProductDetails.css';
 import './ProductExtras.css';
@@ -179,17 +179,25 @@ const ProductDetails = () => {
     });
 
     const productUrl = `https://neurostore.in/products/${productName}`;
+    // Microsoft units are derived (the feed says "Per user" for everything); other brands use the feed's MOQ.
+    const licenceUnit = product.brand === 'Microsoft' ? getLicenceUnit(product) : '';
+    const unitBadge = product.brand === 'Microsoft'
+        ? (licenceUnit ? `Licensed ${licenceUnit.charAt(0).toLowerCase()}${licenceUnit.slice(1)}` : '')
+        : (product.moq ? `MOQ: ${product.moq}` : '');
     const quoteOnly = isQuoteOnly(product);
+    // Adobe licences are generated and delivered by Adobe after the order is processed: not instant.
+    const isAdobeProduct = product.brand === 'Adobe';
     // Adobe SKU variants share one indexable family page (see getCanonicalProduct in catalog.js).
     const canonicalProduct = getCanonicalProduct(product, products);
     const canonicalPath = `/products/${productSlug(canonicalProduct)}`;
-    const consolidated = isConsolidatedFamily(product) && variants.length > 1 && product.family;
+    const programmeVariants = variants.filter((v) => v.additionalInfo?.Agreement === product.additionalInfo?.Agreement);
+    const consolidated = isConsolidatedFamily(product) && programmeVariants.length > 1 && product.family;
     const seoName = consolidated ? product.family.trim() : product.name;
     const seoTitle = `Buy ${seoName} Licence in India${quoteOnly ? ' - Get Quote' : ` - ₹${formatPrice(basePrice)} + GST`} | NeuroStore`;
     // Keep the useful tail (price, quote, delivery) intact; shorten only a very long product name.
     const descTail = consolidated
-        ? `Genuine Adobe licence, ${variants.length} licensing levels and terms. Volume pricing on request, GST invoice.`
-        : `Genuine ${product.brand || ''} licence, ${quoteOnly ? 'bulk quote on request' : `₹${formatPrice(basePrice)} + GST. Bulk quote`}, instant email delivery.`.replace(/\s+/g, ' ');
+        ? `Genuine Adobe licence, ${programmeVariants.length} licensing levels and terms. Volume pricing on request, GST invoice.`
+        : `Genuine ${product.brand || ''} licence, ${quoteOnly ? 'bulk quote on request' : `₹${formatPrice(basePrice)} + GST. Bulk quote`}, ${isAdobeProduct ? 'e-licence delivered by Adobe' : 'instant email delivery'}.`.replace(/\s+/g, ' ');
     const seoDescription = `${trimMeta(seoName, 155 - descTail.length - 2)}: ${descTail}`;
 
     const handleQuoteClick = (source) => {
@@ -463,7 +471,7 @@ const ProductDetails = () => {
                                     </div>
                                 )}
                                 <div className="pd-license-badge">
-                                    <span>⚡ Instant Digital Activation</span>
+                                    <span>{isAdobeProduct ? 'E-licence delivered by Adobe' : '⚡ Instant Digital Activation'}</span>
                                 </div>
                             </div>
                             {!isQuoteOnly(product) && (
@@ -517,9 +525,7 @@ const ProductDetails = () => {
                                 </svg>
                                 WhatsApp
                             </a>
-                            {product.moq && (
-                                <span className="pd-moq-badge">MOQ: {product.moq}</span>
-                            )}
+                            {unitBadge && <span className="pd-moq-badge">{unitBadge}</span>}
                         </div>
 
                         <div className="pd-meta">
@@ -535,7 +541,7 @@ const ProductDetails = () => {
 
                         <div className="pd-features">
                             <span><CheckCircle2 size={16} color="#10b981" /> 100% Genuine License</span>
-                            <span><Truck        size={16} color="#10b981" /> Instant Email Delivery</span>
+                            <span><Truck        size={16} color="#10b981" /> {isAdobeProduct ? 'E-licence from Adobe by email' : 'Instant Email Delivery'}</span>
                             <span><Package      size={16} color="#10b981" /> Volume Licensing</span>
                             <span><ShieldCheck  size={16} color="#10b981" /> Secure 256-bit Checkout</span>
                         </div>
@@ -564,7 +570,7 @@ const ProductDetails = () => {
                             </div>
                             <div className="pd-logistic-item">
                                 <strong>DELIVERY:</strong>
-                                <div className="logistic-icons">⚡ Instant Email (License Key + Download Link)</div>
+                                <div className="logistic-icons">{isAdobeProduct ? 'E-licence delivered electronically by Adobe after your order is confirmed' : '⚡ Instant Email (License Key + Download Link)'}</div>
                             </div>
                         </div>
                     </div>

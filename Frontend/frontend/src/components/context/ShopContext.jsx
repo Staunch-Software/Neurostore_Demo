@@ -2,6 +2,7 @@ import React, { createContext, useState, useEffect } from "react";
 // We import local products ONLY to match the local Webpack images to the database data!
 import { products as localImageMap, productImageOverrides } from "../../assets/products";
 import { isQuoteOnly } from "../../pricing";
+import { getSellableProducts } from "../../catalog";
 
 export const ShopContext = createContext(null);
 
@@ -82,7 +83,7 @@ export const ShopContextProvider = (props) => {
                     })
                     : localImageMap;
 
-                setProducts(finalProducts);
+                setProducts(getSellableProducts(finalProducts));
 
                 // ── CHECK LOGGED-IN USER ──
                 let storedUser = null;

@@ -260,11 +260,24 @@ export const getProductVariants = (product, products) => {
 // "price on request". Indexing ~1,900 of those pages is thin/duplicate content, so every Adobe
 // variant points its canonical URL at one page per family (the first variant in sort order).
 // Microsoft/Acronis variants differ in price and licence type, so they stay separate pages.
+// Adobe 3-year-commit (3YC) offers: every row of these in the November 2026 distributor price list
+// has a "Last Order Date" that has already passed, so they can no longer be ordered. They are removed
+// from the whole storefront (listings, search, product pages, sitemap). Identified by the agreement
+// name, not by "3 year commit" in the level text (VIP Select commit levels in the live Commercial
+// programme are still orderable).
+export const isDiscontinued = (product) =>
+    clean(product?.brand).toLowerCase() === 'adobe' && /\b3YC\b/i.test(clean(product?.additionalInfo?.Agreement));
+
+export const getSellableProducts = (products) => (Array.isArray(products) ? products.filter((p) => !isDiscontinued(p)) : products);
+
 export const isConsolidatedFamily = (product) => clean(product?.brand).toLowerCase() === 'adobe';
 
 export const getCanonicalProduct = (product, products) => {
     if (!isConsolidatedFamily(product)) return product;
-    const variants = getProductVariants(product, products);
+    // Only variants of the same programme (Commercial, Education, NCA, ...) share a canonical page:
+    // an NCA new-customer page must never point at an Education page.
+    const programme = clean(product.additionalInfo?.Agreement);
+    const variants = getProductVariants(product, products).filter((v) => clean(v.additionalInfo?.Agreement) === programme);
     return variants.length > 1 ? variants[0] : product;
 };
 
@@ -314,6 +327,39 @@ const microsoftKind = (product) => {
 };
 
 const cleanUnit = (value) => clean(value).replace(/\/+$/, '');
+
+// The distributor feed lists "Per user" as the purchase unit for EVERY Microsoft SKU, including
+// core packs, CALs, servers and ESU, which is wrong (e.g. BizTalk, Windows Server cores). The unit
+// shown on the site is therefore derived from what the product actually is. When the unit cannot be
+// derived with confidence this returns '' and the page shows nothing rather than a wrong fact.
+// Non-Microsoft products keep the unit from the feed.
+export const getLicenceUnit = (product) => {
+    if (!product) return '';
+    if (clean(product.brand).toLowerCase() !== 'microsoft') return cleanUnit(product.additionalInfo?.['Purchase Unit']);
+    const name = clean(product.name);
+    const family = clean(product.family);
+    const text = `${name} ${family}`;
+    const cores = (name.match(/(\d+)\s*Cores?\b/i) || [])[1];
+    switch (microsoftKind(product)) {
+        case 'cal-user': return 'Per user';
+        case 'cal-device': return 'Per device';
+        case 'cal': return 'Per CAL';
+        case 'core': return cores ? `Per ${cores}-core licence pack` : 'Per core licence pack';
+        case 'connector': return 'Per server';
+        case 'esu':
+            if (/Windows (10|11)/i.test(text)) return 'Per device';
+            if (/per server/i.test(name)) return 'Per server';
+            return cores ? `Per ${cores}-core pack` : '';
+        case 'upgrade':
+        case 'desktop': return 'Per device';
+        case 'app':
+            if (/Server/i.test(text)) return '';              // e.g. Project Server: unit not derivable
+            if (/Visual Studio/i.test(text)) return 'Per user';
+            return 'Per device';                              // Office LTSC apps, Visio, Project desktop
+        default:
+            return /(\b1 Server\b|per server)/i.test(name) ? 'Per server' : ''; // BizTalk etc.: not derivable
+    }
+};
 
 const esuTarget = (family) =>
     clean(family).replace(/^Extended Security Updates for\s+/i, '').replace(/\s+ESU$/i, '');
@@ -491,7 +537,7 @@ const microsoftContent = (product, category) => {
         row('Delivery', info.Delivery),
         row('Licence type', info['License Type']),
         row('Licence term', info.Term || product.term),
-        row('Licensed per', cleanUnit(info['Purchase Unit'])),
+        row('Licensed per', getLicenceUnit(product)),
         row('Programme', info.Agreement),
         row('Segment', info.Segment),
         row('Support & updates', info['Support & Updates']),
@@ -597,9 +643,29 @@ const adobeContent = (product, category) => {
         a: `Yes. ${family} is listed in several quantity tiers, terms and programmes. Use the Related products section below or browse ${category.title} to compare them.`,
     });
 
+    // Order terms from the distributor price lists that matter to the buyer (the reseller-side terms,
+    // such as PO and payment terms with the distributor, are deliberately not shown).
+    const isNca = clean(info.Agreement).toUpperCase() === 'NCA';
+    const isCcStandard = /^CC Standard All Apps/i.test(family);
+    if (isNca) {
+        faqs.push({
+            q: `Who is eligible for ${family} at this price?`,
+            a: 'This is a new-customer offer: it is for organisations that are new to Adobe. Before we can share a price we confirm eligibility by email, so please include your company name and your company email address (the domain is used for the check) when you request a quote. Taxes are extra, as applicable.',
+        });
+    }
+    if (isCcStandard) {
+        faqs.push({
+            q: `Is there a minimum or maximum order for ${family}?`,
+            a: 'This offer is for new Creative Cloud customers in India. The minimum order is 2 units, and up to 9 units can be ordered per individual product at a time. You can combine it with other products to qualify for the higher quantity levels. Taxes are extra, as applicable.',
+        });
+    }
+
     const delivery = [
         row('Pricing', 'Price on request (quote-based)'),
-        row('Delivery', info.Delivery),
+        row('Eligibility', isNca ? 'New Adobe customers only (verified by email before quoting)' : ''),
+        row('Order quantity', isCcStandard ? 'Minimum 2 units, up to 9 units per product per order' : ''),
+        // Adobe generates and sends the licence after the order is processed, so it is not "instant"
+        row('Delivery', 'E-licence delivered electronically by Adobe after your order is confirmed'),
         row('Licence type', info['License Type']),
         row('Programme', `${segment}${info.Agreement ? ` (${info.Agreement})` : ''}`),
         row('Pricing level', clean(info['Level Detail'])),

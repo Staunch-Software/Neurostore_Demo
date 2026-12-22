@@ -2,7 +2,8 @@ import React, { useContext, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import SEO from '../components/SEO';
-import { breadcrumbSchema, collectionSchema, trimMeta } from '../seoSchema';
+import { breadcrumbSchema, collectionSchema, faqSchema, trimMeta } from '../seoSchema';
+import { getCategoryGuide } from '../categoryGuides';
 import QuickQuoteForm from '../components/QuickQuoteForm';
 import InternalProductLinks from '../components/InternalProductLinks';
 import { ShopContext } from '../components/context/ShopContext';
@@ -57,6 +58,7 @@ export const CategoryPage = () => {
     const { category } = entry;
     const families = groupByFamily(entry.products);
     const description = describeCategory(entry);
+    const guide = getCategoryGuide(category.slug);
 
     return (
         <>
@@ -76,7 +78,8 @@ export const CategoryPage = () => {
                         { name: 'Categories', path: '/categories' },
                         { name: category.title, path: `/category/${category.slug}` },
                     ]),
-                ]}
+                    guide ? faqSchema(guide.faqs) : null,
+                ].filter(Boolean)}
             />
             <div className="cat-page">
                 <div className="cat-container">
@@ -127,6 +130,27 @@ export const CategoryPage = () => {
                             </ul>
                         </section>
                     ))}
+
+                    {guide && (
+                        <section className="cat-guide" aria-labelledby="cat-guide-heading">
+                            <h2 id="cat-guide-heading">{category.title}: buying guide</h2>
+                            {guide.sections.map((section) => (
+                                <div key={section.heading}>
+                                    <h3>{section.heading}</h3>
+                                    {section.paragraphs.map((text) => <p key={text.slice(0, 40)}>{text}</p>)}
+                                </div>
+                            ))}
+                            <h3>Frequently asked questions</h3>
+                            <div className="cat-faq">
+                                {guide.faqs.map((item) => (
+                                    <details key={item.q}>
+                                        <summary>{item.q}</summary>
+                                        <p>{item.a}</p>
+                                    </details>
+                                ))}
+                            </div>
+                        </section>
+                    )}
 
                     <QuickQuoteForm
                         id="category-quote"

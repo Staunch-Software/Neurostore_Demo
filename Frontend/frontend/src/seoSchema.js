@@ -113,6 +113,20 @@ export const faqSchema = (faqs = []) =>
           }
         : null;
 
+const isoDate = (d) => d.toISOString().slice(0, 10);
+
+// Price validity: the distributor's "Price List Valid To" date when it is still in the future,
+// otherwise 90 days from when the page is built (pages are rebuilt on every deploy).
+const priceValidUntil = (product) => {
+    const raw = product.additionalInfo?.['Price List Valid To'];
+    const m = typeof raw === 'string' && raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); // M/D/YYYY
+    if (m) {
+        const d = new Date(Date.UTC(Number(m[3]), Number(m[1]) - 1, Number(m[2])));
+        if (d.getTime() > Date.now()) return isoDate(d);
+    }
+    return isoDate(new Date(Date.now() + 90 * 86400000));
+};
+
 export const productSchema = (product, { url, sku, images = [] } = {}) => {
     const schema = {
         '@context': 'https://schema.org',
@@ -124,6 +138,7 @@ export const productSchema = (product, { url, sku, images = [] } = {}) => {
         brand: product.brand ? { '@type': 'Brand', name: product.brand } : undefined,
         sku: sku ? String(sku) : String(product.id),
         category: product.category || undefined,
+        mpn: product.partNumber || product.additionalInfo?.['Part Number'] || undefined,
     };
     if (!isQuoteOnly(product)) {
         const oos = /out/i.test(product.stockAvailability || '');
@@ -135,7 +150,28 @@ export const productSchema = (product, { url, sku, images = [] } = {}) => {
             availability: oos ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
             itemCondition: 'https://schema.org/NewCondition',
             seller: { '@id': ORG_ID },
+            priceValidUntil: priceValidUntil(product),
+            hasMerchantReturnPolicy: {
+                '@type': 'MerchantReturnPolicy',
+                applicableCountry: 'IN',
+                returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+                merchantReturnDays: 7,
+                merchantReturnLink: `${SITE}/refund-policy`,
+            },
         };
+        // Licence keys are delivered by email: no shipping cost
+        if (/email/i.test(product.additionalInfo?.Delivery || '')) {
+            schema.offers.shippingDetails = {
+                '@type': 'OfferShippingDetails',
+                shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'INR' },
+                shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'IN' },
+                deliveryTime: {
+                    '@type': 'ShippingDeliveryTime',
+                    handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 1, unitCode: 'DAY' },
+                    transitTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
+                },
+            };
+        }
     }
     return schema;
 };

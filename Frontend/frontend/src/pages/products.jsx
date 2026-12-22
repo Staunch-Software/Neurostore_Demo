@@ -335,7 +335,7 @@ const Products = () => {
                                             )}
                                         </div>
                                         <span className="p-delivery-tag">
-                                            {!p.enquiryOnly ? '⚡ Instant Delivery' : 'Enquiry Only'}
+                                            {p.enquiryOnly ? 'Enquiry Only' : p.brand === 'Adobe' ? 'E-licence from Adobe' : '⚡ Instant Delivery'}
                                         </span>
                                     </div>
 
