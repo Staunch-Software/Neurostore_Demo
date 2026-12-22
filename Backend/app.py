@@ -211,7 +211,7 @@ def _clean_addr(a):
     return str(a).replace("\r", "").replace("\n", "").strip()
 
 
-def _send_via_graph(subject, html_body, to_list, from_addr, reply_to, bcc_list):
+def _send_via_graph(subject, html_body, to_list, from_addr, reply_to, bcc_list, cc_list=()):
     def rcpt(lst):
         return [{"emailAddress": {"address": _clean_addr(a)}} for a in lst]
     message = {
@@ -219,6 +219,8 @@ def _send_via_graph(subject, html_body, to_list, from_addr, reply_to, bcc_list):
         "body": {"contentType": "HTML", "content": html_body},
         "toRecipients": rcpt(to_list),
     }
+    if cc_list:
+        message["ccRecipients"] = rcpt(cc_list)
     if bcc_list:
         message["bccRecipients"] = rcpt(bcc_list)
     if reply_to:
@@ -237,33 +239,43 @@ def _send_via_graph(subject, html_body, to_list, from_addr, reply_to, bcc_list):
         return False
 
 
-def _send_via_smtp(subject, html_body, to_list, from_addr, from_name, reply_to, bcc_list):
+def _send_via_smtp(subject, html_body, to_list, from_addr, from_name, reply_to, bcc_list, cc_list=()):
     msg = MIMEMultipart('alternative')
     msg['Subject'] = subject
     msg['From']    = f"{from_name} <{from_addr}>"
     msg['To']      = ", ".join(to_list)
+    if cc_list:
+        msg['Cc']  = ", ".join(cc_list)
     if reply_to:
         msg['Reply-To'] = _clean_addr(reply_to)
     msg.attach(MIMEText(html_body, 'html'))
     server = smtp_connect()
     try:
         # BCC recipients go in the envelope only, never in a visible header
-        server.sendmail(from_addr, list(dict.fromkeys(list(to_list) + list(bcc_list or []))), msg.as_string())
+        server.sendmail(from_addr, list(dict.fromkeys(list(to_list) + list(cc_list or []) + list(bcc_list or []))), msg.as_string())
     finally:
         server.quit()
     return True
 
 
-def mail_send(subject, html_body, to, from_name="NeuroStore", from_addr=None, reply_to=None, bcc=None):
+# Team members who must receive a copy of business mails. Comma-separated; override in .env.
+#   - CC  : internal notifications (website inquiries, new-order alerts) - everyone on the mail sees them.
+#   - BCC : customer-facing order mails (confirmation / status) - the customer does not see this address.
+# One-time-code (login/registration) mails are never copied.
+INTERNAL_CC = [e.strip() for e in os.getenv("INTERNAL_CC_EMAIL", "murugadasan.d@staunchtec.com").split(",") if "@" in e]
+
+
+def mail_send(subject, html_body, to, from_name="NeuroStore", from_addr=None, reply_to=None, bcc=None, cc=None):
     """Single entry point for every outgoing mail. Microsoft Graph if configured, else SMTP.
     Returns True on success, False on failure (never raises)."""
     from_addr = from_addr or ORDER_FROM_EMAIL
     to_list = [to] if isinstance(to, str) else list(to)
-    bcc_list = [b for b in (bcc or []) if b and b not in to_list]
+    cc_list = [c for c in dict.fromkeys(cc or []) if c and c not in to_list]
+    bcc_list = [b for b in dict.fromkeys(bcc or []) if b and b not in to_list and b not in cc_list]
     try:
         if GRAPH_ENABLED:
-            return _send_via_graph(subject, html_body, to_list, from_addr, reply_to, bcc_list)
-        return _send_via_smtp(subject, html_body, to_list, from_addr, from_name, reply_to, bcc_list)
+            return _send_via_graph(subject, html_body, to_list, from_addr, reply_to, bcc_list, cc_list)
+        return _send_via_smtp(subject, html_body, to_list, from_addr, from_name, reply_to, bcc_list, cc_list)
     except Exception as e:
         print(f"[MAIL ERROR] {type(e).__name__}: {e}")
         return False
@@ -282,6 +294,7 @@ def send_email_helper(subject, html_body, reply_to):
         subject, html_body, INQUIRY_RECIPIENTS,
         from_name="Website Notification",
         reply_to=reply_to if (reply_to and "@" in str(reply_to)) else None,
+        cc=INTERNAL_CC,
     )
     if not ok:
         print("EMAIL ERROR: inquiry email failed")
@@ -509,7 +522,7 @@ def send_order_confirmation_email(
         if to_email and isinstance(to_email, str) and '@' in to_email:
             ok = mail_send(
                 f'Order Confirmed \u2705 \u2014 NeuroStore #{order_id}', customer_html, to_email,
-                reply_to=ORDER_FROM_EMAIL, bcc=[ORDER_FROM_EMAIL],
+                reply_to=ORDER_FROM_EMAIL, bcc=[ORDER_FROM_EMAIL] + INTERNAL_CC,
             )
             print(f"[EMAIL] Customer confirmation {'sent to' if ok else 'FAILED for'} {to_email}")
 
@@ -517,7 +530,7 @@ def send_order_confirmation_email(
         if STORE_EMAIL and isinstance(STORE_EMAIL, str) and '@' in STORE_EMAIL:
             ok = mail_send(
                 f'\U0001f6d2 New Order #{order_id} \u2014 \u20b9{int(total):,} ({payment_label})', admin_html, STORE_EMAIL,
-                from_name="NeuroStore Orders",
+                from_name="NeuroStore Orders", cc=INTERNAL_CC,
             )
             print(f"[EMAIL] Admin notification {'sent to' if ok else 'FAILED for'} {STORE_EMAIL}")
         return True
@@ -741,7 +754,7 @@ def send_order_status_update_email(to_email, customer_name, order_id, new_status
 
         ok = mail_send(
             f'{subject_title} \u2014 {new_status} | NeuroStore', html_body, to_email,
-            reply_to=ORDER_FROM_EMAIL, bcc=[ORDER_FROM_EMAIL],
+            reply_to=ORDER_FROM_EMAIL, bcc=[ORDER_FROM_EMAIL] + INTERNAL_CC,
         )
         if not ok:
             return False
