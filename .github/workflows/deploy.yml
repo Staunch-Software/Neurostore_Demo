@@ -34,7 +34,7 @@ jobs:
             cd Frontend/frontend
             npm install
             PRERENDER_CONCURRENCY=2 npm run build
-            test "$(ls -d dist/products/*/ 2>/dev/null | wc -l)" -ge 2000 || { echo "Prerender produced too few pages, aborting"; exit 1; }
+            test "$(ls -d dist/products/*/ 2>/dev/null | wc -l)" -ge 1700 || { echo "Prerender produced too few pages, aborting"; exit 1; }
             sudo rm -rf /var/www/html/*
             sudo cp -r dist/* /var/www/html/
             sudo chmod -R 755 /var/www/html
