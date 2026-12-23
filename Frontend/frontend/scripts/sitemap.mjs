@@ -2,13 +2,15 @@
 // Called by prerender.mjs after every build (writes dist/sitemap.xml). Run it on its own
 // to refresh the checked-in fallback copy:  node scripts/sitemap.mjs  (writes public/sitemap.xml)
 //
-// Only canonical URLs go in: Adobe SKU variants are left out because their canonical tag
-// points at one page per product family (see getCanonicalProduct in src/catalog.js).
+// Every sellable product page is listed, including the Adobe level/term variants. (Those variants
+// carry a canonical tag pointing at their family's main page, see getCanonicalProduct in
+// src/catalog.js, so Search Console may report them as "alternate page with proper canonical".)
+// Discontinued products (isDiscontinued) are not listed: their pages are noindex.
 import fs from 'fs';
 import { execFileSync } from 'child_process';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { getCanonicalProduct, getCategoryList, getSellableProducts, productSlug } from '../src/catalog.js';
+import { getCategoryList, getSellableProducts, productSlug } from '../src/catalog.js';
 import { GUIDES, GUIDES_UPDATED } from '../src/guides.js';
 import { BLOG_POSTS, BLOG_UPDATED } from '../src/blog.js';
 
@@ -54,11 +56,9 @@ export function buildSitemap(allProducts) {
   for (const [urlPath, file] of Object.entries(staticPages)) add(urlPath, gitDate(file));
 
   const seen = new Set(entries.map((e) => e.loc));
-  let skippedVariants = 0;
   for (const product of products) {
     const slug = productSlug(product);
     if (!slug) continue;
-    if (getCanonicalProduct(product, products) !== product) { skippedVariants++; continue; }
     const loc = `${SITE}/products/${slug}`;
     if (seen.has(loc)) continue;
     seen.add(loc);
@@ -69,13 +69,13 @@ export function buildSitemap(allProducts) {
     .map((e) => `  <url><loc>${escapeXml(e.loc)}</loc>${e.lastmod ? `<lastmod>${e.lastmod}</lastmod>` : ''}</url>`)
     .join('\n');
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
-  return { xml, count: entries.length, skippedVariants };
+  return { xml, count: entries.length, skippedDiscontinued: allProducts.length - products.length };
 }
 
 export function writeSitemap(products, outFile) {
-  const { xml, count, skippedVariants } = buildSitemap(products);
+  const { xml, count, skippedDiscontinued } = buildSitemap(products);
   fs.writeFileSync(outFile, xml);
-  console.log(`Sitemap: ${count} URLs written to ${outFile} (${skippedVariants} Adobe SKU variants left out)`);
+  console.log(`Sitemap: ${count} URLs written to ${outFile} (${skippedDiscontinued} discontinued products left out)`);
 }
 
 // Standalone: refresh public/sitemap.xml from the live API.
