@@ -328,6 +328,21 @@ const microsoftKind = (product) => {
 
 const cleanUnit = (value) => clean(value).replace(/\/+$/, '');
 
+// Adobe's feed says "Named" / "1 User"; spell it out so it reads as a licensing unit.
+export const adobeUnitLabel = (value) => {
+    const unit = cleanUnit(value);
+    if (/^named$/i.test(unit)) return 'Named user';
+    if (/^1 user$/i.test(unit)) return '1 user';
+    return unit;
+};
+
+// ColdFusion Enterprise lists "1 User" as the unit but its metric says what is really counted.
+const ADOBE_METRIC_UNITS = { 'PER CORE': 'Per core', 'INSTANCE': 'Per instance', '8 CORES': 'Per 8 cores' };
+export const getAdobeUnit = (product) => {
+    const info = product?.additionalInfo || {};
+    return ADOBE_METRIC_UNITS[clean(info.Metric).toUpperCase()] || adobeUnitLabel(info['Purchase Unit']);
+};
+
 // The distributor feed lists "Per user" as the purchase unit for EVERY Microsoft SKU, including
 // core packs, CALs, servers and ESU, which is wrong (e.g. BizTalk, Windows Server cores). The unit
 // shown on the site is therefore derived from what the product actually is. When the unit cannot be
@@ -579,7 +594,7 @@ const adobeContent = (product, category) => {
     const seed = `${product.id}-${product.name}`;
     const level = parseLevel(info['Level Detail']);
     const typeLabel = ADOBE_TYPES[clean(info['Software Type'])] || 'volume licensing';
-    const unit = cleanUnit(info['Purchase Unit']) || 'user';
+    const unit = getAdobeUnit(product) || 'user';
     const unitLower = /^named$/i.test(unit) ? 'named user'
         : /^1 user$/i.test(unit) ? 'user'
             : lowerFirst(unit.replace(/^per\s+/i, ''));

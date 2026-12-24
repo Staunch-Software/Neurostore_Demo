@@ -9,7 +9,7 @@ import { ShopContext } from '../components/context/ShopContext';
 import QuoteRequestModal from '../components/QuoteRequestModal';
 import useLoginGate from '../components/useLoginGate';
 import { isQuoteOnly } from '../pricing';
-import { buildProductContent, getCanonicalProduct, getCategory, getLicenceUnit, getProductVariants, isConsolidatedFamily, getRelatedProducts, getVariantLabel, productSlug } from '../catalog';
+import { buildProductContent, getAdobeUnit, getCanonicalProduct, getCategory, getLicenceUnit, getProductVariants, isConsolidatedFamily, getRelatedProducts, getVariantLabel, productSlug } from '../catalog';
 import { Phone, CheckCircle2, Truck, Package, ShieldCheck, Mail, ChevronLeft, ShoppingCart, Check, Heart, X, Plus, Minus, Trash2, ArrowRight, ShieldCheck as Shield, Smartphone, CreditCard, Building2, WalletCards } from 'lucide-react';
 import './ProductDetails.css';
 import './ProductExtras.css';
@@ -185,7 +185,9 @@ const ProductDetails = () => {
     const licenceUnit = product.brand === 'Microsoft' ? getLicenceUnit(product) : '';
     const unitBadge = product.brand === 'Microsoft'
         ? (licenceUnit ? `Licensed ${licenceUnit.charAt(0).toLowerCase()}${licenceUnit.slice(1)}` : '')
-        : (product.moq ? `MOQ: ${product.moq}` : '');
+        : product.brand === 'Adobe'
+            ? (getAdobeUnit(product) ? `Licensed per ${getAdobeUnit(product).replace(/^per\s+/i, '').toLowerCase()}` : '')
+            : (product.moq ? `MOQ: ${product.moq}` : '');
     const quoteOnly = isQuoteOnly(product);
     // Adobe licences are generated and delivered by Adobe after the order is processed: not instant.
     const isAdobeProduct = product.brand === 'Adobe';
