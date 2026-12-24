@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom';
 import SEO from '../components/SEO';
 import { ShopContext } from '../components/context/ShopContext';
 import QuoteRequestModal from '../components/QuoteRequestModal';
+import useLoginGate from '../components/useLoginGate';
 import { isQuoteOnly } from '../pricing';
 import { ShoppingCart, ChevronRight, Phone, ChevronLeft, Check, X, Plus, Minus, Trash2, ArrowRight, ShieldCheck as Shield } from 'lucide-react';
 import './products.css';
@@ -24,6 +25,7 @@ const getBrandCode = (product) => product.brandCode || ({
 const Products = () => {
     const { products, cartItems, addToCart, removeFromCart, updateCartItemCount, getTotalCartAmount } = useContext(ShopContext);
     const navigate = useNavigate();
+    const { requireLogin } = useLoginGate();
     const [searchParams] = useSearchParams();
 
     const [justAdded, setJustAdded] = useState({});
@@ -207,7 +209,7 @@ const Products = () => {
                         {quoteProducts.length > 0 && (
                             <button
                                 className="cart-drawer__checkout-btn"
-                                onClick={() => setShowQuote(true)}
+                                onClick={() => requireLogin(() => setShowQuote(true))}
                             >
                                 Request Quote ({quoteProducts.length} item{quoteProducts.length > 1 ? 's' : ''}) <ArrowRight size={18} />
                             </button>

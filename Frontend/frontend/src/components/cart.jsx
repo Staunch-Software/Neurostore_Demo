@@ -1,6 +1,7 @@
 import React, { useContext, useState } from 'react';
 import { ShopContext } from './context/ShopContext';
 import QuoteRequestModal from './QuoteRequestModal';
+import useLoginGate from './useLoginGate';
 import { isQuoteOnly } from '../pricing';
 import { useNavigate } from 'react-router-dom';
 import { Trash2, Plus, Minus, ArrowRight, ShieldCheck, ShoppingBag } from 'lucide-react';
@@ -19,6 +20,7 @@ const Cart = () => {
 
     const totalAmount = getTotalCartAmount();
     const navigate    = useNavigate();
+    const { requireLogin } = useLoginGate();
     const [showQuote, setShowQuote] = useState(false);
 
     const cartProducts   = products.filter((p) => cartItems[p.id] > 0);
@@ -173,7 +175,7 @@ const handleProceedToCheckout = () => {
                                 {quoteProducts.length > 0 && (
                                     <button
                                         className="checkout-btn-neuro"
-                                        onClick={() => setShowQuote(true)}
+                                        onClick={() => requireLogin(() => setShowQuote(true))}
                                     >
                                         Request Quote ({quoteProducts.length} item{quoteProducts.length > 1 ? 's' : ''}) <ArrowRight size={18} />
                                     </button>

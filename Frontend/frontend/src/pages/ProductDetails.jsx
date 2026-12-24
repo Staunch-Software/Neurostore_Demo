@@ -7,6 +7,7 @@ import { useParams, Link, useNavigate,  } from 'react-router-dom';
 import { createPortal } from 'react-dom';
 import { ShopContext } from '../components/context/ShopContext';
 import QuoteRequestModal from '../components/QuoteRequestModal';
+import useLoginGate from '../components/useLoginGate';
 import { isQuoteOnly } from '../pricing';
 import { buildProductContent, getCanonicalProduct, getCategory, getLicenceUnit, getProductVariants, isConsolidatedFamily, getRelatedProducts, getVariantLabel, productSlug } from '../catalog';
 import { Phone, CheckCircle2, Truck, Package, ShieldCheck, Mail, ChevronLeft, ShoppingCart, Check, Heart, X, Plus, Minus, Trash2, ArrowRight, ShieldCheck as Shield, Smartphone, CreditCard, Building2, WalletCards } from 'lucide-react';
@@ -30,6 +31,7 @@ const ProductDetails = () => {
     const { productName } = useParams();
     const { products, cartItems, addToCart, removeFromCart, updateCartItemCount, getTotalCartAmount, wishlistItems, toggleWishlist } = useContext(ShopContext);
     const navigate = useNavigate();
+    const { requireLogin } = useLoginGate();
 
     const lastViewedProductId = useRef(null);
    
@@ -320,7 +322,7 @@ const ProductDetails = () => {
                         {quoteProducts.length > 0 && (
                             <button
                                 className="cart-drawer__checkout-btn"
-                                onClick={() => setShowQuote(true)}
+                                onClick={() => requireLogin(() => setShowQuote(true))}
                             >
                                 Request Quote ({quoteProducts.length} item{quoteProducts.length > 1 ? 's' : ''}) <ArrowRight size={18} />
                             </button>
@@ -546,7 +548,7 @@ const ProductDetails = () => {
                             <span><ShieldCheck  size={16} color="#10b981" /> Secure 256-bit Checkout</span>
                         </div>
 
-                        <button onClick={() => { handleQuoteClick('quote_button'); setShowModal(true); }} className="pd-inquiry-btn pd-inquiry-btn--primary">
+                        <button onClick={() => { handleQuoteClick('quote_button'); requireLogin(() => setShowModal(true)); }} className="pd-inquiry-btn pd-inquiry-btn--primary">
                             <Mail size={18} /> {quoteOnly ? 'REQUEST QUOTE' : 'GET BULK QUOTE'}
                         </button>
                         <p className="pd-quote-note">GST invoice &bull; Volume discounts &bull; Genuine licences</p>
