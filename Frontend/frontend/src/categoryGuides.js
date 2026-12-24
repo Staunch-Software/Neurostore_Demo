@@ -284,13 +284,14 @@ export const CATEGORY_GUIDES = {
             {
                 heading: 'Get the sizing right',
                 paragraphs: [
-                    'BizTalk licensing depends on the hardware that runs it, so quantity is easiest to confirm with our team. Send us the number of servers and cores you plan to use and we will confirm the edition and licences.',
+                    'BizTalk Server 2020 is licensed per processor core, so the number of licences depends on the hardware that runs it. Microsoft\'s licensing terms require a licence for every physical core on the server, with a minimum of four core licences per physical processor (or per virtual machine when you license virtual cores). Send us the number of servers and cores you plan to use and we will confirm the edition and quantity.',
                 ],
             },
         ],
         faqs: [
             { q: 'Which BizTalk edition should I choose?', a: 'Branch for hub-and-spoke sites, Standard for moderate volume and scale, Enterprise for high volume, reliability and availability.' },
             { q: 'Is BizTalk Server 2020 a perpetual licence?', a: 'The listings in this category are perpetual licences. Each product page states the licence term.' },
+            { q: 'How is BizTalk Server 2020 licensed?', a: 'Per processor core. You license the physical cores on the server, with a minimum of four core licences per physical processor.' },
             { q: 'Can you help me size the licences?', a: 'Yes. Use the quote form on this page with your server and core counts.' },
         ],
     },
@@ -300,7 +301,7 @@ export const CATEGORY_GUIDES = {
             {
                 heading: 'How Project Server is licensed',
                 paragraphs: [
-                    'Project Server 2019 needs a server licence for each server running it, and Project Server CALs for the users or devices that access it. This category lists the server and the User and Device CALs. People who only view and update their own tasks need a CAL, and project managers who create and edit projects in the desktop app also need a Project Professional licence.',
+                    'Project Server 2019 uses the server plus CAL model: it needs one server licence for each running instance of the software, and Project Server CALs for the users or devices that access it. This category lists the server and the User and Device CALs. People who only view and update their own tasks need a CAL, and project managers who create and edit projects in the desktop app also need a Project Professional licence.',
                 ],
             },
             {

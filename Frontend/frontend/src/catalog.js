@@ -353,11 +353,13 @@ export const getLicenceUnit = (product) => {
         case 'upgrade':
         case 'desktop': return 'Per device';
         case 'app':
-            if (/Server/i.test(text)) return '';              // e.g. Project Server: unit not derivable
+            if (/Project Server/i.test(text)) return 'Per server'; // Server/CAL model: one server licence per running instance
+            if (/Server/i.test(text)) return '';
             if (/Visual Studio/i.test(text)) return 'Per user';
             return 'Per device';                              // Office LTSC apps, Visio, Project desktop
         default:
-            return /(\b1 Server\b|per server)/i.test(name) ? 'Per server' : ''; // BizTalk etc.: not derivable
+            if (/BizTalk/i.test(text)) return 'Per processor core'; // BizTalk Server 2020 uses the per-core model (min. 4 core licences per processor)
+            return /(\b1 Server\b|per server)/i.test(name) ? 'Per server' : '';
     }
 };
 
