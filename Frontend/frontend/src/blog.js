@@ -4,7 +4,7 @@
 // Each post: slug, date, tag, title, shortTitle, description, category {slug,label}, intro,
 // sections [{h, p[], list[]}], faqs [{q,a}].
 
-export const BLOG_UPDATED = "2026-12-11";
+export const BLOG_UPDATED = "2026-12-28";
 
 export const BLOG_POSTS = [
     {
@@ -1145,6 +1145,352 @@ export const BLOG_POSTS = [
             {
                 q: "Is a very cheap key safe to buy?",
                 a: "Not usually. A price far below normal can mean a misused, regional or invalid key, which may stop working or fail an audit. Ask for proof and a proper invoice.",
+            },
+        ],
+    },
+    {
+        slug: "adobe-volume-licensing-india-programmes-and-levels",
+        date: "2026-12-28",
+        tag: "Adobe",
+        title: "Adobe Volume Licensing in India: Commercial, Education, New Customer Offers and Pricing Levels",
+        shortTitle: "Adobe programmes and levels",
+        description:
+            "How Adobe volume licences are sold in India: Commercial and Education programmes, new-customer offers, quantity levels and terms. Request a quote from NeuroStore.",
+        category: { slug: "adobe-creative-cloud", label: "Adobe Creative Cloud licences" },
+        intro:
+            "If you have looked at Adobe listings on NeuroStore, you will have seen words like Commercial, Education, NCA and Level 2. They describe how Adobe sells volume licences. Knowing them makes your quote faster and more accurate.",
+        sections: [
+            {
+                h: "Three programmes",
+                p: [
+                    "Commercial listings are for businesses. Education listings are for qualifying education customers. NCA listings are new customer offers for organisations that have not bought from Adobe before, and we verify eligibility with your company name and email domain before we quote.",
+                    "Choose the programme that matches who you are, because Adobe sets who can buy each one.",
+                ],
+            },
+            {
+                h: "What a pricing level means",
+                p: [
+                    "Within a programme, each product has pricing levels that are quantity bands.",
+                ],
+                list: [
+                    "Level 1: 1 to 9 licences",
+                    "Level 2: 10 to 49 licences",
+                    "Level 3: 50 to 99 licences",
+                    "Level 4: 100 or more licences",
+                ],
+            },
+            {
+                h: "Teams and enterprise listings",
+                p: [
+                    "Many products come in a teams version and an enterprise version. Teams is aimed at small and mid-sized teams, and enterprise at larger organisations that want enterprise-level administration. Check which one Adobe expects for your organisation, or ask us.",
+                ],
+            },
+            {
+                h: "Terms, units and delivery",
+                p: [
+                    "Most listings run for 12 months. Each listing shows what is licensed, such as a named user, a transaction, a credit pack or a server, so read the licensed-per line on the product page. Adobe generates and delivers the licence electronically after your order is confirmed. Taxes are extra.",
+                ],
+            },
+            {
+                h: "How to get a quote",
+                p: [
+                    "Adobe products are quote-based. Tell us the product, the number of licences, the programme and the term, and we reply with pricing. If you are renewing, send the details of your previous order so that we match the edition.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "What does NCA mean on an Adobe listing?",
+                a: "It is a new customer offer for organisations that have not bought from Adobe before. We verify eligibility before we quote.",
+            },
+            {
+                q: "Which pricing level applies to me?",
+                a: "It depends on the number of licences you buy: 1 to 9, 10 to 49, 50 to 99, or 100 or more. We confirm it when we quote.",
+            },
+            {
+                q: "Are Adobe prices shown on the site?",
+                a: "No. Adobe products are quote-based. Use the quote form on the product page.",
+            },
+            {
+                q: "How long do Adobe licences last?",
+                a: "Most listings are for 12 months. Each product page shows the term.",
+            },
+            {
+                q: "Are taxes included?",
+                a: "No. Prices are quoted before GST, and taxes are extra.",
+            },
+        ],
+    },
+    {
+        slug: "adobe-acrobat-sign-per-user-vs-per-transaction",
+        date: "2026-12-28",
+        tag: "Adobe",
+        title: "Adobe Acrobat Sign: Per User or Per Transaction Licensing?",
+        shortTitle: "Acrobat Sign licensing",
+        description:
+            "Choosing between per-user and per-transaction Adobe Acrobat Sign licences for your business in India. Compare the options and request a quote.",
+        category: { slug: "adobe-acrobat-sign", label: "Adobe Acrobat Sign" },
+        intro:
+            "Acrobat Sign is Adobe's e-signature service. NeuroStore lists it in two forms, and picking the wrong one is the most common way to overpay. This short guide helps you choose.",
+        sections: [
+            {
+                h: "The two ways to license it",
+                p: [
+                    "User-based listings are licensed per user or per named user. They suit a known group of people who send documents for signature, such as HR, sales or legal staff.",
+                    "Transaction-based listings are licensed per transaction, where one transaction is one document or set of documents sent for signature. They suit businesses that send many agreements but have only a few senders.",
+                ],
+            },
+            {
+                h: "Which one fits you",
+                list: [
+                    "Few senders and many documents: look at per-transaction.",
+                    "Many senders and a modest number of documents each: look at per-user.",
+                    "A sudden project, such as sending hundreds of contracts: a transaction pack fits better.",
+                    "Steady daily use by a team: per-user is simpler to plan.",
+                ],
+            },
+            {
+                h: "Small business, business and enterprise",
+                p: [
+                    "Acrobat Sign for small business is the simplest plan. Acrobat Sign Solutions for business adds more features and integrations, and Acrobat Sign Solutions for enterprise is aimed at larger organisations that need stronger administration and compliance controls. Pick the one that matches your size and the controls you need.",
+                ],
+            },
+            {
+                h: "Transaction tiers and new customer offers",
+                p: [
+                    "Transaction listings are sold in volume tiers, from 1 to 999 transactions upward, so estimate the number of documents you send in a year. Some listings are starter offers for new Acrobat Sign customers only, and some are for education customers. The conditions are shown on each product page.",
+                ],
+            },
+            {
+                h: "How to get a quote",
+                p: [
+                    "Send us the plan, your number of senders and your yearly document volume, and we will reply with a quote.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "What counts as a transaction?",
+                a: "One transaction is one document, or set of documents, sent out for signature.",
+            },
+            {
+                q: "Which is cheaper, per-user or per-transaction?",
+                a: "It depends on your volume and the number of senders. Send us both numbers and we will compare.",
+            },
+            {
+                q: "Can anyone buy the starter bundle?",
+                a: "No. Starter offers are for new Acrobat Sign customers only, and we verify this before we quote.",
+            },
+            {
+                q: "Do the recipients need to pay or buy a licence?",
+                a: "No. Only the people who send documents are licensed.",
+            },
+            {
+                q: "How long is the licence term?",
+                a: "Each listing shows its term. Many are 12 months, and transaction listings run for the subscription term shown.",
+            },
+        ],
+    },
+    {
+        slug: "adobe-firefly-and-stock-credits-explained",
+        date: "2026-12-28",
+        tag: "Adobe",
+        title: "Adobe Firefly Credits and Adobe Stock Plans: What to Buy for Your Team",
+        shortTitle: "Adobe credits and Stock",
+        description:
+            "Generative credits, Firefly plans and Adobe Stock for teams explained: how they differ and how to size them for your team. Request a quote from NeuroStore.",
+        category: { slug: "adobe-stock-and-credits", label: "Adobe Stock, Firefly and credits" },
+        intro:
+            "Adobe sells content and AI usage separately from its apps. NeuroStore lists Adobe Stock plans, Stock credit packs, monthly generative credit plans and Firefly plans for teams. They solve different problems.",
+        sections: [
+            {
+                h: "Adobe Stock for teams",
+                p: [
+                    "Adobe Stock gives your team licensed images, video and templates. NeuroStore lists Small, Large and Other plans for teams, which differ in how much content you can license each month. Choose the plan that matches the number of assets your team uses.",
+                ],
+            },
+            {
+                h: "Stock credit packs",
+                p: [
+                    "A credit pack is a set of credits that you buy and spend as you need. It suits teams that use stock content occasionally, instead of every month.",
+                ],
+            },
+            {
+                h: "Generative credits",
+                p: [
+                    "Generative credits are consumed when your team uses Adobe's generative AI features such as Firefly. Listings are sold by the credits you receive each month, for example 2,000, 7,000 or 50,000, in teams and enterprise forms.",
+                ],
+            },
+            {
+                h: "Firefly plans for teams",
+                p: [
+                    "Firefly plans for teams bundle a monthly allowance of 4,000, 10,000 or 50,000 credits. They suit teams that mainly use generative AI and do not need the full Creative Cloud suite.",
+                ],
+            },
+            {
+                h: "Sizing your purchase",
+                list: [
+                    "Count how many AI generations your team runs in a month.",
+                    "List how many stock assets you license in a typical month.",
+                    "Start with a plan that leaves some margin.",
+                    "Tell us the numbers, and we will quote a matching plan.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "Are generative credits included in Creative Cloud?",
+                a: "Some Creative Cloud plans include credits. These listings are for teams that need more or that do not use Creative Cloud.",
+            },
+            {
+                q: "What is the difference between Stock plans and credit packs?",
+                a: "Stock plans give a monthly allowance of content. Credit packs are bought once and spent as needed.",
+            },
+            {
+                q: "Do I need Firefly if I already have Creative Cloud?",
+                a: "Only if your team uses more generative credits than your plan includes.",
+            },
+            {
+                q: "Can I buy several of these together?",
+                a: "Yes. Send us the mix and we will quote them together.",
+            },
+            {
+                q: "Are prices shown on the site?",
+                a: "No. Adobe products are quote-based.",
+            },
+        ],
+    },
+    {
+        slug: "biztalk-server-2020-licensing-explained",
+        date: "2026-12-28",
+        tag: "BizTalk Server",
+        title: "BizTalk Server 2020 Licensing Explained: Editions and Core Counting",
+        shortTitle: "BizTalk Server 2020 licensing",
+        description:
+            "BizTalk Server 2020 is licensed per processor core. Learn how to count cores and choose between Branch, Standard and Enterprise editions. Get a quote from NeuroStore.",
+        category: { slug: "biztalk-server", label: "BizTalk Server licences" },
+        intro:
+            "BizTalk Server 2020 is Microsoft's integration platform for connecting business systems. It is licensed per processor core, which surprises buyers who expect a per-user or per-server price. Here is how it works.",
+        sections: [
+            {
+                h: "Per core licensing",
+                p: [
+                    "Microsoft licenses BizTalk Server 2020 by the physical cores on the server. There is a minimum of four core licences for each physical processor. If you license a virtual machine instead, the same minimum of four applies to each virtual machine.",
+                ],
+            },
+            {
+                h: "Counting example",
+                list: [
+                    "One processor with 4 cores: 4 core licences.",
+                    "One processor with 2 cores: still 4 core licences, because of the minimum.",
+                    "Two processors with 6 cores each: 12 core licences.",
+                ],
+            },
+            {
+                h: "Branch, Standard or Enterprise",
+                p: [
+                    "Branch is for hub-and-spoke deployments with many small sites. Standard suits moderate volume and scale. Enterprise is for high volume, high availability and large deployments. Standard and Branch carry use limits that Enterprise does not, so check the edition against your design.",
+                ],
+            },
+            {
+                h: "Perpetual licences",
+                p: [
+                    "The BizTalk Server 2020 listings are perpetual licences, so you buy for the version and it does not renew. Software Assurance and support terms are separate, so tell us if you need them.",
+                ],
+            },
+            {
+                h: "How to order",
+                p: [
+                    "Because the listings are per edition, send us your core count and the edition you are considering, and we will confirm the quantity to order.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "Is BizTalk licensed per user?",
+                a: "No. BizTalk Server 2020 is licensed per processor core.",
+            },
+            {
+                q: "Is there a minimum number of cores?",
+                a: "Yes. At least four core licences for each physical processor or virtual machine.",
+            },
+            {
+                q: "Which edition should I choose?",
+                a: "Branch for hub-and-spoke sites, Standard for moderate volume, and Enterprise for high volume and high availability.",
+            },
+            {
+                q: "Can you help me count cores?",
+                a: "Yes. Send your server and processor details through the quote form.",
+            },
+            {
+                q: "Do I need CALs?",
+                a: "Per-core licensing covers access, so you do not count users. Ask us if your design is unusual.",
+            },
+        ],
+    },
+    {
+        slug: "windows-server-esu-core-packs-explained",
+        date: "2026-12-28",
+        tag: "Windows Server",
+        title: "Windows Server Extended Security Updates (ESU): How Core Packs Work",
+        shortTitle: "Windows Server ESU explained",
+        description:
+            "How Windows Server Extended Security Updates are bought in India: Standard and Datacenter core packs, coverage years and how to count cores. Request a quote.",
+        category: { slug: "windows-server-esu", label: "Windows Server ESU licences" },
+        intro:
+            "When a Windows Server version reaches the end of its support, Extended Security Updates (ESU) keep it receiving security fixes for a limited time. They are sold in core packs, which is different from how most people buy software.",
+        sections: [
+            {
+                h: "What ESU gives you",
+                p: [
+                    "ESU delivers critical and important security updates. It adds no new features and no standard technical support. It is a bridge while you migrate to a supported version.",
+                ],
+            },
+            {
+                h: "Standard and Datacenter",
+                p: [
+                    "There are separate ESU listings for Windows Server Standard and for Datacenter. Match the listing to the edition each server runs, because ESU for the wrong edition does not cover the server.",
+                ],
+            },
+            {
+                h: "Core packs",
+                p: [
+                    "ESU follows the cores you license on the server. The listings on NeuroStore are sold as 2-core and 8-core packs for each coverage year, so count the cores covered by your Windows Server licences and buy enough packs to match.",
+                ],
+            },
+            {
+                h: "Coverage years",
+                p: [
+                    "Each listing states the Windows Server version and the coverage year. Cover for a year applies to that year only, so you need to buy again if you still need updates the next year. Check the coverage period on the product page before you order.",
+                ],
+            },
+            {
+                h: "Plan the migration",
+                p: [
+                    "Use the time ESU gives you to move workloads to a supported version of Windows Server. Our guide to Windows Server licensing explains cores, CALs and editions for the new version.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "Is Windows Server ESU per server or per core?",
+                a: "Per core. It is sold in core packs.",
+            },
+            {
+                q: "Do I need ESU for Standard and Datacenter separately?",
+                a: "Yes. Each edition has its own listings.",
+            },
+            {
+                q: "Does ESU include new features?",
+                a: "No. It delivers security updates only.",
+            },
+            {
+                q: "How many packs do I need?",
+                a: "Match the cores you license on the server. Send us your details and we will confirm.",
+            },
+            {
+                q: "How long can I keep buying ESU?",
+                a: "Each listing covers one year. Check the product pages for the years offered.",
             },
         ],
     },
