@@ -1494,6 +1494,822 @@ export const BLOG_POSTS = [
             },
         ],
     },
+    {
+        slug: "sharepoint-server-licensing-explained",
+        date: "2026-12-28",
+        tag: "SharePoint",
+        title: "SharePoint Server Licensing Explained: Server, CALs and What Else You Need",
+        shortTitle: "SharePoint Server licensing",
+        description:
+            "How SharePoint Server is licensed: server licence, Standard and Enterprise CALs, User or Device CALs, and the SQL Server and Windows Server you also need.",
+        category: { slug: "sharepoint-server", label: "SharePoint Server licences" },
+        intro:
+            "SharePoint Server is Microsoft's platform for intranets, document libraries and team sites that run on your own servers. It uses the server plus CAL model, and it depends on other licensed products, so the full cost is more than the SharePoint licence alone.",
+        sections: [
+            {
+                h: "Server plus CALs",
+                p: [
+                    "You need a licence for each SharePoint server, and a Client Access Licence (CAL) for every user or device that uses it. The server licence gives no access rights on its own.",
+                ],
+            },
+            {
+                h: "Standard or Enterprise CAL",
+                p: [
+                    "The Standard CAL covers core SharePoint capabilities. The Enterprise CAL adds further features for the users or devices that need them, and it is bought in addition to the Standard CAL. You can give Enterprise CALs only to the people who need them.",
+                ],
+            },
+            {
+                h: "User or Device CALs",
+                list: [
+                    "User CALs suit staff who reach SharePoint from several devices.",
+                    "Device CALs suit shared PCs used by several people.",
+                    "You can mix both types in one deployment.",
+                    "CALs must be the same version as the server or newer.",
+                ],
+            },
+            {
+                h: "What else you need",
+                p: [
+                    "SharePoint stores its content in SQL Server and runs on Windows Server. Both are licensed separately, so budget for the operating system, the database and SharePoint together.",
+                ],
+            },
+            {
+                h: "Before you order",
+                p: [
+                    "Confirm your SharePoint version and its support status, count your users and devices, and send us the details. We will confirm the server and CAL quantities.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "Does a CAL include the server licence?",
+                a: "No. You need a licensed SharePoint Server as well as CALs.",
+            },
+            {
+                q: "Do I need SQL Server for SharePoint?",
+                a: "Yes. SharePoint uses SQL Server for its databases, and that licence is separate.",
+            },
+            {
+                q: "Can I mix User and Device CALs?",
+                a: "Yes.",
+            },
+            {
+                q: "Do I need a Standard CAL if I buy an Enterprise CAL?",
+                a: "Yes. Enterprise is added on top of Standard.",
+            },
+            {
+                q: "Can you help me count CALs?",
+                a: "Yes. Use the quote form with your user and device numbers.",
+            },
+        ],
+    },
+    {
+        slug: "project-server-2019-licensing-explained",
+        date: "2026-12-28",
+        tag: "Project Server",
+        title: "Project Server 2019 Licensing Explained: Server, CALs and Project Professional",
+        shortTitle: "Project Server 2019 licensing",
+        description:
+            "How Project Server 2019 is licensed: one server licence per running instance, User or Device CALs, and Project Professional for project managers.",
+        category: { slug: "project-server", label: "Project Server licences" },
+        intro:
+            "Project Server 2019 lets teams share project plans and track work on your own servers. Buyers often miss that the people who view and update tasks need licences too, and that project managers need a desktop product as well.",
+        sections: [
+            {
+                h: "Server plus CAL",
+                p: [
+                    "Project Server uses the server plus CAL model. You need one server licence for each running instance of the software, and Project Server CALs for the users or devices that access it.",
+                ],
+            },
+            {
+                h: "Who needs what",
+                list: [
+                    "Team members who view and update their own tasks need a Project Server CAL.",
+                    "Project managers who create and edit plans in the desktop app need a Project Professional licence, as well as a CAL.",
+                    "Executives who only read reports still need a CAL if they connect to the server.",
+                ],
+            },
+            {
+                h: "User or Device CALs",
+                p: [
+                    "Choose User CALs when people reach Project Server from several devices, and Device CALs for shared PCs. You can mix both.",
+                ],
+            },
+            {
+                h: "Infrastructure",
+                p: [
+                    "Project Server runs on SharePoint Server, with SQL Server for its data. Those are licensed separately, so plan them together.",
+                ],
+            },
+            {
+                h: "How to order",
+                p: [
+                    "Send us the number of project managers and team members and the SharePoint and SQL Server versions you run. We will confirm the licences.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "Does a team member need a CAL just to update tasks?",
+                a: "Yes. Anyone who accesses Project Server needs a CAL.",
+            },
+            {
+                q: "Do project managers need Project Professional?",
+                a: "Yes, if they author and edit projects with the desktop app.",
+            },
+            {
+                q: "Is Project Server licensed per user?",
+                a: "The server is licensed per running instance, and access is licensed per user or device with CALs.",
+            },
+            {
+                q: "Do I need SharePoint as well?",
+                a: "Project Server runs on SharePoint Server, which is licensed separately.",
+            },
+            {
+                q: "Can you check my licence count?",
+                a: "Yes. Use the quote form.",
+            },
+        ],
+    },
+    {
+        slug: "skype-for-business-server-2019-cals-explained",
+        date: "2026-12-28",
+        tag: "Skype for Business",
+        title: "Skype for Business Server 2019 CALs: Standard, Enterprise and Plus Explained",
+        shortTitle: "Skype for Business CALs",
+        description:
+            "Skype for Business Server 2019 uses server plus CAL licensing. Learn the Standard, Enterprise and Plus CALs and User versus Device CALs.",
+        category: { slug: "skype-for-business-server", label: "Skype for Business Server licences" },
+        intro:
+            "Skype for Business Server 2019 is Microsoft's on-premises platform for messaging, meetings and voice. The licences on NeuroStore are the CALs that give people or devices access to the server.",
+        sections: [
+            {
+                h: "Server plus CALs",
+                p: [
+                    "The server itself needs a licence, and every user or device that uses it needs a CAL. A CAL does not include the server software.",
+                ],
+            },
+            {
+                h: "Three CAL levels",
+                list: [
+                    "Standard CAL: the core features, such as instant messaging and presence.",
+                    "Enterprise CAL: further features for users who need them.",
+                    "Plus CAL: voice features such as Enterprise Voice.",
+                    "Enterprise and Plus CALs are bought in addition to the Standard CAL.",
+                ],
+            },
+            {
+                h: "User or Device",
+                p: [
+                    "User CALs suit people who use several devices. Device CALs suit shared devices, such as reception phones or meeting-room systems. You can mix both.",
+                ],
+            },
+            {
+                h: "Plan your platform",
+                p: [
+                    "Check the support status of your version and decide how long you will keep it before buying licences. If you plan to move to another platform, tell us the timing so you buy only what you need.",
+                ],
+            },
+            {
+                h: "How to order",
+                p: [
+                    "Send your user and device counts and the features you need, and we will confirm the CALs.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "Do I need a Standard CAL with an Enterprise CAL?",
+                a: "Yes. Higher CALs are added to the Standard CAL.",
+            },
+            {
+                q: "What does the Plus CAL add?",
+                a: "Voice features such as Enterprise Voice.",
+            },
+            {
+                q: "User or Device CALs?",
+                a: "User CALs for people on several devices, Device CALs for shared devices.",
+            },
+            {
+                q: "Does a CAL include the server?",
+                a: "No.",
+            },
+            {
+                q: "Can you recommend the mix?",
+                a: "Yes. Send us your numbers through the quote form.",
+            },
+        ],
+    },
+    {
+        slug: "project-visio-visual-studio-licences-explained",
+        date: "2026-12-28",
+        tag: "Microsoft",
+        title: "Project, Visio and Visual Studio: Which Edition Does Your Team Need?",
+        shortTitle: "Project, Visio and Visual Studio",
+        description:
+            "Choosing between Project Standard and Professional 2024, Visio LTSC Standard and Professional 2024, and Visual Studio Professional 2026 for your business.",
+        category: { slug: "project-visio-visual-studio", label: "Project, Visio and Visual Studio" },
+        intro:
+            "NeuroStore lists three desktop and developer products that are often bought together by planning, design and development teams. Each has two levels, and the licensing unit differs.",
+        sections: [
+            {
+                h: "Project Standard or Professional",
+                p: [
+                    "Both plan, schedule and track projects on a desktop. Professional adds team planning and collaboration features, including connection to Project Server or Project Online for shared plans. Choose Standard for one person planning alone, and Professional when plans are shared.",
+                ],
+            },
+            {
+                h: "Visio Standard or Professional",
+                p: [
+                    "Visio Standard covers flowcharts, org charts and basic diagrams. Visio Professional adds more templates and shapes and data-linked diagrams for technical and process work.",
+                ],
+            },
+            {
+                h: "Visual Studio Professional",
+                p: [
+                    "Visual Studio Professional is the development environment for building apps and services. It is licensed per user, so each developer needs a licence.",
+                ],
+            },
+            {
+                h: "Per device or per user",
+                list: [
+                    "Project and Visio LTSC 2024 licences are assigned per device.",
+                    "Visual Studio Professional is per user.",
+                    "All the listings are perpetual, so you buy once for the version shown.",
+                ],
+            },
+            {
+                h: "How to order",
+                p: [
+                    "Send us the number of planners, diagram authors and developers, and the editions you want.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "Are these perpetual licences?",
+                a: "Yes. Each listing is perpetual for the version in its name.",
+            },
+            {
+                q: "Is Visual Studio per user?",
+                a: "Yes.",
+            },
+            {
+                q: "Which Project edition for a team?",
+                a: "Professional, if plans are shared through Project Server or Project Online.",
+            },
+            {
+                q: "Is Visio included in Project?",
+                a: "No. They are separate products.",
+            },
+            {
+                q: "Can you quote a mix?",
+                a: "Yes.",
+            },
+        ],
+    },
+    {
+        slug: "cybersecurity-services-for-small-business-india",
+        date: "2026-12-28",
+        tag: "Security",
+        title: "Endpoint, SaaS Security and Awareness Training: What Your Business Needs",
+        shortTitle: "Cybersecurity services",
+        description:
+            "Endpoint security, SaaS security and security awareness training explained for Indian businesses, and how to size each service for a quote.",
+        category: { slug: "cybersecurity-services", label: "Cybersecurity services" },
+        intro:
+            "Three of the most common ways businesses get hit are infected devices, compromised cloud accounts and staff who click the wrong link. NeuroStore lists a service for each. They work best together.",
+        sections: [
+            {
+                h: "Endpoint security",
+                p: [
+                    "Endpoint security protects laptops, desktops and servers from malware and ransomware. Count the devices you want to cover, and tell us whether you also want detection and response, where a team watches for threats and helps you act.",
+                ],
+            },
+            {
+                h: "SaaS security",
+                p: [
+                    "Email and collaboration tools, such as Microsoft 365, are a common way in for attackers. SaaS security watches these applications for phishing, malicious links and risky sharing. Give us your user numbers and the applications to cover.",
+                ],
+            },
+            {
+                h: "Security awareness training",
+                p: [
+                    "Training teaches staff to spot phishing and unsafe habits, usually with simulated phishing tests so you can see progress. It is usually priced per user.",
+                ],
+            },
+            {
+                h: "Sizing a quote",
+                list: [
+                    "Number of users.",
+                    "Number and type of devices, including servers.",
+                    "The cloud applications you use.",
+                    "Whether you need monitoring and response, or protection only.",
+                ],
+            },
+            {
+                h: "Pair it with backup",
+                p: [
+                    "Security reduces the chance of an incident, and backup lets you recover when one happens anyway. See our backup category for the recovery side.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "Is endpoint security the same as antivirus?",
+                a: "It usually goes further, with detection and response. Tell us what you have today.",
+            },
+            {
+                q: "Do these cover Microsoft 365?",
+                a: "SaaS security is designed for applications such as Microsoft 365.",
+            },
+            {
+                q: "How is training priced?",
+                a: "Usually per user.",
+            },
+            {
+                q: "Can I buy only one service?",
+                a: "Yes.",
+            },
+            {
+                q: "How do I get a price?",
+                a: "Use the quote form with your numbers.",
+            },
+        ],
+    },
+    {
+        slug: "rmm-and-psa-for-it-service-providers",
+        date: "2026-12-28",
+        tag: "IT Operations",
+        title: "RMM and PSA: The Tools That Run an IT Service Business",
+        shortTitle: "RMM and PSA explained",
+        description:
+            "Remote Monitoring and Management (RMM) and Professional Services Automation (PSA) explained for IT service providers and internal IT teams.",
+        category: { slug: "it-operations-services", label: "IT operations services" },
+        intro:
+            "Managing many customers or many offices from a small team needs two kinds of software. One looks after the devices, and the other looks after the work and the billing.",
+        sections: [
+            {
+                h: "RMM: look after the devices",
+                p: [
+                    "Remote Monitoring and Management installs a small agent on each computer and server. Your team can then monitor health, deploy patches, run scripts and fix problems remotely. It is usually priced by managed device.",
+                ],
+            },
+            {
+                h: "PSA: run the business",
+                p: [
+                    "Professional Services Automation handles tickets, time tracking, projects, contracts and invoicing. It is usually priced by technician or user.",
+                ],
+            },
+            {
+                h: "Why connect them",
+                list: [
+                    "An alert from a device creates a ticket automatically.",
+                    "Technician time goes onto the right invoice.",
+                    "Reports show which customers cost the most to support.",
+                ],
+            },
+            {
+                h: "What to tell us",
+                list: [
+                    "Number of managed devices and operating systems.",
+                    "Number of technicians.",
+                    "What you use today.",
+                ],
+            },
+            {
+                h: "Who needs them",
+                p: [
+                    "Managed service providers use both every day. Internal IT teams with several offices often start with RMM, and add a PSA as the service desk grows.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "What is the difference between RMM and PSA?",
+                a: "RMM manages devices. PSA manages tickets, time and billing.",
+            },
+            {
+                q: "How is RMM priced?",
+                a: "Usually by managed device.",
+            },
+            {
+                q: "How is PSA priced?",
+                a: "Usually by technician or user.",
+            },
+            {
+                q: "Can I buy only one?",
+                a: "Yes.",
+            },
+            {
+                q: "Can you quote both together?",
+                a: "Yes.",
+            },
+        ],
+    },
+    {
+        slug: "ai-workstations-for-local-ai-in-india",
+        date: "2026-12-28",
+        tag: "AI Hardware",
+        title: "Running AI Locally: What to Look for in an AI Workstation",
+        shortTitle: "AI workstation guide",
+        description:
+            "Why teams run AI models on local workstations, how memory decides which models fit, and what to check before buying an AI PC in India.",
+        category: { slug: "ai-workstations", label: "AI workstations" },
+        intro:
+            "Many teams want to use AI on confidential documents without sending them to a cloud service. A local AI workstation makes that possible. NeuroStore lists the AI PC M5 Series with an AMD Ryzen AI Max+ 395 processor, 128 GB of memory and a 1 TB SSD, sold per unit.",
+        sections: [
+            {
+                h: "Why run AI locally",
+                list: [
+                    "Sensitive data stays on your premises.",
+                    "No per-use cloud charges.",
+                    "Works without an internet connection.",
+                    "Predictable performance for daily work.",
+                ],
+            },
+            {
+                h: "Memory decides what fits",
+                p: [
+                    "Models need to fit in memory to run well. A machine with plenty of memory that the processor and its graphics can share can run larger models than a typical office PC. Find out the size of the models you want to use before you choose.",
+                ],
+            },
+            {
+                h: "What it is not for",
+                p: [
+                    "Training very large models from scratch needs data-centre hardware. A workstation is best for running and fine-tuning models, and for daily AI-assisted work.",
+                ],
+            },
+            {
+                h: "Buying for a team",
+                p: [
+                    "Decide whether you want one shared machine or one per person, and check that your software uses the processor and memory well. Ask us about the operating system and software you need.",
+                ],
+            },
+            {
+                h: "How to order",
+                p: [
+                    "Send us your use case and quantity through the quote form.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "Is the AI PC sold per unit?",
+                a: "Yes.",
+            },
+            {
+                q: "Can it run large language models?",
+                a: "The large memory suits running many models locally. Tell us which models you plan to use.",
+            },
+            {
+                q: "Can I get other specifications?",
+                a: "Contact us and we will check availability.",
+            },
+            {
+                q: "Is software included?",
+                a: "Ask us. Tell us the software you need and we will quote it together.",
+            },
+            {
+                q: "Is local AI private?",
+                a: "Data processed on the machine stays on it, subject to the software you run.",
+            },
+        ],
+    },
+    {
+        slug: "adobe-coldfusion-and-indesign-server-licensing",
+        date: "2026-12-28",
+        tag: "Adobe",
+        title: "Adobe ColdFusion and InDesign Server: How They Are Licensed",
+        shortTitle: "ColdFusion and InDesign Server",
+        description:
+            "How Adobe ColdFusion Standard and Enterprise and InDesign Server are licensed: what is counted, and what to tell us before you ask for a quote.",
+        category: { slug: "adobe-web-and-servers", label: "Adobe web and server products" },
+        intro:
+            "ColdFusion and InDesign Server are server products, so they are not counted per person like most Adobe tools. Reading the licensing unit before you order avoids buying the wrong quantity.",
+        sections: [
+            {
+                h: "ColdFusion Standard and Enterprise",
+                p: [
+                    "ColdFusion Standard suits smaller and single-server deployments. ColdFusion Enterprise adds features for larger and multi-server deployments, such as clustering and enhanced administration.",
+                ],
+            },
+            {
+                h: "What is counted",
+                p: [
+                    "ColdFusion listings are licensed on a technical basis, such as cores or instances, and the product page shows the unit. Check it and tell us about your servers.",
+                ],
+            },
+            {
+                h: "InDesign Server",
+                p: [
+                    "InDesign Server runs InDesign's layout engine on a server with no desktop interface, for automating catalogues and reports. It is licensed per server.",
+                ],
+            },
+            {
+                h: "Dreamweaver in this category",
+                p: [
+                    "Dreamweaver is licensed per user, in teams and enterprise forms, and some teams listings include Adobe Stock standard assets.",
+                ],
+            },
+            {
+                h: "How to get a quote",
+                p: [
+                    "Adobe products are quote-based. Tell us the product, the number of licences, the programme (Commercial, Education or new customer) and the term, and we reply with pricing. Prices are before GST.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "Is ColdFusion licensed per user?",
+                a: "No. It is licensed on a technical basis, such as cores or instances, as shown on the product page.",
+            },
+            {
+                q: "Is InDesign Server per user?",
+                a: "No. Per server.",
+            },
+            {
+                q: "Which ColdFusion edition?",
+                a: "Standard for small deployments, Enterprise for larger ones.",
+            },
+            {
+                q: "Is Dreamweaver included?",
+                a: "It is a separate per-user listing.",
+            },
+            {
+                q: "How long is the term?",
+                a: "Most listings are 12 months.",
+            },
+        ],
+    },
+    {
+        slug: "adobe-premiere-after-effects-teams-buying-guide",
+        date: "2026-12-28",
+        tag: "Adobe",
+        title: "Adobe Premiere, After Effects and Audition: Buying for a Video Team",
+        shortTitle: "Adobe video and audio tools",
+        description:
+            "Choosing between Premiere, After Effects, Audition, Animate and Premiere Elements for a video team, and when All Apps costs less.",
+        category: { slug: "adobe-video-audio", label: "Adobe video and audio" },
+        intro:
+            "Video teams rarely use only one Adobe tool. Whether to buy single apps or the full Creative Cloud set depends on how many applications each person really uses.",
+        sections: [
+            {
+                h: "What each tool does",
+                list: [
+                    "Premiere: video editing.",
+                    "After Effects: motion graphics and visual effects.",
+                    "Audition: recording and cleaning audio.",
+                    "Animate: animation and interactive content.",
+                    "Premiere Elements: simpler editing for basic projects.",
+                ],
+            },
+            {
+                h: "Single app or All Apps",
+                p: [
+                    "An editor who only cuts video may need just Premiere. A team that also uses Photoshop, Illustrator and After Effects will often pay less with Creative Cloud All Apps. Count the apps each person uses.",
+                ],
+            },
+            {
+                h: "Teams or enterprise",
+                p: [
+                    "Teams listings suit small and mid-sized teams. Enterprise listings suit larger organisations that want enterprise administration.",
+                ],
+            },
+            {
+                h: "Edition numbers and stock",
+                p: [
+                    "Some listings show an edition number, such as Edition 4. Match it to your previous order when renewing. Listings with Adobe Stock standard assets include a stock allowance.",
+                ],
+            },
+            {
+                h: "How to get a quote",
+                p: [
+                    "Adobe products are quote-based. Tell us the product, the number of licences, the programme (Commercial, Education or new customer) and the term, and we reply with pricing. Prices are before GST.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "Do I need a powerful computer?",
+                a: "Video and effects work is demanding. Check Adobe's system requirements.",
+            },
+            {
+                q: "Premiere or Premiere Elements?",
+                a: "Premiere is the professional editor. Elements is simpler.",
+            },
+            {
+                q: "Is After Effects in All Apps?",
+                a: "Yes.",
+            },
+            {
+                q: "Can a licence be used on two computers?",
+                a: "Adobe sets the rules. Ask us if you need to confirm.",
+            },
+            {
+                q: "What is Edition 4?",
+                a: "A version of the Adobe offer. Match your previous order.",
+            },
+        ],
+    },
+    {
+        slug: "adobe-photoshop-lightroom-business-buying-guide",
+        date: "2026-12-28",
+        tag: "Adobe",
+        title: "Adobe Photoshop and Lightroom for Business: Which One, or Both?",
+        shortTitle: "Photoshop and Lightroom for business",
+        description:
+            "Photoshop, Lightroom, Lightroom Classic and Photoshop Elements compared for businesses and photo teams, with tips for buying.",
+        category: { slug: "adobe-photo-imaging", label: "Adobe Photoshop and Lightroom" },
+        intro:
+            "Photoshop and Lightroom are often confused. They do different jobs, and many teams need both.",
+        sections: [
+            {
+                h: "Photoshop",
+                p: [
+                    "Photoshop is for detailed retouching, design and compositing.",
+                ],
+            },
+            {
+                h: "Lightroom and Lightroom Classic",
+                p: [
+                    "Lightroom is built for managing and adjusting large numbers of photographs and stores them in the cloud. Lightroom Classic keeps the catalogue on your own computer. Listings that say Lightroom with Classic include both.",
+                ],
+            },
+            {
+                h: "Photoshop Elements",
+                p: [
+                    "Elements is a simpler editor for basic photo projects, offered to organisations in the enterprise listings.",
+                ],
+            },
+            {
+                h: "Compare the cost",
+                p: [
+                    "If your team also uses other Adobe apps, compare two single apps against Creative Cloud All Apps.",
+                ],
+            },
+            {
+                h: "How to get a quote",
+                p: [
+                    "Adobe products are quote-based. Tell us the product, the number of licences, the programme (Commercial, Education or new customer) and the term, and we reply with pricing. Prices are before GST.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "Is Photoshop included in Lightroom?",
+                a: "No. They are separate.",
+            },
+            {
+                q: "Classic or cloud Lightroom?",
+                a: "Classic for local catalogues, Lightroom for cloud storage.",
+            },
+            {
+                q: "Is Elements for business?",
+                a: "It is available in the enterprise listings.",
+            },
+            {
+                q: "Do I need Adobe Stock?",
+                a: "Only if you license stock images.",
+            },
+            {
+                q: "Teams or enterprise?",
+                a: "By organisation size.",
+            },
+        ],
+    },
+    {
+        slug: "adobe-illustrator-indesign-express-for-business",
+        date: "2026-12-28",
+        tag: "Adobe",
+        title: "Adobe Illustrator, InDesign and Express: Choosing the Right Design Tool",
+        shortTitle: "Adobe design and layout tools",
+        description:
+            "Illustrator, InDesign, InCopy, Adobe Express and 3D tools compared for design and marketing teams in India.",
+        category: { slug: "adobe-design-layout", label: "Adobe design and layout" },
+        intro:
+            "Design teams and marketing teams need different tools. Buying the right one for each role avoids paying for software that is not used.",
+        sections: [
+            {
+                h: "Illustrator, InDesign and InCopy",
+                p: [
+                    "Illustrator creates logos, icons and illustrations. InDesign lays out brochures, reports and e-books. InCopy lets writers edit text inside an InDesign layout without changing the design.",
+                ],
+            },
+            {
+                h: "Adobe Express",
+                p: [
+                    "Express is a simple tool for quick social posts and flyers, suited to staff without design skills.",
+                ],
+            },
+            {
+                h: "3D and specialist tools",
+                p: [
+                    "Dimension, Fresco and the Substance 3D products serve 3D and digital painting work. Buy them only for roles that need them.",
+                ],
+            },
+            {
+                h: "All Apps or single apps",
+                p: [
+                    "If designers use three or more Adobe applications, All Apps is usually better value.",
+                ],
+            },
+            {
+                h: "How to get a quote",
+                p: [
+                    "Adobe products are quote-based. Tell us the product, the number of licences, the programme (Commercial, Education or new customer) and the term, and we reply with pricing. Prices are before GST.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "What is InCopy for?",
+                a: "Editing text in an InDesign layout without changing the design.",
+            },
+            {
+                q: "Express or Illustrator?",
+                a: "Express for simple designs, Illustrator for professional vector work.",
+            },
+            {
+                q: "Is XD still sold?",
+                a: "Check the product page for the current offer.",
+            },
+            {
+                q: "Teams or enterprise?",
+                a: "By organisation size and admin needs.",
+            },
+            {
+                q: "Can I mix products?",
+                a: "Yes.",
+            },
+        ],
+    },
+    {
+        slug: "adobe-captivate-framemaker-robohelp-guide",
+        date: "2026-12-28",
+        tag: "Adobe",
+        title: "Adobe Captivate, FrameMaker and RoboHelp: Tools for Training and Documentation",
+        shortTitle: "Captivate, FrameMaker and RoboHelp",
+        description:
+            "Which Adobe tool for e-learning, technical manuals and help systems: Captivate, FrameMaker, RoboHelp and Technical Suite.",
+        category: { slug: "adobe-elearning-technical", label: "Adobe e-learning and technical communication" },
+        intro:
+            "Training teams and technical writers use a different set of Adobe tools from designers. Picking the right one saves time.",
+        sections: [
+            {
+                h: "Captivate",
+                p: [
+                    "Captivate builds interactive e-learning, including simulations, quizzes and responsive courses.",
+                ],
+            },
+            {
+                h: "FrameMaker",
+                p: [
+                    "FrameMaker is for long, structured documents such as manuals and standards.",
+                ],
+            },
+            {
+                h: "RoboHelp",
+                p: [
+                    "RoboHelp creates help systems and knowledge bases. RoboHelp Server publishes them online.",
+                ],
+            },
+            {
+                h: "Technical Suite",
+                p: [
+                    "Technical Suite bundles the technical authoring tools into one licence, which suits writers who use several of them.",
+                ],
+            },
+            {
+                h: "How to get a quote",
+                p: [
+                    "Adobe products are quote-based. Tell us the product, the number of licences, the programme (Commercial, Education or new customer) and the term, and we reply with pricing. Prices are before GST.",
+                ],
+            },
+        ],
+        faqs: [
+            {
+                q: "Which tool for e-learning?",
+                a: "Captivate.",
+            },
+            {
+                q: "Is Technical Suite cheaper?",
+                a: "Ask us to compare with the tools you use.",
+            },
+            {
+                q: "Do I need a server product?",
+                a: "Only if you publish centrally.",
+            },
+            {
+                q: "Teams or enterprise?",
+                a: "By organisation size.",
+            },
+            {
+                q: "What is the term?",
+                a: "Most listings are 12 months.",
+            },
+        ],
+    },
 ];
 
 export const getPost = (slug) => BLOG_POSTS.find((p) => p.slug === slug);
