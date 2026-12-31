@@ -7691,11 +7691,74 @@ products.extend([
     }
 ])
 
+# ── DocuSign (e-signature and agreement management) ─────────────────────────────────────────────
+# Quote-only: no public price. productId is the distributor SKU, partNumber the vendor part number (VPN).
+_DOCUSIGN_ESIGN_IMG = "/products/docusign-esignature.svg"
+_DOCUSIGN_IAM_IMG = "/products/docusign-iam.svg"
+
+
+def _docusign_product(pid, name, sku, vpn, family, category, soft_type, unit, edition, image, features, short, desc, term_note):
+    return {
+        "id": pid, "name": name, "productId": sku, "partNumber": vpn, "category": category,
+        "softwareType": soft_type, "family": family, "term": "Subscription", "brand": "DocuSign",
+        "image": image, "price": None, "enquiryOnly": True, "badge": "Subscription", "moq": unit,
+        "features": features, "shortDescription": short, "description": desc,
+        "additionalInfo": {
+            "Product Edition": edition,
+            "Publisher / Brand": "DocuSign",
+            "Part Number": vpn,
+            "Product ID": sku,
+            "Software Type": soft_type,
+            "Product Type": "Subscription software (SaaS)",
+            "Family": family,
+            "Term": term_note,
+            "Purchase Unit": unit,
+            "Pricing": "Available on request",
+            "Delivery": "Online account provisioned by DocuSign after your order is confirmed",
+            "Support": "Product support from DocuSign; onboarding help from Neurostore on request",
+        },
+        "warranty": "DocuSign provides the service under its subscription terms. Neurostore confirms the service terms, subscription term and support scope in your quotation.",
+    }
+
+
+_ESIGN_FEATURES = ["Send documents for legally binding electronic signature", "Sign on any device from a browser or mobile app", "Audit trail and completion certificate for each agreement"]
+_IAM_FEATURES = ["Create, sign and manage agreements in one platform", "Agreement workflow and automation tools", "Central place to store and search your agreements"]
+
+products.extend([
+    _docusign_product(165, "DocuSign eSignature Standard Edition - Seat Subscription", "5665374", "DSI-0000270", "DocuSign eSignature", "eSignature", "E-signature Software (SaaS)", "Per seat (user)", "Standard Edition", _DOCUSIGN_ESIGN_IMG, _ESIGN_FEATURES,
+        "DocuSign eSignature Standard Edition, licensed per seat, for teams that send and sign agreements electronically.",
+        "DocuSign eSignature Standard Edition lets each licensed user send agreements for electronic signature, track their progress and keep a record of every completed document. This listing is a seat subscription, so you buy one seat for each person who will send documents. Neurostore confirms the number of seats, the subscription term and the edition features in your quotation.", "Subscription term confirmed in quotation"),
+    _docusign_product(166, "DocuSign eSignature Business Pro Edition - Subscription Licence - 1 Seat", "5665375", "DSI-0000271", "DocuSign eSignature", "eSignature", "E-signature Software (SaaS)", "Per seat (user)", "Business Pro Edition", _DOCUSIGN_ESIGN_IMG, _ESIGN_FEATURES,
+        "DocuSign eSignature Business Pro Edition, one seat, for teams that need more than the standard edition.",
+        "DocuSign eSignature Business Pro Edition is the mid-tier eSignature plan, licensed per seat. This listing is one seat on a subscription licence, so buy one for each person who will send documents. Neurostore confirms the number of seats, the subscription term and exactly which features the edition includes in your quotation.", "Subscription term confirmed in quotation"),
+    _docusign_product(167, "DocuSign eSignature Enterprise Pro Edition - Seat Subscription", "5665376", "DSI-0000272", "DocuSign eSignature", "eSignature", "E-signature Software (SaaS)", "Per seat (user)", "Enterprise Pro Edition", _DOCUSIGN_ESIGN_IMG, _ESIGN_FEATURES,
+        "DocuSign eSignature Enterprise Pro Edition, licensed per seat, for larger organisations with advanced needs.",
+        "DocuSign eSignature Enterprise Pro Edition is the top eSignature plan, licensed per seat. Buy one seat for each person who will send documents. Neurostore confirms the number of seats, the subscription term and the features of the edition in your quotation.", "Subscription term confirmed in quotation"),
+    _docusign_product(168, "DocuSign eSignature Standard Edition - Envelope Subs.", "5665394", "DSI-0000461", "DocuSign eSignature", "eSignature", "E-signature Software (SaaS)", "Per envelope", "Standard Edition (envelope subscription)", _DOCUSIGN_ESIGN_IMG, _ESIGN_FEATURES,
+        "DocuSign eSignature Standard Edition sold by the envelope, for organisations that send agreements occasionally.",
+        "This DocuSign eSignature Standard Edition listing is an envelope subscription: you buy a number of envelopes (a document package sent for signature) rather than a seat for each user. It suits organisations that send agreements occasionally or from many people. Neurostore confirms the envelope volume, subscription term and edition features in your quotation.", "Subscription term confirmed in quotation"),
+    _docusign_product(169, "DocuSign eSignature Business Pro Edition - License - 1 Envelope", "5665395", "DSI-0000462", "DocuSign eSignature", "eSignature", "E-signature Software (SaaS)", "Per envelope", "Business Pro Edition (envelope subscription)", _DOCUSIGN_ESIGN_IMG, _ESIGN_FEATURES,
+        "DocuSign eSignature Business Pro Edition sold by the envelope.",
+        "This DocuSign eSignature Business Pro Edition listing is licensed by the envelope (one envelope is one document package sent for signature) rather than by user. Neurostore confirms the envelope volume, subscription term and edition features in your quotation.", "Subscription term confirmed in quotation"),
+    _docusign_product(170, "DocuSign eSignature Enterprise Pro Edition - Envelope Subs.", "5665396", "DSI-0000463", "DocuSign eSignature", "eSignature", "E-signature Software (SaaS)", "Per envelope", "Enterprise Pro Edition (envelope subscription)", _DOCUSIGN_ESIGN_IMG, _ESIGN_FEATURES,
+        "DocuSign eSignature Enterprise Pro Edition sold by the envelope.",
+        "This DocuSign eSignature Enterprise Pro Edition listing is an envelope subscription: you buy a number of envelopes (document packages sent for signature) instead of a seat for each user. Neurostore confirms the envelope volume, subscription term and edition features in your quotation.", "Subscription term confirmed in quotation"),
+    _docusign_product(171, "DocuSign IAM for Professional - Full User", "6410471", "DSI-0000757", "DocuSign IAM", "IAM", "Agreement Management Software (SaaS)", "Per full user", "IAM for Professional", _DOCUSIGN_IAM_IMG, _IAM_FEATURES,
+        "DocuSign Intelligent Agreement Management (IAM) for Professional, one full user.",
+        "DocuSign IAM (Intelligent Agreement Management) for Professional is DocuSign's agreement platform, licensed per full user. A full user can create, send and manage agreements on the platform. Neurostore confirms the number of users, the subscription term and the features of the Professional plan in your quotation.", "Subscription term confirmed in quotation"),
+    _docusign_product(172, "DocuSign IAM for Enterprise - Full User", "6398465", "DSI-0000758", "DocuSign IAM", "IAM", "Agreement Management Software (SaaS)", "Per full user", "IAM for Enterprise", _DOCUSIGN_IAM_IMG, _IAM_FEATURES,
+        "DocuSign Intelligent Agreement Management (IAM) for Enterprise, one full user.",
+        "DocuSign IAM (Intelligent Agreement Management) for Enterprise is DocuSign's agreement platform for larger organisations, licensed per full user. Neurostore confirms the number of users, the subscription term and the features of the Enterprise plan in your quotation.", "Subscription term confirmed in quotation"),
+    _docusign_product(173, "DocuSign IAM for Customer Experience (CX) - Full User", "6327315", "DSI-0000760", "DocuSign IAM", "IAM", "Agreement Management Software (SaaS)", "Per full user", "IAM for Customer Experience (CX)", _DOCUSIGN_IAM_IMG, _IAM_FEATURES,
+        "DocuSign Intelligent Agreement Management (IAM) for Customer Experience (CX), one full user.",
+        "DocuSign IAM (Intelligent Agreement Management) for Customer Experience (CX) is the IAM plan aimed at customer-facing agreement workflows, licensed per full user. Neurostore confirms the number of users, the subscription term and the features of the CX plan in your quotation.", "Subscription term confirmed in quotation"),
+])
+
 adobe_products_path = Path(__file__).with_name("adobe_products.json")
 with adobe_products_path.open(encoding="utf-8") as adobe_products_file:
     products.extend(json.load(adobe_products_file))
 
-brand_codes = {"Microsoft": "MS", "Acronis": "AC", "Ai PC": "AI PC", "Adobe": "AD"}
+brand_codes = {"Microsoft": "MS", "Acronis": "AC", "Ai PC": "AI PC", "Adobe": "AD", "DocuSign": "DS"}
 
 
 

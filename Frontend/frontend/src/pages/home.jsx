@@ -28,13 +28,14 @@ const Home = () => {
         { label: 'Microsoft Software', detail: 'Licenses, servers & productivity', to: '/products?brand=Microsoft', mark: 'MS' },
         { label: 'Cyber Protection', detail: 'Backup, security & recovery', to: '/products?brand=Acronis', mark: 'AC' },
         { label: 'Adobe Software', detail: 'Acrobat, Creative Cloud & more', to: '/products?brand=Adobe', mark: 'AD' },
+        { label: 'DocuSign eSignature', detail: 'eSignature & agreement management', to: '/products?brand=DocuSign', mark: 'DS' },
         { label: 'AI Workstations', detail: 'Purpose-built systems for AI', to: '/products?brand=AI%20PC', mark: 'AI' },
         { label: 'All Products', detail: 'Browse the complete catalog', to: '/products', mark: 'ALL' },
     ];
 
     const popularCategories = FEATURED_CATEGORY_SLUGS.map((slug) => {
         const category = getCategoryBySlug(slug);
-        return { label: category.title, detail: category.group, to: `/category/${slug}`, mark: category.group === 'Microsoft' ? 'MS' : category.group === 'Adobe' ? 'AD' : 'SEC' };
+        return { label: category.title, detail: category.group, to: `/category/${slug}`, mark: category.group === 'Microsoft' ? 'MS' : category.group === 'Adobe' ? 'AD' : category.group === 'DocuSign' ? 'DS' : 'SEC' };
     });
 
     const services = [

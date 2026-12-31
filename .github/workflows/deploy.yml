@@ -31,6 +31,9 @@ jobs:
             git fetch origin
             git reset --hard origin/main
             cp /tmp/neurostore.db.keep Backend/neurostore.db
+            # Restart the API first: the build below prerenders every page from the live /api/products
+            pm2 restart demo-app --update-env
+            sleep 10
             cd Frontend/frontend
             npm install
             PRERENDER_CONCURRENCY=2 npm run build
@@ -39,7 +42,6 @@ jobs:
             sudo cp -r dist/* /var/www/html/
             sudo chmod -R 755 /var/www/html
             sudo chown -R www-data:www-data /var/www/html
-            pm2 restart demo-app --update-env
             pm2 save
             sudo systemctl restart nginx
             echo "Deployment complete!"

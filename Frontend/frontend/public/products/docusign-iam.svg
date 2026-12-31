@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Agreements managed in one place">
+  <rect width="400" height="300" fill="#f5f3fa"/>
+  <rect x="70" y="70" width="120" height="150" rx="10" fill="#ffffff" stroke="#d9d3ea" stroke-width="3"/>
+  <rect x="210" y="50" width="120" height="150" rx="10" fill="#ffffff" stroke="#d9d3ea" stroke-width="3"/>
+  <rect x="140" y="110" width="120" height="150" rx="10" fill="#ffffff" stroke="#b9afd3" stroke-width="3"/>
+  <rect x="158" y="134" width="70" height="8" rx="4" fill="#cfc7e3"/>
+  <rect x="158" y="154" width="84" height="8" rx="4" fill="#e3def0"/>
+  <rect x="158" y="174" width="84" height="8" rx="4" fill="#e3def0"/>
+  <circle cx="226" cy="226" r="18" fill="#6a4c93"/>
+  <path d="M217 226l6 6 11-12" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 100h60M240 80h60" stroke="#e3def0" stroke-width="8" stroke-linecap="round"/>
+</svg>

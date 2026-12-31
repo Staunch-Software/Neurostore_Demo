@@ -19,7 +19,8 @@ const getBrandCode = (product) => product.brandCode || ({
     microsoft: 'MS',
     acronis: 'AC',
     'ai pc': 'AI PC',
-    adobe: 'AD'
+    adobe: 'AD',
+    docusign: 'DS'
 }[product.brand?.toLowerCase()]);
 
 const Products = () => {
@@ -337,7 +338,7 @@ const Products = () => {
                                             )}
                                         </div>
                                         <span className="p-delivery-tag">
-                                            {p.enquiryOnly ? 'Enquiry Only' : p.brand === 'Adobe' ? 'E-licence from Adobe' : '⚡ Instant Delivery'}
+                                            {p.enquiryOnly ? 'Enquiry Only' : p.brand === 'Adobe' ? 'E-licence from Adobe' : p.brand === 'DocuSign' ? 'Account from DocuSign' : '⚡ Instant Delivery'}
                                         </span>
                                     </div>
 

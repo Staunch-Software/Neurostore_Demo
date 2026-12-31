@@ -27,7 +27,7 @@ const compareProducts = (a, b) =>
 
 const adobe = (pattern) => (p) => p.brand === 'Adobe' && pattern.test(textOf(p));
 
-export const CATEGORY_GROUPS = ['Microsoft', 'Adobe', 'Cybersecurity & Backup', 'AI Hardware'];
+export const CATEGORY_GROUPS = ['Microsoft', 'Adobe', 'DocuSign', 'Cybersecurity & Backup', 'AI Hardware'];
 
 // Order matters: the first matching rule wins.
 export const CATEGORIES = [
@@ -112,6 +112,12 @@ export const CATEGORIES = [
     { slug: 'adobe-stock-and-credits', group: 'Adobe', title: 'Adobe Stock, Firefly & Credits',
         blurb: 'Adobe Stock plans, stock credit packs, Firefly plans and monthly generative credits.',
         test: adobe(/Stock|Credit|Firefly/i) },
+    { slug: 'docusign-iam', group: 'DocuSign', title: 'DocuSign IAM',
+        blurb: 'DocuSign Intelligent Agreement Management (IAM) plans for Professional, Enterprise and Customer Experience (CX) teams, licensed per full user.',
+        test: (p) => clean(p.brand) === 'DocuSign' && /IAM/i.test(textOf(p)) },
+    { slug: 'docusign-esignature', group: 'DocuSign', title: 'DocuSign eSignature',
+        blurb: 'DocuSign eSignature Standard, Business Pro and Enterprise Pro editions, as seat subscriptions or envelope subscriptions, for sending and signing agreements electronically.',
+        test: (p) => clean(p.brand) === 'DocuSign' },
     { slug: 'other-products', group: 'Microsoft', title: 'Other Products',
         blurb: 'Other products available from Neurostore.',
         test: () => true },
@@ -121,6 +127,7 @@ export const CATEGORIES = [
 export const FEATURED_CATEGORY_SLUGS = [
     'windows-server', 'windows-server-cals', 'sql-server', 'windows-10-esu', 'project-server', 'office-ltsc',
     'adobe-acrobat-pdf', 'adobe-creative-cloud', 'adobe-acrobat-sign',
+    'docusign-esignature', 'docusign-iam',
     'backup-and-recovery', 'cybersecurity-services',
 ];
 
@@ -772,8 +779,52 @@ const hardwareContent = (product, category) => {
     };
 };
 
+const docusignContent = (product, category) => {
+    const info = product.additionalInfo || {};
+    const name = product.name;
+    const isIam = /IAM/i.test(clean(product.family));
+    const byEnvelope = /envelope/i.test(`${name} ${clean(product.moq)}`);
+    const unit = clean(product.moq) || (isIam ? 'Per full user' : 'Per seat (user)');
+
+    const intro = isIam
+        ? `${name} is a DocuSign Intelligent Agreement Management (IAM) plan, licensed ${lowerFirst(unit)}. It is aimed at organisations that want to create, sign and manage agreements in one place rather than only collect signatures.`
+        : `${name} is a DocuSign eSignature plan, licensed ${lowerFirst(unit)}. It lets your team send agreements for electronic signature, follow their progress and keep a record of every completed document.`;
+
+    const faqs = [
+        { q: `What is ${name}?`, a: isIam
+            ? 'It is a DocuSign IAM subscription. IAM is DocuSign\'s platform for creating, signing and managing agreements, and this listing is one full user of the plan named above.'
+            : 'It is a DocuSign eSignature subscription. eSignature is DocuSign\'s service for sending documents out for legally binding electronic signature.' },
+        { q: `How is ${name} licensed?`, a: byEnvelope
+            ? 'By the envelope. An envelope is one document package sent for signature, so you buy a volume of envelopes rather than a seat for each user. Our team will help you estimate the volume you need.'
+            : isIam ? 'Per full user. Buy one licence for each person who will create and manage agreements on the platform.'
+                : 'Per seat. Buy one seat for each person who will send documents for signature.' },
+        { q: `How is ${name} priced?`, a: `${name} is quote-based and no price is shown online. Use the Request Quote or Call button with your user or envelope count, and our team will reply with pricing and the subscription term.` },
+        { q: 'How is it delivered?', a: 'DocuSign provisions an online account for you after the order is confirmed. There is nothing to install on a server, and users sign in from a browser or the DocuSign mobile app.' },
+        { q: 'Which edition or plan do I need?', a: 'The editions and plans differ in features. Tell us what you want to do, for example the number of senders, the volume of agreements and any integrations, and we will confirm the right fit in your quotation.' },
+    ];
+
+    const delivery = [
+        row('Pricing', 'Price on request'),
+        row('Licensed', unit),
+        row('Delivery', info.Delivery),
+        row('Subscription term', 'Confirmed in your quotation'),
+        row('Support', info.Support),
+        row('Part number', info['Part Number'] || product.partNumber),
+        row('Product ID', info['Product ID'] || product.productId),
+    ].filter(Boolean);
+
+    return {
+        categoryTitle: category.title,
+        intro,
+        faqs,
+        delivery,
+        deliveryNote: `Pricing, subscription term and the features of ${name} are confirmed in your quotation. The account is provisioned online by DocuSign after your order is confirmed.`,
+    };
+};
+
 export const buildProductContent = (product) => {
     const category = getCategory(product);
+    if (product.brand === 'DocuSign') return docusignContent(product, category);
     if (product.brand === 'Adobe') return adobeContent(product, category);
     if (/^ai pc$/i.test(clean(product.brand))) return hardwareContent(product, category);
     if (product.enquiryOnly && !product.additionalInfo?.['Part Number']) return serviceContent(product, category);

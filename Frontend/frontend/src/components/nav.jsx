@@ -283,6 +283,17 @@ export const Navbar = () => {
                     </Link>
 
                     <Link
+                      to="/products?brand=DocuSign"
+                      className="neuro-dropdown-item"
+                      onClick={() => {
+                        setProductsOpen(false);
+                        setSoftwareOpen(false);
+                      }}
+                    >
+                      <span>DocuSign</span>
+                    </Link>
+
+                    <Link
                       to="/products?brand=AI%20PC"
                       className="neuro-dropdown-item"
                       onClick={() => {

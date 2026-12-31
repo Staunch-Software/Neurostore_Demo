@@ -24,7 +24,8 @@ const getBrandCode = (product) => product.brandCode || ({
     microsoft: 'MS',
     acronis: 'AC',
     'ai pc': 'AI PC',
-    adobe: 'AD'
+    adobe: 'AD',
+    docusign: 'DS'
 }[product.brand?.toLowerCase()]);
 
 const ProductDetails = () => {
@@ -191,6 +192,8 @@ const ProductDetails = () => {
     const quoteOnly = isQuoteOnly(product);
     // Adobe licences are generated and delivered by Adobe after the order is processed: not instant.
     const isAdobeProduct = product.brand === 'Adobe';
+    // DocuSign accounts are provisioned online by DocuSign after the order is confirmed: not instant either.
+    const isDocusignProduct = product.brand === 'DocuSign';
     // Adobe SKU variants share one indexable family page (see getCanonicalProduct in catalog.js).
     const canonicalProduct = getCanonicalProduct(product, products);
     const canonicalPath = `/products/${productSlug(canonicalProduct)}`;
@@ -201,7 +204,7 @@ const ProductDetails = () => {
     // Keep the useful tail (price, quote, delivery) intact; shorten only a very long product name.
     const descTail = consolidated
         ? `Genuine Adobe licence, ${programmeVariants.length} licensing levels and terms. Volume pricing on request, GST invoice.`
-        : `Genuine ${product.brand || ''} licence, ${quoteOnly ? 'bulk quote on request' : `₹${formatPrice(basePrice)} + GST. Bulk quote`}, ${isAdobeProduct ? 'e-licence delivered by Adobe' : 'instant email delivery'}.`.replace(/\s+/g, ' ');
+        : `Genuine ${product.brand || ''} licence, ${quoteOnly ? 'bulk quote on request' : `₹${formatPrice(basePrice)} + GST. Bulk quote`}, ${isAdobeProduct ? 'e-licence delivered by Adobe' : isDocusignProduct ? 'account provisioned by DocuSign' : 'instant email delivery'}.`.replace(/\s+/g, ' ');
     const seoDescription = `${trimMeta(seoName, 155 - descTail.length - 2)}: ${descTail}`;
 
     const handleQuoteClick = (source) => {
@@ -475,7 +478,7 @@ const ProductDetails = () => {
                                     </div>
                                 )}
                                 <div className="pd-license-badge">
-                                    <span>{isAdobeProduct ? 'E-licence delivered by Adobe' : '⚡ Instant Digital Activation'}</span>
+                                    <span>{isAdobeProduct ? 'E-licence delivered by Adobe' : isDocusignProduct ? 'Account provisioned by DocuSign' : '⚡ Instant Digital Activation'}</span>
                                 </div>
                             </div>
                             {!isQuoteOnly(product) && (
@@ -545,7 +548,7 @@ const ProductDetails = () => {
 
                         <div className="pd-features">
                             <span><CheckCircle2 size={16} color="#10b981" /> 100% Genuine License</span>
-                            <span><Truck        size={16} color="#10b981" /> {isAdobeProduct ? 'E-licence from Adobe by email' : 'Instant Email Delivery'}</span>
+                            <span><Truck        size={16} color="#10b981" /> {isAdobeProduct ? 'E-licence from Adobe by email' : isDocusignProduct ? 'Online account from DocuSign' : 'Instant Email Delivery'}</span>
                             <span><Package      size={16} color="#10b981" /> Volume Licensing</span>
                             <span><ShieldCheck  size={16} color="#10b981" /> Secure 256-bit Checkout</span>
                         </div>
@@ -574,7 +577,7 @@ const ProductDetails = () => {
                             </div>
                             <div className="pd-logistic-item">
                                 <strong>DELIVERY:</strong>
-                                <div className="logistic-icons">{isAdobeProduct ? 'E-licence delivered electronically by Adobe after your order is confirmed' : '⚡ Instant Email (License Key + Download Link)'}</div>
+                                <div className="logistic-icons">{isAdobeProduct ? 'E-licence delivered electronically by Adobe after your order is confirmed' : isDocusignProduct ? 'Online account provisioned by DocuSign after your order is confirmed' : '⚡ Instant Email (License Key + Download Link)'}</div>
                             </div>
                         </div>
                     </div>
