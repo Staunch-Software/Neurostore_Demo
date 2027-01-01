@@ -5,7 +5,9 @@ import SEO from '../components/SEO';
 import QuickQuoteForm from '../components/QuickQuoteForm';
 import { BLOG_POSTS, getPost } from '../blog';
 import { getGuide } from '../guides';
-import { blogPostingSchema, blogSchema, blogListSchema, breadcrumbSchema, faqSchema, organizationSchema, trimMeta } from '../seoSchema';
+import { getAnswer } from '../answers';
+import Byline from '../components/Byline';
+import { blogPostingSchema, blogSchema, blogListSchema, breadcrumbSchema, faqSchema, organizationSchema, personSchema, reviewedPageSchema, trimMeta } from '../seoSchema';
 import './Guides.css';
 
 const SITE = 'https://neurostore.in';
@@ -88,6 +90,8 @@ export const BlogPostPage = () => {
                 jsonLd={[
                     organizationSchema(),
                     blogPostingSchema(post, { url }),
+                    personSchema(),
+                    reviewedPageSchema(url),
                     faqSchema(post.faqs),
                     breadcrumbSchema([
                         { name: 'Home', path: '/' },
@@ -106,7 +110,14 @@ export const BlogPostPage = () => {
 
                     <article>
                         <h1 className="guide-title">{post.title}</h1>
-                        <p className="guide-meta">{post.tag} · Published {fmt(post.date)}</p>
+                        <p className="guide-meta">
+                            {post.tag} · Published {fmt(post.date)}
+                            {post.updated && post.updated !== post.date ? ` · Updated ${fmt(post.updated)}` : ''}
+                        </p>
+                        <Byline />
+                        {getAnswer(post.slug) && (
+                            <p className="short-answer"><strong>Short answer:</strong> {getAnswer(post.slug)}</p>
+                        )}
                         <p className="guide-intro">{post.intro}</p>
 
                         <Link className="guide-cta" to={`/category/${post.category.slug}`}>

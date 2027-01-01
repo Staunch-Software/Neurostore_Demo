@@ -6,7 +6,9 @@ import { fileURLToPath } from 'url';
 import { getCategoryList, getSellableProducts } from '../src/catalog.js';
 import { GUIDES } from '../src/guides.js';
 import { BLOG_POSTS } from '../src/blog.js';
+import { LIVE_REVIEWER } from '../src/authors.js';
 import { writeSitemap } from './sitemap.mjs';
+import { writeLlmsFull } from './llms-full.mjs';
 
 if (process.env.SKIP_PRERENDER === '1') {
   console.log('SKIP_PRERENDER=1: skipping prerender (local build only).');
@@ -54,6 +56,7 @@ async function main() {
 
   // Sitemap with canonical URLs only (replaces the static public/sitemap.xml copy in dist/)
   writeSitemap(products, path.join(distDir, 'sitemap.xml'));
+  writeLlmsFull(allProducts, path.join(distDir, 'llms-full.txt'));
 
   // Keep an untouched copy of Vite's SPA shell before home overwrites dist/index.html.
   // nginx serves it for client-only routes (/cart, /checkout, /login, ...) and for product
@@ -178,6 +181,9 @@ async function main() {
       { urlPath: '/disclaimer', selector: ['h1'] },
       { urlPath: '/guides', selector: ['h1'] },
       ...GUIDES.map((g) => ({ urlPath: `/guides/${g.slug}`, selector: ['article h1'] })),
+      { urlPath: '/microsoft-licence-price-list-india', selector: ['h1', 'table.guide-table tbody tr'] },
+      { urlPath: '/tools/core-licence-calculator', selector: ['h1', '.calc-result'] },
+      ...(LIVE_REVIEWER ? [{ urlPath: `/author/${LIVE_REVIEWER.slug}`, selector: ['h1'] }] : []),
       { urlPath: '/blog', selector: ['h1'] },
       ...BLOG_POSTS.map((p) => ({ urlPath: `/blog/${p.slug}`, selector: ['article h1'] })),
     ];

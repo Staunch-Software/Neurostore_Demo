@@ -19,6 +19,9 @@ const GuidesIndex = lazy(() => import('./pages/Guides').then((m) => ({ default: 
 const GuidePage = lazy(() => import('./pages/Guides').then((m) => ({ default: m.GuidePage })));
 const BlogIndex = lazy(() => import('./pages/Blog').then((m) => ({ default: m.BlogIndex })));
 const BlogPostPage = lazy(() => import('./pages/Blog').then((m) => ({ default: m.BlogPostPage })));
+const PriceList = lazy(() => import('./pages/PriceList'));
+const LicenceCalculator = lazy(() => import('./pages/LicenceCalculator'));
+const Author = lazy(() => import('./pages/Author'));
 const Wishlist = lazy(() => import('./components/wishlist'));
 const Cart = lazy(() => import('./components/cart'));
 const Contact = lazy(() => import('./components/contact'));
@@ -82,6 +85,9 @@ function App() {
               <Route path="/guides/:guideSlug" element={<GuidePage />} />
               <Route path="/blog" element={<BlogIndex />} />
               <Route path="/blog/:postSlug" element={<BlogPostPage />} />
+              <Route path="/microsoft-licence-price-list-india" element={<PriceList />} />
+              <Route path="/tools/core-licence-calculator" element={<LicenceCalculator />} />
+              <Route path="/author/:authorSlug" element={<Author />} />
 
               <Route path="/wishlist" element={<Wishlist />} />
               <Route path="/cart" element={<Cart />} />

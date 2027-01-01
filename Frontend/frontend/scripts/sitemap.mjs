@@ -13,6 +13,8 @@ import { fileURLToPath } from 'url';
 import { getCategoryList, getSellableProducts, productSlug } from '../src/catalog.js';
 import { GUIDES, GUIDES_UPDATED } from '../src/guides.js';
 import { BLOG_POSTS, BLOG_UPDATED } from '../src/blog.js';
+import { LIVE_REVIEWER } from '../src/authors.js';
+import { writeLlmsFull } from './llms-full.mjs';
 
 const SITE = 'https://neurostore.in';
 
@@ -43,6 +45,10 @@ export function buildSitemap(allProducts) {
   for (const g of GUIDES) add(`/guides/${g.slug}`, g.updated || g.date || GUIDES_UPDATED);
   add('/blog', BLOG_UPDATED);
   for (const p of BLOG_POSTS) add(`/blog/${p.slug}`, p.updated || p.date);
+
+  add('/microsoft-licence-price-list-india', gitDate('src/pages/PriceList.jsx'));
+  add('/tools/core-licence-calculator', gitDate('src/pages/LicenceCalculator.jsx'));
+  if (LIVE_REVIEWER) add(`/author/${LIVE_REVIEWER.slug}`, gitDate('src/authors.js'));
 
   const staticPages = {
     '/about': 'src/pages/about.jsx',
@@ -86,4 +92,5 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const products = await res.json();
   const out = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../public/sitemap.xml');
   writeSitemap(products, out);
+  writeLlmsFull(products, path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../public/llms-full.txt'));
 }

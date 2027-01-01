@@ -4,7 +4,9 @@ import { ArrowRight, ChevronRight } from 'lucide-react';
 import SEO from '../components/SEO';
 import QuickQuoteForm from '../components/QuickQuoteForm';
 import { GUIDES, GUIDES_UPDATED, getGuide } from '../guides';
-import { articleSchema, breadcrumbSchema, faqSchema, trimMeta } from '../seoSchema';
+import { getAnswer } from '../answers';
+import Byline from '../components/Byline';
+import { articleSchema, breadcrumbSchema, faqSchema, personSchema, reviewedPageSchema, trimMeta } from '../seoSchema';
 import './Guides.css';
 
 const SITE = 'https://neurostore.in';
@@ -67,7 +69,9 @@ export const GuidePage = () => {
                 description={trimMeta(guide.description)}
                 ogType="article"
                 jsonLd={[
-                    articleSchema({ title: guide.title, description: guide.description, url, datePublished: GUIDES_UPDATED }),
+                    articleSchema({ title: guide.title, description: guide.description, url, datePublished: GUIDES_UPDATED, slug: guide.slug }),
+                    personSchema(),
+                    reviewedPageSchema(url),
                     faqSchema(guide.faqs),
                     breadcrumbSchema([
                         { name: 'Home', path: '/' },
@@ -86,7 +90,12 @@ export const GuidePage = () => {
 
                     <article>
                         <h1 className="guide-title">{guide.title}</h1>
-                        <p className="guide-meta">Updated {new Date(GUIDES_UPDATED).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+                        <p className="guide-meta">Updated {new Date(GUIDES_UPDATED).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
+                        </p>
+                        <Byline />
+                        {getAnswer(guide.slug) && (
+                            <p className="short-answer"><strong>Short answer:</strong> {getAnswer(guide.slug)}</p>
+                        )}
                         <p className="guide-intro">{guide.intro}</p>
 
                         <Link className="guide-cta" to={`/category/${guide.category.slug}`}>

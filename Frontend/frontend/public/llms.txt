@@ -16,6 +16,12 @@ Key facts:
 - [About](https://neurostore.in/about): Company background, clients, certifications and alliances
 - [Contact](https://neurostore.in/contact): Sales enquiries and quotes
 
+## Prices and tools
+
+- [Microsoft licence price list (INR)](https://neurostore.in/microsoft-licence-price-list-india): Windows Server, SQL Server, Office LTSC, CALs and Windows 10 ESU prices, before GST
+- [Core licence calculator](https://neurostore.in/tools/core-licence-calculator): Windows Server, SQL Server and BizTalk core counting
+- [Full reference (prices, guides, FAQs)](https://neurostore.in/llms-full.txt): Plain-text pricing tables and buying guidance
+
 ## Microsoft licensing categories
 
 - [Windows Server](https://neurostore.in/category/windows-server)

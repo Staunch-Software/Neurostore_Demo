@@ -9,6 +9,9 @@ const abs = (url) => {
     return `${SITE}${url.startsWith('/') ? '' : '/'}${url}`;
 };
 
+import { LIVE_REVIEWER, TEAM } from './authors.js';
+import { getAnswer } from './answers.js';
+
 export const ORG_ID = `${SITE}/#organization`;
 export const LOCAL_ID = `${SITE}/#localbusiness`;
 
@@ -195,7 +198,32 @@ export const collectionSchema = ({ name, description, url, products = [] }) => (
     },
 });
 
-export const articleSchema = ({ title, description, url, datePublished, dateModified }) => ({
+// Person entity for the named author (only when a real author is configured in src/authors.js).
+export const personSchema = (author = LIVE_REVIEWER) => author && ({
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${SITE}/author/${author.slug}#person`,
+    name: author.name,
+    jobTitle: author.jobTitle,
+    url: `${SITE}/author/${author.slug}`,
+    worksFor: { '@id': ORG_ID },
+    ...(author.credentials?.length ? { hasCredential: author.credentials.map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c })) } : {}),
+    ...(author.linkedin ? { sameAs: [author.linkedin] } : {}),
+});
+
+// Articles are written by the team (part of the organisation). The named reviewer is added
+// separately, as reviewedBy, and only once the review has been confirmed.
+const authorRef = () => ({ '@type': 'Organization', name: TEAM.name, parentOrganization: { '@id': ORG_ID } });
+
+// WebPage node carrying the reviewer (null until the review is confirmed).
+export const reviewedPageSchema = (url) => LIVE_REVIEWER && ({
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': url,
+    reviewedBy: { '@id': `${SITE}/author/${LIVE_REVIEWER.slug}#person` },
+});
+
+export const articleSchema = ({ title, description, url, datePublished, dateModified, slug }) => ({
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: title,
@@ -204,7 +232,8 @@ export const articleSchema = ({ title, description, url, datePublished, dateModi
     datePublished,
     dateModified: dateModified || datePublished,
     inLanguage: 'en-IN',
-    author: { '@id': ORG_ID },
+    ...(getAnswer(slug) ? { abstract: getAnswer(slug) } : {}),
+    author: authorRef(),
     publisher: { '@id': ORG_ID },
 });
 
@@ -223,14 +252,15 @@ export const blogPostingSchema = (post, { url, dateModified } = {}) => ({
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     image: `${SITE}/og-image.webp`,
     datePublished: post.date,
-    dateModified: dateModified || post.date,
+    dateModified: dateModified || post.updated || post.date,
     inLanguage: 'en-IN',
+    ...(getAnswer(post.slug) ? { abstract: getAnswer(post.slug) } : {}),
     articleSection: post.tag,
     keywords: [post.tag, post.category.label, 'NeuroStore', 'India'].join(', '),
     wordCount: wordsIn(post),
     about: { '@type': 'Thing', name: post.category.label },
     isPartOf: { '@type': 'Blog', '@id': `${SITE}/blog#blog`, name: 'NeuroStore Blog', url: `${SITE}/blog` },
-    author: { '@id': ORG_ID },
+    author: authorRef(),
     publisher: { '@id': ORG_ID },
 });
 
